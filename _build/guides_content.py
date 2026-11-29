@@ -15,7 +15,7 @@ No dashes in copy, ranges are written "2 to 3" (Dan's style rule). No invented c
 
 # PRICING_MODE "requested" = the $90 / $72 figures Dan typed in the Nov 28 task.
 # PRICING_MODE "live"      = the $60 to $90 range that /pricing and _build/README.md say is the only allowed wording.
-PRICING_MODE = "live"
+PRICING_MODE = "live"  # only the $60 to $90 range is published
 
 TBL = "table"  # marker
 
@@ -293,28 +293,16 @@ A5 = dict(
 )
 
 # ---------------------------------------------------------------- 6
-if PRICING_MODE == "requested":
-    P = dict(
-        capsule_price="Fig Performance one-on-one training is $90 a session with a 3-month minimum, or $72 a session paid 3 months in full.",
-        fig_session="$90 a session (3-month minimum); $72 a session when paid 3 months in full",
-        fig_monthly="$720 a month at 8 sessions ($576 paid in full)",
-        fig_block=("<p>At Fig Performance, one-on-one training is <strong>$90 a session</strong> with a 3-month minimum, or <strong>$72 a session</strong> "
-                   "when you pay the 3 months in full. Two sessions a week for 12 weeks is about 24 sessions: $2,160 at $90, or $1,728 at $72. "
-                   "That includes a weekly InBody scan. Red light and vibration recovery are on site and included with semi-private training; ask about adding them to one-on-one.</p>"),
-        faq1=("At Fig Performance, one-on-one training is $90 a session with a 3-month minimum, or $72 a session if you pay the 3 months in full. "
-              "Sessions are 50 minutes with an ACSM certified coach, and a weekly InBody scan is included. At two sessions a week, that is about $720 a month at $90 or $576 a month at $72, with no initiation fee."),
-    )
-else:
-    P = dict(
-        capsule_price="Fig Performance one-on-one training is $60 to $90 a session with a 3-month minimum, and your exact rate is set at a free consultation that includes an InBody scan.",
-        fig_session="$60 to $90 a session (3-month minimum); exact rate set at your free consult",
-        fig_monthly="$480 to $720 a month at 8 sessions",
-        fig_block=("<p>At Fig Performance, one-on-one training is <strong>$60 to $90 a session</strong> with a 3-month minimum, billed weekly or monthly. "
-                   "Your exact rate depends on how often you train, and we give it to you in writing at the free consult. That includes a weekly InBody scan. "
-                   "Red light and vibration recovery are on site and included with semi-private training; ask about adding them to one-on-one.</p>"),
-        faq1=("At Fig Performance, one-on-one training is $60 to $90 a session with a 3-month minimum, billed weekly or monthly. "
-              "Sessions are 50 minutes with an ACSM certified coach, and a weekly InBody scan is included. Your exact rate depends on how often you train and is given to you in writing at the free consult, with no initiation fee."),
-    )
+P = dict(
+    capsule_price="Fig Performance one-on-one training is $60 to $90 a session with a 3-month minimum, and your exact rate is set at a free consultation that includes an InBody scan.",
+    fig_session="$60 to $90 a session (3-month minimum); exact rate set at your free consult",
+    fig_monthly="$480 to $720 a month at 8 sessions",
+    fig_block=("<p>At Fig Performance, one-on-one training is <strong>$60 to $90 a session</strong> with a 3-month minimum, billed weekly or monthly. "
+               "Your exact rate depends on how often you train, and we give it to you in writing at the free consult. That includes a weekly InBody scan. "
+               "Red light and vibration recovery are on site and included with semi-private training; ask about adding them to one-on-one.</p>"),
+    faq1=("At Fig Performance, one-on-one training is $60 to $90 a session with a 3-month minimum, billed weekly or monthly. "
+          "Sessions are 50 minutes with an ACSM certified coach, and a weekly InBody scan is included. Your exact rate depends on how often you train and is given to you in writing at the free consult, with no initiation fee."),
+)
 
 A6 = dict(
     slug="personal-trainer-cost-north-orange-county-2027",

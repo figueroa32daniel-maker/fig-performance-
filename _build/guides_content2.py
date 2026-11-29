@@ -16,16 +16,10 @@ No dashes in copy, ranges written "2 to 3". No injury statistics are claimed for
 """
 from guides_content import PRICING_MODE, P
 
-if PRICING_MODE == "requested":
-    ONE = "$90 a session (3-month minimum), or $72 a session paid 3 months in full"
-    ONE_SHORT = "$90 a session, or $72 paid 3 months in full"
-    ONE_MONTH = "$720 a month at 8 sessions ($576 paid in full)"
-    ONE_SENT = "one-on-one training is $90 a session with a 3-month minimum, or $72 a session when you pay the 3 months in full"
-else:
-    ONE = "$60 to $90 a session (3-month minimum); your exact rate is set at the free consult"
-    ONE_SHORT = "$60 to $90 a session"
-    ONE_MONTH = "$480 to $720 a month at 8 sessions"
-    ONE_SENT = "one-on-one training is $60 to $90 a session with a 3-month minimum, and your exact rate is set at the free consult"
+ONE = "$60 to $90 a session (3-month minimum); your exact rate is set at the free consult"
+ONE_SHORT = "$60 to $90 a session"
+ONE_MONTH = "$480 to $720 a month at 8 sessions"
+ONE_SENT = "one-on-one training is $60 to $90 a session with a 3-month minimum, and your exact rate is set at the free consult"
 
 # ---------------------------------------------------------------- 7
 B1 = dict(
