@@ -1,0 +1,207 @@
+{
+ "glp-1-muscle-loss": [
+  {
+   "before": "  <script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"https://www.figperformance.com/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"GLP-1s and Muscle Loss\", \"item\": \"https://www.figperformance.com/glp-1-muscle-loss\"}]}</script>",
+   "old": [
+    "  <script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"Article\", \"headline\": \"GLP-1s and Muscle Loss: How to Keep Your Muscle\", \"description\": \"GLP-1s like Ozempic and Zepbound can cost you muscle. Coach Dan on protein, strength training, eating enough and keeping your results after you stop.\", \"url\": \"https://www.figperformance.com/glp-1-muscle-loss\", \"datePublished\": \"2026-11-03\", \"dateModified\": \"2026-11-03\", \"image\": \"https://www.figperformance.com/assets/og-image.jpg\", \"author\": {\"@type\": \"Person\", \"@id\":\"https://www.figperformance.com/daniel-figueroa#person\", \"@id\":\"https://www.figperformance.com/daniel-figueroa#person\", \"name\": \"Daniel Figueroa\", \"jobTitle\": \"ACSM Certified Personal Trainer\", \"url\": \"https://www.figperformance.com/daniel-figueroa\"}, \"publisher\": {\"@id\": \"https://www.figperformance.com/#gym\"}}</script>"
+   ],
+   "new": [
+    "  <script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"Article\", \"headline\": \"GLP-1s and Muscle Loss: How to Keep Your Muscle\", \"description\": \"GLP-1s like Ozempic and Zepbound can cost you muscle. Coach Dan on protein, strength training, eating enough and keeping your results after you stop.\", \"url\": \"https://www.figperformance.com/glp-1-muscle-loss\", \"datePublished\": \"2026-11-03\", \"dateModified\": \"2026-11-28\", \"image\": \"https://www.figperformance.com/assets/og-image.jpg\", \"author\": {\"@type\": \"Person\", \"@id\":\"https://www.figperformance.com/daniel-figueroa#person\", \"@id\":\"https://www.figperformance.com/daniel-figueroa#person\", \"name\": \"Daniel Figueroa\", \"jobTitle\": \"ACSM Certified Personal Trainer\", \"url\": \"https://www.figperformance.com/daniel-figueroa\"}, \"publisher\": {\"@id\": \"https://www.figperformance.com/#gym\"}}</script>"
+   ]
+  },
+  {
+   "before": "        <p class=\"legal-meta\">The medication is a tool. Your habits keep the results. How to protect your muscle on Ozempic, Wegovy, Mounjaro or Zepbound.</p>",
+   "old": [
+    "        <p class=\"legal-meta article-byline\">By <a href=\"/daniel-figueroa\" rel=\"author\">Coach Dan Figueroa</a>, ACSM certified personal trainer &middot; Precision Nutrition Level 1 coach &middot; Updated <time datetime=\"2026-11-03\">Nov 3, 2026</time></p>"
+   ],
+   "new": [
+    "        <p class=\"legal-meta article-byline\">By <a href=\"/daniel-figueroa\" rel=\"author\">Coach Dan Figueroa</a>, ACSM certified personal trainer &middot; Precision Nutrition Level 1 coach &middot; Updated <time datetime=\"2026-11-28\">Nov 28, 2026</time></p>"
+   ]
+  },
+  {
+   "before": "<p>To keep muscle, your body needs protein and enough fuel. When your appetite is suppressed, both get hard. In one large semaglutide trial, about 40% of the weight people lost was lean mass, which includes muscle (<a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC8089287/\" target=\"_blank\" rel=\"noopener noreferrer\">STEP 1 body-composition substudy</a>). Some studies also suggest rapid weight loss can affect <a href=\"/strength-training-for-bone-density\">bone density</a>.</p>",
+   "old": [],
+   "new": [
+    "<p>A 2026 meta-analysis of 20 randomized trials and 15,782 people put the lean mass share of weight lost at 35.2% for semaglutide, 25.4% for tirzepatide and 26.8% for liraglutide. People who lost weight through lifestyle changes alone lost a similar share (26.2%). Lifestyle plus resistance training had the best result, with lean mass making up 17.5% of the weight lost (<a href=\"https://doi.org/10.1111/dom.70666\" target=\"_blank\" rel=\"noopener noreferrer\">Diabetes, Obesity and Metabolism, 2026</a>). The trials varied quite a bit, so treat the exact percentages as estimates. Across them, lifting lowered the share of weight that came from muscle.</p>"
+   ]
+  }
+ ],
+ "how-much-protein-after-40": [
+  {
+   "before": "  <script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"https://www.figperformance.com/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"How much protein after 40\", \"item\": \"https://www.figperformance.com/how-much-protein-after-40\"}]}</script>",
+   "old": [
+    "  <script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"Article\", \"headline\": \"How much protein do you need after 40?\", \"description\": \"The RDA for protein is a floor, not a target. What adults over 40 actually need per day and per meal, and how to hit it, from Coach Dan in Placentia, CA.\", \"url\": \"https://www.figperformance.com/how-much-protein-after-40\", \"datePublished\": \"2026-11-25\", \"dateModified\": \"2026-11-27\", \"image\": \"https://www.figperformance.com/assets/og-image.jpg\", \"author\": {\"@type\": \"Person\", \"name\": \"Daniel Figueroa\", \"jobTitle\": \"ACSM Certified Personal Trainer\", \"url\": \"https://www.figperformance.com/#coach\"}, \"publisher\": {\"@id\": \"https://www.figperformance.com/#gym\"}}</script>"
+   ],
+   "new": [
+    "  <script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"Article\", \"headline\": \"How much protein do you need after 40?\", \"description\": \"The RDA for protein is a floor, not a target. What adults over 40 actually need per day and per meal, and how to hit it, from Coach Dan in Placentia, CA.\", \"url\": \"https://www.figperformance.com/how-much-protein-after-40\", \"datePublished\": \"2026-11-25\", \"dateModified\": \"2026-11-28\", \"image\": \"https://www.figperformance.com/assets/og-image.jpg\", \"author\": {\"@type\": \"Person\", \"name\": \"Daniel Figueroa\", \"jobTitle\": \"ACSM Certified Personal Trainer\", \"url\": \"https://www.figperformance.com/#coach\"}, \"publisher\": {\"@id\": \"https://www.figperformance.com/#gym\"}}</script>"
+   ]
+  },
+  {
+   "before": "        <p class=\"legal-meta\">The number everyone quotes is a minimum. Here is the real range, and how to hit it.</p>",
+   "old": [
+    "        <p class=\"legal-meta article-byline\">By Coach Dan Figueroa, ACSM certified personal trainer &middot; Precision Nutrition Level 1 coach &middot; Updated <time datetime=\"2026-11-27\">Nov 27, 2026</time></p>"
+   ],
+   "new": [
+    "        <p class=\"legal-meta article-byline\">By Coach Dan Figueroa, ACSM certified personal trainer &middot; Precision Nutrition Level 1 coach &middot; Updated <time datetime=\"2026-11-28\">Nov 28, 2026</time></p>"
+   ]
+  },
+  {
+   "before": "          <p class=\"legal-toc-title\">On this page</p>",
+   "old": [
+    "          <ol><li><a href=\"#rda\">The RDA is a floor</a></li><li><a href=\"#why\">Why it changes after 40</a></li><li><a href=\"#meal\">Spread it out</a></li><li><a href=\"#how\">How to hit it</a></li><li><a href=\"#kidneys\">What about my kidneys?</a></li><li><a href=\"#lifting\">Protein without lifting</a></li></ol>"
+   ],
+   "new": [
+    "          <ol><li><a href=\"#rda\">The RDA is a floor</a></li><li><a href=\"#why\">Why it changes after 40</a></li><li><a href=\"#trials\">What 74 trials found</a></li><li><a href=\"#meal\">Spread it out</a></li><li><a href=\"#how\">How to hit it</a></li><li><a href=\"#kidneys\">What about my kidneys?</a></li><li><a href=\"#lifting\">Protein without lifting</a></li></ol>"
+   ]
+  },
+  {
+   "before": "<blockquote class=\"pullquote\"><p>Protein is not what builds the muscle. Lifting builds the muscle. Protein is the material. You need both, and most people over 40 are short on both.</p><cite>Coach Dan Figueroa</cite></blockquote>",
+   "old": [],
+   "new": [
+    "",
+    "<h2 id=\"trials\">What a 74-trial analysis found</h2>",
+    "<p>A 2022 meta-analysis in the Journal of Cachexia, Sarcopenia and Muscle pooled 74 randomized trials in healthy adults. Eating more protein increased lean mass in people who were resistance training (<a href=\"https://doi.org/10.1002/jcsm.12922\" target=\"_blank\" rel=\"noopener noreferrer\">Journal of Cachexia, Sarcopenia and Muscle, 2022</a>). The benefit showed up at 1.2 to 1.59 grams per kilogram a day in adults 65 and older, and at 1.6 grams per kilogram or more in younger adults. For a 165-pound adult under 65, 1.6 grams per kilogram is about 120 grams a day. Lower-body strength gains were slightly larger at 1.6 or more, though the evidence for that was rated low.</p>",
+    "<p>Most of those trials added protein while people were lifting, so the finding applies to protein plus training. It does not tell you what extra protein does for someone who is not lifting.</p>"
+   ]
+  }
+ ],
+ "strength-training-for-women-over-50": [
+  {
+   "before": "  <script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"https://www.figperformance.com/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Strength Training for Women Over 50\", \"item\": \"https://www.figperformance.com/strength-training-for-women-over-50\"}]}</script>",
+   "old": [
+    "  <script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"Article\", \"headline\": \"Strength Training for Women Over 50\", \"description\": \"Strength training for women over 50, from Coach Dan: why age doesn't decide your program, the assessment, menopause, bone density and how often to lift.\", \"url\": \"https://www.figperformance.com/strength-training-for-women-over-50\", \"datePublished\": \"2026-11-03\", \"dateModified\": \"2026-11-27\", \"image\": \"https://www.figperformance.com/assets/og-image.jpg\", \"author\": {\"@type\": \"Person\", \"name\": \"Daniel Figueroa\", \"jobTitle\": \"ACSM Certified Personal Trainer\", \"url\": \"https://www.figperformance.com/#coach\"}, \"publisher\": {\"@id\": \"https://www.figperformance.com/#gym\"}}</script>"
+   ],
+   "new": [
+    "  <script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"Article\", \"headline\": \"Strength Training for Women Over 50\", \"description\": \"Strength training for women over 50, from Coach Dan: why age doesn't decide your program, the assessment, menopause, bone density and how often to lift.\", \"url\": \"https://www.figperformance.com/strength-training-for-women-over-50\", \"datePublished\": \"2026-11-03\", \"dateModified\": \"2026-11-28\", \"image\": \"https://www.figperformance.com/assets/og-image.jpg\", \"author\": {\"@type\": \"Person\", \"name\": \"Daniel Figueroa\", \"jobTitle\": \"ACSM Certified Personal Trainer\", \"url\": \"https://www.figperformance.com/#coach\"}, \"publisher\": {\"@id\": \"https://www.figperformance.com/#gym\"}}</script>"
+   ]
+  },
+  {
+   "before": "        <p class=\"legal-meta\">Your body decides your program, not your age. The assessment, menopause, and how often to lift.</p>",
+   "old": [
+    "        <p class=\"legal-meta article-byline\">By Coach Dan Figueroa, ACSM certified personal trainer &middot; Precision Nutrition Level 1 coach &middot; Updated <time datetime=\"2026-11-27\">Nov 27, 2026</time></p>"
+   ],
+   "new": [
+    "        <p class=\"legal-meta article-byline\">By Coach Dan Figueroa, ACSM certified personal trainer &middot; Precision Nutrition Level 1 coach &middot; Updated <time datetime=\"2026-11-28\">Nov 28, 2026</time></p>"
+   ]
+  },
+  {
+   "before": "</ul>",
+   "old": [],
+   "new": [
+    "",
+    "<p>A 2026 systematic review of 126 studies and 4,019 women (average age about 51) found that resistance training improved strength by a similar amount in premenopausal and postmenopausal women. Functional mass went up and fat mass went down in both groups, and age, program length and training frequency were not associated with the results (<a href=\"https://doi.org/10.1016/j.jsams.2026.03.002\" target=\"_blank\" rel=\"noopener noreferrer\">Journal of Science and Medicine in Sport, 2026</a>). The authors say individualizing the program matters more than strict age-based rules, which is why every plan here starts with an assessment.</p>"
+   ]
+  }
+ ],
+ "what-is-private-personal-training": [
+  {
+   "before": "  <script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"https://www.figperformance.com/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Private Personal Training\", \"item\": \"https://www.figperformance.com/what-is-private-personal-training\"}]}</script>",
+   "old": [
+    "  <script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"Article\", \"headline\": \"What Is Private Personal Training?\", \"description\": \"Private personal training is one-on-one coaching by appointment in a private facility, with no crowd and no shared floor. Here is what it is and who it suits.\", \"url\": \"https://www.figperformance.com/what-is-private-personal-training\", \"datePublished\": \"2026-11-24\", \"dateModified\": \"2026-11-24\", \"image\": \"https://www.figperformance.com/assets/og-image.jpg\", \"author\": {\"@type\": \"Person\", \"name\": \"Daniel Figueroa\", \"jobTitle\": \"ACSM Certified Personal Trainer\", \"url\": \"https://www.figperformance.com/#coach\"}, \"publisher\": {\"@id\": \"https://www.figperformance.com/#gym\"}}</script>"
+   ],
+   "new": [
+    "  <script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"Article\", \"headline\": \"What Is Private Personal Training?\", \"description\": \"Private personal training is one-on-one coaching by appointment in a private facility, with no crowd and no shared floor. Here is what it is and who it suits.\", \"url\": \"https://www.figperformance.com/what-is-private-personal-training\", \"datePublished\": \"2026-11-24\", \"dateModified\": \"2026-11-28\", \"image\": \"https://www.figperformance.com/assets/og-image.jpg\", \"author\": {\"@type\": \"Person\", \"name\": \"Daniel Figueroa\", \"jobTitle\": \"ACSM Certified Personal Trainer\", \"url\": \"https://www.figperformance.com/#coach\"}, \"publisher\": {\"@id\": \"https://www.figperformance.com/#gym\"}}</script>"
+   ]
+  },
+  {
+   "before": "        <p class=\"legal-meta\">What it means, how it differs from a big-box gym, and who it is for.</p>",
+   "old": [
+    "        <p class=\"legal-meta article-byline\">By Coach Dan Figueroa, ACSM certified personal trainer &middot; Precision Nutrition Level 1 coach &middot; Updated <time datetime=\"2026-11-24\">Nov 24, 2026</time></p>"
+   ],
+   "new": [
+    "        <p class=\"legal-meta article-byline\">By Coach Dan Figueroa, ACSM certified personal trainer &middot; Precision Nutrition Level 1 coach &middot; Updated <time datetime=\"2026-11-28\">Nov 28, 2026</time></p>"
+   ]
+  },
+  {
+   "before": "          <p class=\"legal-toc-title\">On this page</p>",
+   "old": [
+    "          <ol><li><a href=\"#definition\">The short answer</a></li><li><a href=\"#versus\">How it compares</a></li><li><a href=\"#suits\">Who it suits</a></li><li><a href=\"#expect\">What to expect</a></li><li><a href=\"#start\">Where to start</a></li></ol>"
+   ],
+   "new": [
+    "          <ol><li><a href=\"#definition\">The short answer</a></li><li><a href=\"#versus\">How it compares</a></li><li><a href=\"#research\">What the research says</a></li><li><a href=\"#suits\">Who it suits</a></li><li><a href=\"#expect\">What to expect</a></li><li><a href=\"#start\">Where to start</a></li></ol>"
+   ]
+  },
+  {
+   "before": "</ul>",
+   "old": [],
+   "new": [
+    "",
+    "<h2 id=\"research\">What the research says about coached training</h2>",
+    "<p>Direct comparisons of private training and small groups in adults over 40 are thin, so here is what exists. In a 12-week trial of 20 moderately trained men, lifters supervised by a personal trainer used heavier loads, added weight faster and finished with greater squat and bench press strength than lifters who followed the same program alone (<a href=\"https://doi.org/10.1097/00005768-200006000-00023\" target=\"_blank\" rel=\"noopener noreferrer\">Mazzetti et al., 2000</a>). The study was small, the men averaged about 25, and it did not test group classes, so it does not prove private training beats a small group for adults over 40.</p>",
+    "<p>A 2021 meta-analysis of 13 randomized trials in older adults found that unsupervised home exercise improved balance but showed no significant difference from control groups for upper-body strength (<a href=\"https://doi.org/10.1177/1099800421989439\" target=\"_blank\" rel=\"noopener noreferrer\">Biological Research for Nursing, 2021</a>). A 2026 review of 126 studies in women found strength gains across ages and concluded that individualizing a program matters more than age-based rules (<a href=\"https://doi.org/10.1016/j.jsams.2026.03.002\" target=\"_blank\" rel=\"noopener noreferrer\">Journal of Science and Medicine in Sport, 2026</a>). Coaching that adjusts the load and the lifts to your history is the part of private training the research supports most.</p>"
+   ]
+  }
+ ],
+ "personal-trainer-fullerton": [
+  {
+   "before": "        <p class=\"legal-meta\">Private one-on-one strength training on Yorba Linda Blvd, a few minutes east of Fullerton.</p>",
+   "old": [
+    "        <p class=\"legal-meta article-byline\">By Coach Dan Figueroa, ACSM certified personal trainer &middot; Precision Nutrition Level 1 coach &middot; Updated <time datetime=\"2026-11-24\">Nov 24, 2026</time></p>"
+   ],
+   "new": [
+    "        <p class=\"legal-meta article-byline\">By Coach Dan Figueroa, ACSM certified personal trainer &middot; Precision Nutrition Level 1 coach &middot; Updated <time datetime=\"2026-11-28\">Nov 28, 2026</time></p>"
+   ]
+  },
+  {
+   "before": "<p class=\"legal-intro\">Looking for a personal trainer in Fullerton? Fig Performance is a private, one-on-one strength gym at 1284 E. Yorba Linda Blvd in Placentia, a few minutes east of Fullerton on the same road that runs past Cal State Fullerton. It's built for adults over 40 who want to lose fat, build muscle and get stronger, with a coach who measures the results.</p>",
+   "old": [],
+   "new": [
+    "<p>Over 50 and looking for strength coaching near Fullerton? Every plan starts with a movement assessment and an <a href=\"/inbody-scan-placentia\">InBody scan</a>, then training built around your joints, history and goals. Clients here range from their 40s to their 70s, and the assessment sets each plan. See <a href=\"/strength-training-after-50\">strength training after 50</a> for what a program looks like.</p>"
+   ]
+  }
+ ],
+ "personal-trainer-anaheim-hills": [
+  {
+   "before": "        <p class=\"legal-meta\">Private one-on-one strength training in Placentia, a straight shot north of the 91.</p>",
+   "old": [
+    "        <p class=\"legal-meta article-byline\">By Coach Dan Figueroa, ACSM certified personal trainer &middot; Precision Nutrition Level 1 coach &middot; Updated <time datetime=\"2026-11-24\">Nov 24, 2026</time></p>"
+   ],
+   "new": [
+    "        <p class=\"legal-meta article-byline\">By Coach Dan Figueroa, ACSM certified personal trainer &middot; Precision Nutrition Level 1 coach &middot; Updated <time datetime=\"2026-11-28\">Nov 28, 2026</time></p>"
+   ]
+  },
+  {
+   "before": "<p class=\"legal-intro\">Looking for a personal trainer in Anaheim Hills? Fig Performance is a private, one-on-one strength gym at 1284 E. Yorba Linda Blvd in Placentia, a straight shot north from the 91 by Imperial Highway or Lakeview Ave. It's built for adults over 40 who already take care of themselves and want a coach who makes the work count.</p>",
+   "old": [],
+   "new": [
+    "<p>Looking for individualized strength coaching near Anaheim Hills? Each client gets a plan built from a movement assessment and an <a href=\"/inbody-scan-placentia\">InBody scan</a>, and every 50-minute session is coached one on one by Daniel Figueroa, an ACSM certified personal trainer. Clients range from their 40s to their 70s.</p>"
+   ]
+  }
+ ],
+ "personal-trainer-brea": [
+  {
+   "before": "        <p class=\"legal-meta\">Private one-on-one strength training in Placentia, a quick drive south of Brea.</p>",
+   "old": [
+    "        <p class=\"legal-meta article-byline\">By Coach Dan Figueroa, ACSM certified personal trainer &middot; Precision Nutrition Level 1 coach &middot; Updated <time datetime=\"2026-11-24\">Nov 24, 2026</time></p>"
+   ],
+   "new": [
+    "        <p class=\"legal-meta article-byline\">By Coach Dan Figueroa, ACSM certified personal trainer &middot; Precision Nutrition Level 1 coach &middot; Updated <time datetime=\"2026-11-28\">Nov 28, 2026</time></p>"
+   ]
+  },
+  {
+   "before": "<p class=\"legal-intro\">Looking for a personal trainer in Brea? Fig Performance is a private, one-on-one strength gym at 1284 E. Yorba Linda Blvd in Placentia, a quick drive south from Brea down Kraemer Blvd or the 57. It's built for adults over 40 with demanding jobs who want to lose fat, build strength and stop wondering whether their workouts are working.</p>",
+   "old": [],
+   "new": [
+    "<p>For strength and weight loss near Brea, the plan combines coached strength training, a <a href=\"/nutrition-coaching-placentia\">nutrition plan</a> built from foods you already eat, and an <a href=\"/inbody-scan-placentia\">InBody scan</a> that shows whether the weight coming off is fat or muscle.</p>"
+   ]
+  }
+ ],
+ "personal-trainer-yorba-linda": [
+  {
+   "before": "        <p class=\"legal-meta\">Private one-on-one strength training on Yorba Linda Blvd, just across the Placentia line.</p>",
+   "old": [
+    "        <p class=\"legal-meta article-byline\">By Coach Dan Figueroa, ACSM certified personal trainer &middot; Precision Nutrition Level 1 coach &middot; Updated <time datetime=\"2026-11-24\">Nov 24, 2026</time></p>"
+   ],
+   "new": [
+    "        <p class=\"legal-meta article-byline\">By Coach Dan Figueroa, ACSM certified personal trainer &middot; Precision Nutrition Level 1 coach &middot; Updated <time datetime=\"2026-11-28\">Nov 28, 2026</time></p>"
+   ]
+  },
+  {
+   "before": "<p class=\"legal-intro\">Looking for a personal trainer in Yorba Linda? Fig Performance is a private, one-on-one strength gym on E. Yorba Linda Blvd in Placentia, the same road that runs through Yorba Linda, a short drive west. It's built for adults over 40 who already exercise and eat reasonably well, and want the effort to finally show in the mirror and on the scan.</p>",
+   "old": [],
+   "new": [
+    "<p>Looking for a private gym with one-on-one training near Yorba Linda? Every session at Fig Performance is private and coached by Daniel Figueroa, and the doors open at 5 AM Monday through Saturday, a short drive west of Yorba Linda.</p>"
+   ]
+  }
+ ]
+}

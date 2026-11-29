@@ -33,3 +33,7 @@ These scripts generate the guide, service and city pages. `_build/` is excluded 
 - Dan is an ACSM certified personal trainer and a Precision Nutrition Level 1 certified nutrition coach. He is not a registered dietitian.
 - Hours: Mon–Fri 5 AM–8:30 PM, Sat 5 AM–12 PM, closed Sunday.
 - Publish only from this repo. A deploy from any other tool wipes these pages (this happened on Nov 1, 2026).
+
+## After re-running builders (added Nov 28, 2026)
+
+The PubMed paragraphs, city answer paragraphs and "Updated Nov 28" dates on 8 pages were added straight to the HTML. Re-running their builders erases them. After any re-run, run `cd _build && python3 apply_research_patch.py` (safe to run twice). Do NOT re-run `build_post_glp1.py`: its output is older than the live GLP-1 page (it lacks the author link and schema updates), so rebuild it from the live page first. The two new pages, `build_post_creatine.py` and `build_post_muscleloss.py`, are fully built by their scripts.
