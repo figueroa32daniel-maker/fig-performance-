@@ -8,6 +8,8 @@ SLUG = "case-studies"
 ROWS = [
  ("jonathan", "Jonathan, 43", "One pull-up to five, and golf again",
   "A stiff, achy back, a sore shoulder and a new baby. He had quit golf. He plays again."),
+ ("joanna", "Joanna", "227 to 121 lb in 21 months",
+  "A medical device career of meetings and travel. Online coaching built around it."),
  ("rosa", "Rosa, 43", "205 to 169 lb in 11 months",
   "Long shifts, home hungry, dinner undecided. A plan built to survive a bad night."),
  ("ray", "Ray, 64", "218 to 183 lb in 10 months",
@@ -43,7 +45,7 @@ cards = "\n".join(
   for s, n, head, blurb in ROWS)
 
 body = (
- '<p class="legal-intro">Fifteen clients, their numbers, and what actually changed. '
+ '<p class="legal-intro">Sixteen clients, their numbers, and what actually changed. '
  'Some trained one on one at the studio in Placentia. Some were coached online. '
  'Every one of them had tried something before this that did not hold.</p>\n\n'
  '<h2 id="stories">The stories</h2>\n' + cards + "\n\n"
@@ -70,10 +72,10 @@ faqs = [
 html = page(
   SLUG,
   "Client Case Studies | Fig Performance, Placentia CA",
-  "Fifteen Fig Performance clients, their numbers and what changed. Fat loss, strength and training around pain, at the Placentia studio and online with Coach Dan.",
+  "Sixteen Fig Performance clients, their numbers and what changed. Fat loss, strength and training around pain, at the Placentia studio and online with Coach Dan.",
   "Client Case Studies | Fig Performance",
   "Results",
-  "Fifteen clients. Their numbers, and what actually changed.",
+  "Sixteen clients. Their numbers, and what actually changed.",
   "Fat loss, strength, and training around pain. Studio and online.",
   [("stories", "The stories"), ("common", "What they share")],
   body, faqs, "Case studies")
