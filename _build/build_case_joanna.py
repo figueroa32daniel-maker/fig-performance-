@@ -1,8 +1,8 @@
 """Case study: Joanna. Written Nov 29 2026 from Dan's own testimonial text (pasted in chat), used
 in substance. Dan confirmed Joanna agreed to be named and to the photo being used.
-Dan (Nov 29) gave her age, 41, and her own words, used verbatim as the quote. He also said "she's online"; her quote mentions a personal training program in Placentia, so the page does NOT say whether she trains online or in person. Her own records are in kilograms (103 kg to 55 kg, photos dated
+Dan (Nov 29) gave her age, 41, her own words (used verbatim as the quote), and that she is a hybrid client: one in-person session a week, the rest online. At Dan's request the weight labels on the photo were converted from kg to lb (103 kg to 227 lb, 55 kg to 121 lb) and the caption says so. Her own records are in kilograms (103 kg to 55 kg, photos dated
 14.01.2025 and 09.10.2026), so the page shows both units: 227 lb to 121 lb, 106 lb lost in 21 months.
-The photograph itself is NOT edited; the caption gives the pound conversion.
+The photograph labels were converted by us (see the figcaption), nothing else was changed.
 No employer name (Dan said only the corporate medical device industry)."""
 import sys
 from pathlib import Path
@@ -21,7 +21,7 @@ photo = f"""<figure class="case-photo">
     <source type="image/webp" srcset="/assets/case-studies/joanna-480.webp 480w, /assets/case-studies/joanna.webp 960w" sizes="{sizes}">
     <img src="/assets/case-studies/joanna.jpg" srcset="/assets/case-studies/joanna-480.jpg 480w, /assets/case-studies/joanna.jpg 960w" sizes="{sizes}" width="{W}" height="{H}" loading="lazy" decoding="async" alt="Joanna, Fig Performance client: progress photos, before on the left and after on the right">
   </picture>
-  <figcaption>Before and after, shared with Joanna&rsquo;s permission. Joanna tracks in kilograms: 103 kg (227 lb) on the left, 55 kg (121 lb) on the right, dated day.month.year. Individual results vary.</figcaption>
+  <figcaption>Before and after, shared with Joanna&rsquo;s permission. Joanna tracks in kilograms (103 kg and 55 kg), so the weight labels on the photo were converted to pounds. Dates are day.month.year. Individual results vary.</figcaption>
 </figure>
 """
 
@@ -36,7 +36,7 @@ body = """<p class="legal-intro">Joanna, 41, works in the corporate medical devi
 
 <h2 id="changed">What we changed</h2>
 <p>The plan was structured strength training, better nutritional habits and accountability, plus learning how to stay consistent in her busiest weeks. Instead of chasing perfection, she focused on making better decisions one day at a time.</p>
-<p>All of it was built to fit around her calendar, not the other way around. See <a href="/personal-training-placentia">personal training in Placentia</a> or <a href="/online-personal-trainer">online coaching</a>.</p>
+<p>Joanna is a hybrid client: one in-person session a week in Placentia, and online coaching the rest of the week. All of it was built to fit around her calendar, not the other way around. See <a href="/personal-training-placentia">personal training in Placentia</a> and <a href="/online-personal-trainer">online coaching</a>.</p>
 
 <h2 id="now">Where she is now</h2>
 <p>Twenty-one months in, she is 106 pounds lighter. The number on the scale is not the whole story. She made herself a priority without giving up her professional ambitions.</p>
@@ -54,7 +54,7 @@ faqs = [
     ("Can you lose weight with a demanding job and a lot of travel?",
      "Many of our clients do. The plan is built around your schedule, with training and nutrition habits that still work in your busiest weeks, instead of a program that needs a quiet calendar."),
     ("Can training fit around meetings, deadlines and travel?",
-     "Yes. The plan is built around your calendar, with a strength routine and nutrition habits that still work in your busiest weeks. Individual results vary."),
+     "Yes. Joanna trains in person once a week and online the rest of the week, so her plan travels with her. Individual results vary."),
     ("Do I need to follow a strict diet?",
      "No. Joanna did not want a restrictive diet. The focus was better nutritional habits, accountability and consistency, one day at a time."),
     ("How do I start?",
