@@ -1,0 +1,23 @@
+/* /guides hub: answer capsule, comparison table, author box, index cards. Loaded only on /guides pages. */
+.answer-capsule { margin: 14px 0 0; padding: 14px 18px; max-width: 760px; font-size: 1.12rem; line-height: 1.55; color: var(--navy); background: var(--white); border-left: 4px solid var(--gold); }
+.guide-table { margin: 28px 0 32px; overflow-x: auto; -webkit-overflow-scrolling: touch; background: var(--white); border-top: 3px solid var(--gold); }
+.guide-table:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.guide-table .price-table { min-width: 560px; }
+.guide-table caption { text-align: left; padding: 14px 16px 6px; font-family: var(--font-head); font-size: .8125rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--navy); caption-side: top; }
+.guide-table .price-table th, .guide-table .price-table td { font-size: .95rem; line-height: 1.45; }
+.guide-table .price-table tbody th { min-width: 130px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.author-box { margin: 40px 0 8px; padding: 22px 24px; background: var(--navy); color: #fff; border-top: 3px solid var(--gold); }
+.author-box p { color: #fff !important; margin: 0 0 10px; }
+.author-box a:not(.btn) { color: var(--gold); text-decoration: underline; }
+.author-box-label { font-family: var(--font-head); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--gold) !important; }
+.author-box-name { font-family: var(--font-head); font-size: 1.15rem; font-weight: 700; }
+.author-box .btn { margin-top: 6px; }
+.guide-list { list-style: none; margin: 0 0 32px; padding: 0; display: grid; gap: 16px; grid-template-columns: 1fr; }
+.guide-card-item { background: var(--white); border-top: 1px solid var(--line); border-top: 3px solid var(--gold); padding: 18px 20px; }
+.guide-card-item h3 { font-size: 1.1rem; margin: 0 0 8px; line-height: 1.3; }
+.guide-card-item h3 a { color: var(--navy); text-decoration: none; }
+.guide-card-item h3 a:hover { text-decoration: underline; }
+.guide-card-item p { margin: 0 0 10px; }
+.guide-read { font-family: var(--font-head); font-size: .8125rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--navy); }
+@media (min-width: 720px) { .guide-list { grid-template-columns: 1fr 1fr; } }
