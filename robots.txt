@@ -9,4 +9,40 @@ Disallow: /signed
 Disallow: /inbox
 Disallow: /manage
 
+# AI search and answer-engine crawlers: explicitly welcome. A named group overrides the * group, so the private paths are repeated.
+User-agent: GPTBot
+Allow: /
+Disallow: /sign
+Disallow: /signed
+Disallow: /inbox
+Disallow: /manage
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /sign
+Disallow: /signed
+Disallow: /inbox
+Disallow: /manage
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /sign
+Disallow: /signed
+Disallow: /inbox
+Disallow: /manage
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /sign
+Disallow: /signed
+Disallow: /inbox
+Disallow: /manage
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /sign
+Disallow: /signed
+Disallow: /inbox
+Disallow: /manage
+
 Sitemap: https://www.figperformance.com/sitemap.xml

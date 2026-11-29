@@ -41,11 +41,19 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "ExerciseGym",
+  "@type": [
+    "HealthClub",
+    "ExerciseGym",
+    "LocalBusiness"
+  ],
   "@id": "https://www.figperformance.com/#gym",
   "name": "Fig Performance",
   "legalName": "Train With Dan Inc.",
-  "alternateName": ["Train With Dan", "Fig Performance Placentia"],
+  "alternateName": [
+    "Train With Dan Inc.",
+    "Train With Dan",
+    "Fig Performance Placentia"
+  ],
   "slogan": "A strength training facility in Placentia, built for people over 40 who refuse to get weaker.",
   "description": "Private one-on-one personal training facility in Placentia, CA for adults over 40. Strength training, InBody body-composition scans, red light therapy and vibration therapy. No crowds, no waiting on equipment, just you and your coach.",
   "url": "https://www.figperformance.com/",
@@ -61,8 +69,8 @@
   },
   "geo": {
     "@type": "GeoCoordinates",
-    "latitude": 33.888209,
-    "longitude": -117.8396637
+    "latitude": 33.8895,
+    "longitude": -117.8384
   },
   "hasMap": "https://www.google.com/maps/place/Fig+Performance/@33.888209,-117.8396637,17z/data=!3m1!4b1!4m6!3m5!1s0x80dcd5de59fa023b:0x149b5292d4d3ac9!8m2!3d33.888209!4d-117.8396637!16s%2Fg%2F11zcf148_j",
   "openingHoursSpecification": [
@@ -76,7 +84,7 @@
         "Friday"
       ],
       "opens": "05:00",
-      "closes": "20:30"
+      "closes": "20:00"
     },
     {
       "@type": "OpeningHoursSpecification",
@@ -90,69 +98,140 @@
   "email": "trainat@figperformance.com",
   "areaServed": [
     {
-      "@type": "City",
-      "name": "Placentia, CA"
+      "@type": "GeoCircle",
+      "name": "12-mile service radius around Fig Performance, Placentia, CA",
+      "geoMidpoint": {
+        "@type": "GeoCoordinates",
+        "latitude": 33.8895,
+        "longitude": -117.8384
+      },
+      "geoRadius": "19312"
     },
     {
       "@type": "City",
-      "name": "Yorba Linda, CA"
+      "name": "Placentia",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "California"
+      }
     },
     {
       "@type": "City",
-      "name": "Brea, CA"
+      "name": "Yorba Linda",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "California"
+      }
     },
     {
       "@type": "City",
-      "name": "La Habra, CA"
+      "name": "Fullerton",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "California"
+      }
     },
     {
       "@type": "City",
-      "name": "Fullerton, CA"
+      "name": "Brea",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "California"
+      }
     },
     {
       "@type": "City",
-      "name": "Anaheim, CA"
+      "name": "Anaheim",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "California"
+      }
     },
     {
       "@type": "City",
-      "name": "Anaheim Hills, CA"
+      "name": "Anaheim Hills",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "California"
+      }
     },
     {
       "@type": "City",
-      "name": "Orange, CA"
+      "name": "Orange",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "California"
+      }
     },
     {
       "@type": "City",
-      "name": "Villa Park, CA"
+      "name": "Villa Park",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "California"
+      }
     },
     {
       "@type": "City",
-      "name": "Chino Hills, CA"
+      "name": "La Habra",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "California"
+      }
     },
     {
       "@type": "City",
-      "name": "Diamond Bar, CA"
+      "name": "Rowland Heights",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "California"
+      }
     },
     {
       "@type": "City",
-      "name": "Whittier, CA"
+      "name": "Santa Ana",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "California"
+      }
     },
     {
       "@type": "City",
-      "name": "La Mirada, CA"
+      "name": "Garden Grove",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "California"
+      }
     },
     {
       "@type": "City",
-      "name": "Rowland Heights, CA"
+      "name": "Buena Park",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "California"
+      }
+    },
+    {
+      "@type": "City",
+      "name": "Tustin",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "California"
+      }
     }
   ],
   "founder": {
     "@type": "Person",
     "@id": "https://www.figperformance.com/daniel-figueroa#person",
     "url": "https://www.figperformance.com/daniel-figueroa",
-    "sameAs": ["https://www.youtube.com/@DanielFigueroa", "https://www.linkedin.com/in/coachdanielfigueroa/", "https://www.facebook.com/oldschooldan32/", "https://www.tiktok.com/@coachdanielfigueroa"],
+    "sameAs": [
+      "https://www.youtube.com/@DanielFigueroa",
+      "https://www.linkedin.com/in/coachdanielfigueroa/",
+      "https://www.facebook.com/oldschooldan32/",
+      "https://www.tiktok.com/@coachdanielfigueroa"
+    ],
     "name": "Daniel Figueroa",
-    "jobTitle": "Owner & Head Coach",
+    "jobTitle": "Owner & Head Personal Trainer",
     "image": "https://www.figperformance.com/assets/dan.jpg",
     "subjectOf": {
       "@type": "Article",
@@ -199,22 +278,22 @@
   "amenityFeature": [
     {
       "@type": "LocationFeatureSpecification",
-      "name": "InBody body-composition scanner",
+      "name": "InBody Body Composition Scanner",
       "value": true
     },
     {
       "@type": "LocationFeatureSpecification",
-      "name": "Red light therapy",
+      "name": "Red Light Therapy",
       "value": true
     },
     {
       "@type": "LocationFeatureSpecification",
-      "name": "Vibration therapy",
+      "name": "Whole Body Vibration Therapy",
       "value": true
     },
     {
       "@type": "LocationFeatureSpecification",
-      "name": "Strength and cardio equipment",
+      "name": "Private Non-Crowded 1,500 sq ft Studio",
       "value": true
     }
   ],
@@ -225,9 +304,9 @@
   },
   "sameAs": [
     "https://www.instagram.com/figperformance/",
-    "https://www.linkedin.com/company/figperformance/",
     "https://www.yelp.com/biz/fig-performance-placentia",
-    "https://www.google.com/maps?cid=92804455796128457"
+    "https://www.google.com/maps?cid=92804455796128457",
+    "https://www.linkedin.com/company/figperformance/"
   ],
   "makesOffer": [
     {
@@ -240,9 +319,24 @@
     },
     {
       "@type": "Offer",
-      "name": "Fig Strong 90: one-on-one personal training",
-      "description": "A 90-day one-on-one program with Coach Dan: 50-minute sessions, a nutrition program, a training program in the app, support Monday through Saturday and a weekly InBody scan. $60 to $90 a session, billed weekly or monthly, with a 3-month minimum. Your exact rate is set at the free consult.",
-      "priceSpecification": {"@type": "PriceSpecification", "minPrice": "60.00", "maxPrice": "90.00", "priceCurrency": "USD"}
+      "name": "One-on-one personal training (50-minute private session)",
+      "description": "One-on-one 50-minute private coaching with Coach Dan: a nutrition program, a training program in the app, support Monday through Saturday and a weekly InBody scan. $90 per session billed weekly or monthly with a 3-month minimum, or $72 per session when paid 3 months in full (20% savings). Free initial consultation, movement assessment and InBody scan.",
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Weekly or monthly billing, 3-month minimum",
+          "price": "90.00",
+          "priceCurrency": "USD",
+          "unitText": "session"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Paid 3 months in full (20% savings)",
+          "price": "72.00",
+          "priceCurrency": "USD",
+          "unitText": "session"
+        }
+      ]
     },
     {
       "@type": "Offer",
@@ -324,7 +418,7 @@
     }
   }
 }
-</script>
+  </script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -335,7 +429,7 @@
       "name": "What is Fig Performance?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Fig Performance is a private, coach-led strength gym for adults over 40 in Placentia, California. The gym is about 1,500 sq ft, a coach is on the floor whenever it's open, and it never gets crowded. There are two ways to train: one-on-one personal training with Coach Dan ($60 to $90 a session) or semi-private small-group training (from $180 a month). The legal business name is Train With Dan Inc."
+        "text": "Fig Performance is a private, coach-led strength gym for adults over 40 in Placentia, California. The gym is about 1,500 sq ft, a coach is on the floor whenever it's open, and it never gets crowded. There are two ways to train: one-on-one personal training with Coach Dan ($72 to $90 a session) or semi-private small-group training (from $180 a month). The legal business name is Train With Dan Inc."
       }
     },
     {
@@ -391,10 +485,10 @@
       "name": "How much does personal training cost at Fig Performance?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Personal training at Fig Performance is $60 to $90 a session, one-on-one with Coach Dan at the Placentia gym. Your exact rate depends on how often you train, and we give you the number at your free consult. Plans and pricing are on our pricing page."
+        "text": "One-on-one personal training at Fig Performance is $90 per 50-minute session, billed weekly or monthly with a 3-month minimum, or $72 per session when you pay for 3 months in full (a 20% savings). The initial consultation, movement assessment and InBody scan are free. Semi-private small-group training is priced separately, from $180 a month."
       }
     },
-        {
+    {
       "@type": "Question",
       "name": "Does Fig Performance have red light therapy in Placentia?",
       "acceptedAnswer": {
@@ -407,7 +501,7 @@
       "name": "What’s included with each option?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Personal training ($60 to $90 a session, billed weekly or monthly with a 3-month minimum): 50-minute one-on-one sessions with Dan, a nutrition program, a training program in our app and a weekly InBody scan. Your exact rate depends on how often you train, and you get it at the free consult. Semi-private ($180 a month for 1 coached group session a week, $225 for 2, $279 for 3, $345 for 4): 50-minute small-group sessions, a nutrition program, a training program in our app, a weekly InBody scan, and red light and vibration therapy. Both have a 3-month minimum and you can pause with notice. No initiation fee on either plan."
+        "text": "Personal training ($90 a session, billed weekly or monthly with a 3-month minimum, or $72 a session paid 3 months in full): 50-minute one-on-one sessions with Dan, a nutrition program, a training program in our app and a weekly InBody scan. Semi-private ($180 a month for 1 coached group session a week, $225 for 2, $279 for 3, $345 for 4): 50-minute small-group sessions, a nutrition program, a training program in our app, a weekly InBody scan, and red light and vibration therapy. Both have a 3-month minimum and you can pause with notice. No initiation fee on either plan."
       }
     },
     {
@@ -423,7 +517,7 @@
       "name": "Is it worth the money?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Personal training is $60 to $90 a session, billed weekly or monthly, with a 3-month minimum. Your exact rate depends on how often you train, and we give you the number at your free consult. What you get is a coach focused only on you. The consult is free, so you can see the space, meet Dan and decide for yourself."
+        "text": "Personal training is $90 a session, billed weekly or monthly with a 3-month minimum, or $72 a session when you pay for 3 months in full (a 20% savings). What you get is a coach focused only on you. The consult is free, so you can see the space, meet Dan and decide for yourself."
       }
     },
     {
@@ -481,10 +575,26 @@
         "@type": "Answer",
         "text": "Tell Dan about it when you book or at your consult so it's part of your plan from the first session. If you're under a doctor's care for an injury, check with your doctor before starting a new program."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Is personal training at Fig Performance suitable for beginners and for adults 40 to 70 with old back, knee or shoulder injuries?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Fig Performance coaches beginners and adults over 40 one-on-one in a private studio. The free consultation includes a movement assessment and an InBody scan, so exercises and weights are chosen for your current strength and any old injuries. Tell Dan about past back, knee or shoulder problems when you book so they are part of your plan from the first session. If you are under a doctor's care for an injury, check with your doctor before starting a new program."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What separates Fig Performance from commercial gyms in North Orange County?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Fig Performance is a private studio of about 1,500 sq ft with no crowds and no open gym, so nobody is waiting on equipment and your coach is with you for the whole 50-minute one-on-one session. Every client gets a nutrition program, a training program in the app and a weekly InBody scan, and red light therapy and whole body vibration are available on site. It is built for adults over 40 and led by Daniel Figueroa, an ACSM Certified Personal Trainer and Precision Nutrition Level 1 Coach."
+      }
     }
   ]
 }
-</script>
+  </script>
 </head>
 <body>
 
@@ -521,6 +631,8 @@
   </div>
   <span class="shot-tag">Nobody waiting for the rack</span>
 </section>
+
+<section class="answer-capsule" aria-label="About Fig Performance"><div class="wrap"><p class="lede">Fig Performance (founded by Daniel Figueroa, ACSM-CPT &amp; Precision Nutrition L1, formerly Train With Dan) is a private 1,500 sq ft personal training studio at 1284 E. Yorba Linda Blvd in Placentia, CA specializing in injury-safe strength training, body recomposition, InBody tracking, and red light/vibration recovery for adults 40+ across North Orange County, with private sessions from $72&ndash;$90.</p></div></section>
 
 <div class="strip"><div class="wrap"><img class="badge" src="/assets/shield.png" alt="" width="248" height="258"><p class="strip-label">Featured in</p><b>VoyageLA Magazine <span class="yr">2026</span></b></div></div>
 <div class="strip"><div class="wrap"><p class="strip-label">Ranked</p><b><span class="yr">#1</span> Personal Trainer in Placentia</b><b>Business Rate <span class="yr">2026</span></b></div></div>
@@ -655,7 +767,7 @@
 <section class="pricing" id="pricing">
   <div class="wrap">
     <p class="kick">Pricing</p>
-    <h2>One-on-one coaching in Placentia, $60 to $90 a session.</h2>
+    <h2>One-on-one coaching in Placentia, $72 to $90 a session.</h2>
     <p class="lede">Straight numbers up front, because you have probably been quoted a price after a pitch before. Your rate depends on how often you train, and you get the exact figure at the consultation.</p>
 
     <div class="anchor">
@@ -679,14 +791,14 @@
     <div class="fp-plans">
       <div class="plan feat">
         <h3>One-on-one coaching</h3>
-        <div class="price">$60 to $90</div>
-        <p class="per">a session, with everything above included</p>
+        <div class="price">$90</div>
+        <p class="per">a session, or $72 a session when you pay 3 months in full (a 20% savings). 3-month minimum. Everything above included</p>
         <ul>
           <li>50 minutes, one-on-one, coached the whole way through, so your form gets fixed on the rep it goes wrong</li>
           <li>Coaching, programming, tracking, scans, nutrition and text access, all in</li>
-          <li>Your rate is set around how often you train</li>
+          <li>The consult, movement assessment and InBody scan are free</li>
         </ul>
-        <a class="fp-btn fp-btn-hot" href="#consult">Get your exact price</a>
+        <a class="fp-btn fp-btn-hot" href="#consult">Book your free consult</a>
       </div>
       <div class="plan">
         <h3>Semi-private coaching</h3>
@@ -709,7 +821,7 @@
   <div class="wrap">
     <p class="kick">Where the coaching goes deepest</p>
     <h2>One coach, built around what you came in for.</h2>
-    <p class="lede">Every plan is written from scratch. These are the four things people most often walk in wanting. Same $60 to $90 a session, same free consultation.</p>
+    <p class="lede">Every plan is written from scratch. These are the four things people most often walk in wanting. Same $72 to $90 a session, same free consultation.</p>
     <div class="progs">
       <div>
         <span class="ico">Lose body fat</span>
@@ -1430,8 +1542,10 @@
       <details><summary>Can you help if I already work out?</summary><p>Yes, and it is a common starting point. Bring in what you have been doing. We will look at where you are progressing, where you are stuck, and what to change first rather than wiping out everything that is already working.</p></details>
       <details><summary>Can I do this with my work schedule, family and dinners out?</summary><p>The studio opens at 5:00 AM Monday through Saturday, so you can train before work and still be at your desk by seven. Nutrition is built for a normal week, including what to order when you go out. If a week gets away from you, text your coach and we will decide what to do with the time left rather than writing the week off.</p></details>
       <details><summary>How will I know if it's working?</summary><p>We look at your lifts and your body-composition trends alongside whatever matters to you. That might be how your clothes fit, how confidently you move, or something you can do in the gym today that you could not do a month ago.</p></details>
-      <details><summary>How much does personal training cost in Placentia?</summary><p>One-on-one coaching runs $60 to $90 a session, and that includes your coaching, programming, tracked lifts, body scans, nutrition and text access between sessions. Semi-private in a group of three or fewer starts at $180 a month. At the consultation we go over the total for the schedule you are actually considering. Training runs on a three-month minimum, because steady work is what gets results.</p></details>
-      <details><summary>What does personal training cost in Yorba Linda, Brea or Fullerton?</summary><p>Clients drive in from Yorba Linda, Brea, Fullerton and Anaheim, and the pricing is the same wherever you come from: $60 to $90 a session one-on-one, semi-private from $180 a month. If you would rather train at home, in-home sessions are $150 with mileage included.</p></details>
+      <details><summary>How much does personal training cost in Placentia?</summary><p>One-on-one coaching runs $90 a session ($72 when paid 3 months in full), and that includes your coaching, programming, tracked lifts, body scans, nutrition and text access between sessions. Semi-private in a group of three or fewer starts at $180 a month. At the consultation we go over the total for the schedule you are actually considering. Training runs on a three-month minimum, because steady work is what gets results.</p></details>
+      <details><summary>What does personal training cost in Yorba Linda, Brea or Fullerton?</summary><p>Clients drive in from Yorba Linda, Brea, Fullerton and Anaheim, and the pricing is the same wherever you come from: $72 to $90 a session one-on-one, semi-private from $180 a month. If you would rather train at home, in-home sessions are $150 with mileage included.</p></details>
+      <details><summary>Is training here suitable for beginners and for adults 40 to 70 with old back, knee or shoulder injuries?</summary><p>Yes. Fig Performance coaches beginners and adults over 40 one-on-one in a private studio. The free consultation includes a movement assessment and an InBody scan, so exercises and weights are chosen for your current strength and any old injuries. Tell Dan about past back, knee or shoulder problems when you book so they are part of your plan from the first session. If you are under a doctor's care for an injury, check with your doctor before starting a new program.</p></details>
+      <details><summary>What separates Fig Performance from commercial gyms in North Orange County?</summary><p>Fig Performance is a private studio of about 1,500 sq ft with no crowds and no open gym, so nobody is waiting on equipment and your coach is with you for the whole 50-minute one-on-one session. Every client gets a nutrition program, a training program in the app and a weekly InBody scan, and red light therapy and whole body vibration are available on site. It is built for adults over 40 and led by Daniel Figueroa, an ACSM Certified Personal Trainer and Precision Nutrition Level 1 Coach.</p></details>
       <details><summary>Where are you and what are the hours?</summary><p>1284 E. Yorba Linda Blvd, Placentia, CA 92870, behind the Sherwin-Williams. Open Monday to Friday from 5:00 AM to 8:30 PM and Saturday from 5:00 AM to 12:00 PM. Closed Sunday.</p></details>
     </div>
   </div>
@@ -1461,7 +1575,7 @@
       <div><h3>Find a trainer</h3><ul>
         <li><a href="#consult">Personal trainer in Placentia</a></li><li><a href="#consult">Personal trainer in Yorba Linda</a></li>
         <li><a href="#consult">Personal trainer in Brea</a></li><li><a href="#consult">Personal trainer in Fullerton</a></li>
-        <li><a href="#pricing">How much does a personal trainer cost</a></li></ul></div>
+        <li><a href="#pricing">How much does a personal trainer cost</a></li><li><a href="/personal-training-yorba-linda-anaheim-hills">Training: Yorba Linda &amp; Anaheim Hills</a></li><li><a href="/personal-training-fullerton-brea">Training: Fullerton, Brea &amp; La Habra</a></li><li><a href="/personal-training-orange-villa-park">Training: Orange, Villa Park &amp; Tustin</a></li></ul></div>
       <div><h3>Contact</h3><ul>
         <li><a href="tel:+17143967178">(714) 396-7178</a></li>
         <li><a href="mailto:trainat@figperformance.com">trainat@figperformance.com</a></li>
