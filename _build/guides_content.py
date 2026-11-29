@@ -15,7 +15,7 @@ No dashes in copy, ranges are written "2 to 3" (Dan's style rule). No invented c
 
 # PRICING_MODE "requested" = the $90 / $72 figures Dan typed in the Nov 28 task.
 # PRICING_MODE "live"      = the $60 to $90 range that /pricing and _build/README.md say is the only allowed wording.
-PRICING_MODE = "requested"
+PRICING_MODE = "live"
 
 TBL = "table"  # marker
 
@@ -306,7 +306,7 @@ if PRICING_MODE == "requested":
     )
 else:
     P = dict(
-        capsule_price="Fig Performance one-on-one training is $60 to $90 a session with a 3-month minimum.",
+        capsule_price="Fig Performance one-on-one training is $60 to $90 a session with a 3-month minimum, and your exact rate is set at a free consultation that includes an InBody scan.",
         fig_session="$60 to $90 a session (3-month minimum); exact rate set at your free consult",
         fig_monthly="$480 to $720 a month at 8 sessions",
         fig_block=("<p>At Fig Performance, one-on-one training is <strong>$60 to $90 a session</strong> with a 3-month minimum, billed weekly or monthly. "
