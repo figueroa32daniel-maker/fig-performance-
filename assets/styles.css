@@ -1088,3 +1088,23 @@ address { font-style: normal; }
 .guarantee-box{margin:22px 0 0;padding:20px 24px;border:2px solid #C9A227;border-radius:6px;background:#fffaf0}
 .guarantee-box .g-head{margin:0;font-family:'Playfair Display',Georgia,serif;font-size:1.25rem;line-height:1.25;color:#0F1F3D}
 .guarantee-box .g-sub{margin:10px 0 0;font-size:.94rem;line-height:1.6;color:#44506b}
+
+/* AEO comparison tables (semantic <table>, stacks on phones) */
+.aeo-table-wrap { max-width: 880px; margin: 0 auto 12px; background: var(--white); border-top: 3px solid var(--gold); border-radius: 6px; overflow: hidden; }
+.legal-body .aeo-table-wrap { margin-left: 0; }
+.aeo-table { width: 100%; border-collapse: collapse; color: var(--text); font-size: .98rem; line-height: 1.5; }
+.aeo-table caption { text-align: left; padding: 14px 16px 6px; font-size: .9rem; color: var(--muted); caption-side: top; }
+.aeo-table th, .aeo-table td { padding: 14px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.aeo-table thead th { font-family: var(--font-head); font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); background: var(--cream); }
+.aeo-table tbody th { font-weight: 600; color: var(--navy); width: 20%; }
+.aeo-table tbody tr:last-child th, .aeo-table tbody tr:last-child td { border-bottom: 0; }
+.aeo-note { font-size: .88rem; color: var(--muted); margin: 0 0 28px; }
+@media (max-width: 639px) {
+  .aeo-table caption { display: block; width: 100%; }
+  .aeo-table thead { position: absolute; left: -9999px; }
+  .aeo-table, .aeo-table tbody, .aeo-table tr, .aeo-table th, .aeo-table td { display: block; width: 100%; }
+  .aeo-table tr { border-bottom: 1px solid var(--line); padding: 8px 0; }
+  .aeo-table tbody th { width: 100%; padding: 10px 16px 2px; border: 0; }
+  .aeo-table td { padding: 6px 16px; border: 0; }
+  .aeo-table td::before { content: attr(data-label); display: block; font-family: var(--font-head); font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+}

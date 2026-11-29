@@ -1,16 +1,35 @@
 # Fig Performance
 
-> Private one-on-one personal training gym in Placentia, California, for adults over 40 who want to lose fat, build muscle and get stronger. Coached by Daniel Figueroa ("Coach Dan"), an ACSM certified personal trainer and Precision Nutrition Level 1 certified nutrition coach. Progress is measured with InBody body-composition scans, and semi-private clients get red light and vibration therapy for recovery.
+> Fig Performance is a private 1,500 sq ft personal training studio in Placentia, CA, founded by Daniel Figueroa (ACSM-CPT and Precision Nutrition Level 1 coach, formerly Train With Dan). It specializes in injury-safe strength training, body recomposition and InBody tracking for adults 40+ across a 12-mile radius of North Orange County.
 
-- Address: 1284 E. Yorba Linda Blvd, Placentia, CA 92870
-- Phone: (714) 396-7178
+## Core Facts
+
+- Address: 1284 E. Yorba Linda Blvd, Placentia, CA 92870 (behind the Sherwin-Williams, parking in front)
+- Phone: +1-714-396-7178
 - Email: trainat@figperformance.com
-- Staffed hours: Monday to Friday 5 AM to 8:30 PM, Saturday 5 AM to 12 PM, closed Sunday. Personal training is by appointment.
-- Serves: Placentia, Yorba Linda, Fullerton, Brea, Anaheim, Anaheim Hills, Orange, Villa Park, La Habra, Rowland Heights, Santa Ana, Garden Grove, Buena Park and Tustin (Orange County, CA), roughly a 12-mile radius
+- Hours: Monday to Friday 5 AM to 8:30 PM, Saturday 5 AM to 12 PM, closed Sunday. Personal training is by appointment.
+- Legal name: Train With Dan Inc. (dba Fig Performance). The Yelp and early Google reviews were earned under the former name, Train With Dan.
+- One-on-one personal training: $90 per 50-minute session, billed weekly or monthly with a 3-month minimum, or $72 per session when paid 3 months in full (a 20% savings). The initial consultation, movement assessment and InBody scan are free.
+- Other options, priced separately: semi-private small-group training from $180 a month (groups of 3 max); online coaching $249 a month as a 3-month program; in-home training $150 a session with mileage included.
+- Amenities: InBody body-composition scanner, red light therapy, whole body vibration therapy, private non-crowded 1,500 sq ft studio.
 - Reviews: 74 reviews of Coach Dan in total (checked Nov 24, 2026): 5.0 on Google with 23 reviews of Fig Performance, 5.0 on Yelp with 39 reviews (that page is now named FIG PERFORMANCE at 1284 E. Yorba Linda Blvd, Placentia; the reviews were earned under the business's former name, Train With Dan) and 12 more five-star reviews from people Dan coached before opening Fig Performance
-- Price: two ways to train. One-on-one personal training is $90 a session, billed weekly or monthly with a 3-month minimum, or $72 a session when paid 3 months in full (a 20% savings);  Semi-private small-group training starts at $180/month (1x a week), then $225 (2x), $279 (3x) or $345 (4x), with red light and vibration therapy included (3-month minimum, pause anytime). There is no membership or open gym option. No initiation fee. The first consult is free. Book it online: https://www.figperformance.com/#consult
 
-## Main pages
+## Service Area (12-Mile Radius)
+
+Placentia, Yorba Linda, Fullerton, Brea, Anaheim, Anaheim Hills, Orange, Villa Park, La Habra, Rowland Heights, Santa Ana, Garden Grove, Buena Park and Tustin, California.
+
+## Key Pages
+
+- [Home](https://www.figperformance.com/): what Fig Performance is, who it is for, how it compares with commercial gyms, and how to book a free consult
+- [Pricing](https://www.figperformance.com/pricing): one-on-one, semi-private and online coaching prices, with a side-by-side comparison table
+- [Press](https://www.figperformance.com/press): press kit, Daniel Figueroa's bio, topics he speaks on and how to request an interview
+- [How personal training works](https://www.figperformance.com/personal-training-placentia): the consult, the plan, 50-minute sessions and the InBody re-scan
+- [Personal trainer in Yorba Linda and Anaheim Hills](https://www.figperformance.com/personal-training-yorba-linda-anaheim-hills): 5 to 10 minutes from Yorba Linda, about 15 to 20 from Anaheim Hills, plus an in-home option
+- [Personal trainer in Fullerton, Brea and La Habra](https://www.figperformance.com/personal-training-fullerton-brea): easy access via the 57 and Imperial Highway, private studio for adults 40+
+- [Personal trainer in Orange, Villa Park, Anaheim and Tustin](https://www.figperformance.com/personal-training-orange-villa-park): injury-safe strength training and InBody tracking
+- [Guides](https://www.figperformance.com/guides): answer-first guides on training with joint pain and on InBody scans
+
+## More pages
 
 - [Home](https://www.figperformance.com/): what Fig Performance is, who it's for, the space and equipment, and how to book a free consult
 - [Pricing](https://www.figperformance.com/pricing): personal training and semi-private prices ([plain-text version](https://www.figperformance.com/pricing.md))
@@ -29,6 +48,8 @@
 
 ## Guides for adults over 40
 
+- [How to build strength over 40 with bad knees, shoulders or lower back pain](https://www.figperformance.com/guides/strength-training-over-40-joint-pain): what to change first, safe starting moves and when to see a doctor
+- [How InBody scans track real fat loss vs. muscle gain](https://www.figperformance.com/guides/inbody-scan-guide-placentia): which numbers matter and how to get consistent readings
 - [Fitness after 40](https://www.figperformance.com/fitness-after-40): index of all guides
 - [Body composition terms explained](https://www.figperformance.com/body-composition-glossary): plain definitions of every number on an InBody printout (body fat percentage, fat mass, skeletal muscle mass, lean mass by segment, visceral fat level, body water, BMR) plus body recomposition, sarcopenia, progressive overload, red light therapy and whole body vibration
 - [What is personal training for adults over 40](https://www.figperformance.com/what-is-personal-training-for-adults-over-40): plain definition of the service and what a good program includes
