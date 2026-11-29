@@ -8,8 +8,8 @@ SLUG = "case-studies"
 ROWS = [
  ("jonathan", "Jonathan, 43", "One pull-up to five, and golf again",
   "A stiff, achy back, a sore shoulder and a new baby. He had quit golf. He plays again."),
- ("joanna", "Joanna", "227 to 121 lb in 21 months",
-  "A medical device career of meetings and travel. Online coaching built around it."),
+ ("joanna", "Joanna, 41", "227 to 121 lb in 21 months",
+  "A medical device career of meetings and travel. A plan built around it, not against it."),
  ("rosa", "Rosa, 43", "205 to 169 lb in 11 months",
   "Long shifts, home hungry, dinner undecided. A plan built to survive a bad night."),
  ("ray", "Ray, 64", "218 to 183 lb in 10 months",
