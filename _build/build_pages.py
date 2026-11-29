@@ -125,6 +125,14 @@ TAKEAWAYS = {
         "Lower estrogen moves fat to your belly, and you lose 3% to 8% of muscle per decade after 30.",
         "Lift 2 to 3 times a week and get stronger every week. Muscle is a byproduct of strength.",
         "Eat in a small deficit built on whole, fiber-rich foods, with at least 1.2 g of protein per kg a day."],
+    "creatine-after-40": [
+        "In older adults, creatine plus training added a little strength and cut body fat slightly.",
+        "The muscle size gain is very small, so it is a minor add-on, not a shortcut.",
+        "Most studies are of younger men. Check with your doctor first, especially with kidney issues."],
+    "muscle-loss-after-40": [
+        "Resistance training is the main tool for holding muscle as you age.",
+        "Adding protein and some cardio gives the best mix of muscle, fat loss and function.",
+        "Losing weight without lifting costs lean mass. Lifting protects it."],
     "glp-1-muscle-loss": [
         "On GLP-1s, a big share of the weight lost can be muscle.",
         "Protect it: hit your protein, lift 2 to 3 times a week, eat enough and walk daily.",
