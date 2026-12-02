@@ -1,43 +1,43 @@
 {
  "StreetInsider": {
   "file": "streetinsider.webp",
-  "w": 150,
-  "h": 56
+  "w": 232,
+  "h": 79
  },
  "WPGX FOX 28": {
   "file": "wpgx-fox-28.webp",
-  "w": 122,
-  "h": 44
+  "w": 480,
+  "h": 160
  },
  "WDFX FOX 34": {
   "file": "wdfx-fox-34.webp",
-  "w": 88,
-  "h": 32
+  "w": 480,
+  "h": 160
  },
  "FOX Illinois": {
   "file": "fox-illinois.webp",
-  "w": 120,
-  "h": 70
+  "w": 480,
+  "h": 272
  },
  "WTNZ FOX 43": {
   "file": "wtnz-fox-43.webp",
-  "w": 131,
-  "h": 60
+  "w": 480,
+  "h": 216
  },
  "ABC 12": {
   "file": "abc-12.webp",
-  "w": 102,
-  "h": 23
+  "w": 480,
+  "h": 117
  },
  "CW 18 Milwaukee": {
   "file": "cw-18-milwaukee.webp",
-  "w": 122,
-  "h": 40
+  "w": 480,
+  "h": 177
  },
  "CBS 19 News": {
   "file": "cbs-19-news.webp",
-  "w": 106,
-  "h": 35
+  "w": 480,
+  "h": 143
  },
  "WAOW": {
   "file": "waow.webp",
@@ -128,5 +128,10 @@
   "file": "kwwl.webp",
   "w": 85,
   "h": 22
+ },
+ "NBC Right Now": {
+  "file": "nbc-right-now.webp",
+  "w": 311,
+  "h": 105
  }
 }

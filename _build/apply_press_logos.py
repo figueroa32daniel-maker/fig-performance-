@@ -8,7 +8,7 @@ R = __import__('os').path.dirname(__import__('os').path.dirname(__import__('os')
 F = json.load(open(R + '_build/press_logo_files.json'))
 cov = [x['name'] for x in json.load(open(R + '_build/press_coverage.json'))]
 home = {'FOX Illinois':'FOX Illinois','ABC 12':'ABC 12','NBC Right Now':'NBC Right Now','CBS 19 News':'CBS 19 News','CW 18 Milwaukee':'CW 18 Milwaukee','StreetInsider':'StreetInsider','NBC News 4 (KVOA)':'KVOA','FOX 43 (WTNZ)':'WTNZ FOX 43'}
-alt = {'WPGX FOX 28':'FOX 28 (WPGX)','WDFX FOX 34':'FOX 34 (WDFX)','WTNZ FOX 43':'FOX 43 (WTNZ)','CW 18 Milwaukee':'CW 18 Milwaukee','CBS 19 News':'CBS 19 News','KVOA':'NBC News 4 Tucson (KVOA)'}
+alt = {'NBC Right Now':'NBC Right Now (NonStop Local, Tri-Cities Yakima)','WPGX FOX 28':'FOX 28 (WPGX)','WDFX FOX 34':'FOX 34 (WDFX)','WTNZ FOX 43':'FOX 43 (WTNZ)','CW 18 Milwaukee':'CW 18 Milwaukee','CBS 19 News':'CBS 19 News','KVOA':'NBC News 4 Tucson (KVOA)'}
 def img(key, cls, name):
     e = F[key]
     return '<img class="%s" src="/assets/press-logos/%s" alt="%s logo" width="%d" height="%d" loading="lazy" decoding="async">' % (cls, e['file'], html.escape(name), e['w'], e['h'])
