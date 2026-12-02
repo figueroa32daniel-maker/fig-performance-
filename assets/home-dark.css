@@ -317,3 +317,7 @@ a.tcard:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.press-strip-list a{transition:none}}
 .press-strip-note{margin:14px 0 0;text-align:center;font-size:.86rem;color:var(--fp-muted)}
 .press-strip-meta span{flex-basis:100%;text-align:center;font-size:.72rem;color:var(--fp-muted-2)}
+.press-strip-list a .pl-img{display:block;height:28px;width:auto;max-width:132px;object-fit:contain}
+.press-strip-list a .pl-mono{filter:brightness(0) invert(1);opacity:.85;transition:opacity .15s ease}
+.press-strip-list a:hover .pl-mono{opacity:1}
+@media (max-width:719px){.press-strip-list a .pl-img{height:24px;max-width:116px}}
