@@ -1,0 +1,132 @@
+{
+ "StreetInsider": {
+  "file": "streetinsider.webp",
+  "w": 150,
+  "h": 56
+ },
+ "WPGX FOX 28": {
+  "file": "wpgx-fox-28.webp",
+  "w": 122,
+  "h": 44
+ },
+ "WDFX FOX 34": {
+  "file": "wdfx-fox-34.webp",
+  "w": 88,
+  "h": 32
+ },
+ "FOX Illinois": {
+  "file": "fox-illinois.webp",
+  "w": 120,
+  "h": 70
+ },
+ "WTNZ FOX 43": {
+  "file": "wtnz-fox-43.webp",
+  "w": 131,
+  "h": 60
+ },
+ "ABC 12": {
+  "file": "abc-12.webp",
+  "w": 102,
+  "h": 23
+ },
+ "CW 18 Milwaukee": {
+  "file": "cw-18-milwaukee.webp",
+  "w": 122,
+  "h": 40
+ },
+ "CBS 19 News": {
+  "file": "cbs-19-news.webp",
+  "w": 106,
+  "h": 35
+ },
+ "WAOW": {
+  "file": "waow.webp",
+  "w": 105,
+  "h": 26
+ },
+ "WQOW": {
+  "file": "wqow.webp",
+  "w": 106,
+  "h": 25
+ },
+ "KAKE": {
+  "file": "kake.webp",
+  "w": 109,
+  "h": 15
+ },
+ "KTEN": {
+  "file": "kten.webp",
+  "w": 101,
+  "h": 38
+ },
+ "KPVI": {
+  "file": "kpvi.webp",
+  "w": 109,
+  "h": 36
+ },
+ "WXOW": {
+  "file": "wxow.webp",
+  "w": 105,
+  "h": 25
+ },
+ "KHQA": {
+  "file": "khqa.webp",
+  "w": 127,
+  "h": 25
+ },
+ "WFXG": {
+  "file": "wfxg.webp",
+  "w": 123,
+  "h": 56
+ },
+ "KTVO": {
+  "file": "ktvo.webp",
+  "w": 119,
+  "h": 22
+ },
+ "KMZU": {
+  "file": "kmzu.webp",
+  "w": 121,
+  "h": 56
+ },
+ "KVOA": {
+  "file": "kvoa.webp",
+  "w": 85,
+  "h": 26
+ },
+ "KTBS": {
+  "file": "ktbs.webp",
+  "w": 94,
+  "h": 33
+ },
+ "KITV": {
+  "file": "kitv.webp",
+  "w": 103,
+  "h": 23
+ },
+ "KJAS": {
+  "file": "kjas.webp",
+  "w": 104,
+  "h": 24
+ },
+ "WENY": {
+  "file": "weny.webp",
+  "w": 131,
+  "h": 65
+ },
+ "WBOC": {
+  "file": "wboc.webp",
+  "w": 80,
+  "h": 31
+ },
+ "WKOW": {
+  "file": "wkow.webp",
+  "w": 96,
+  "h": 24
+ },
+ "KWWL": {
+  "file": "kwwl.webp",
+  "w": 85,
+  "h": 22
+ }
+}
