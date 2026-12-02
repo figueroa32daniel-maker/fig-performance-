@@ -301,3 +301,17 @@ a.tcard:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
 .hero-stats b{display:block;font-family:var(--display);font-weight:900;font-size:clamp(1.45rem,3.4vw,1.85rem);letter-spacing:-.03em;color:var(--hot);line-height:1.05}
 .hero-stats span{display:block;font-family:var(--display);font-weight:700;font-size:.66rem;letter-spacing:.13em;text-transform:uppercase;color:var(--fp-muted);margin-top:7px;line-height:1.55}
 @media(max-width:560px){.hero-stats{padding:14px 2px}.hero-stats>div{padding:6px 14px;flex:1 1 100%}.hero-stats>div+div{border-top:1px solid var(--fp-line);margin-top:10px;padding-top:12px}}
+
+/* Press strip below hero (Dec 1, 2026) */
+.press-strip{background:var(--ink-2);border-top:1px solid var(--fp-line);padding:26px 0 22px;text-align:center}
+.press-strip .strip-label{margin:0 0 14px}
+.press-strip-list{list-style:none;margin:0 auto;padding:0;max-width:1000px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--fp-line);border-left:1px solid var(--fp-line)}
+.press-strip-list li{border-right:1px solid var(--fp-line);border-bottom:1px solid var(--fp-line)}
+.press-strip-list a{display:flex;align-items:center;justify-content:center;min-height:56px;padding:10px 12px;font-family:var(--display);font-weight:800;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--fp-text);text-decoration:none;transition:color .15s ease}
+.press-strip-list a:hover{color:var(--hot)}
+.press-strip-list a:focus-visible{outline:2px solid var(--hot);outline-offset:-2px}
+.press-strip-meta{margin:14px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px;font-size:.78rem;color:var(--fp-muted-2)}
+.press-strip-all{color:var(--fp-muted);text-decoration:underline;text-underline-offset:3px}
+.press-strip-all:hover{color:var(--hot)}
+@media (max-width:719px){.press-strip-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.press-strip-list a{transition:none}}
