@@ -109,3 +109,59 @@
 /* 7. Section labels the same size everywhere */
 .ed .kicker { font-size: .8125rem; letter-spacing: .22em; }
 .ed .rule-label { font-size: .8125rem; }
+
+
+/* Shared FIG interior design, derived from the approved dark homepage.
+   Keep existing responsive layouts, semantic content and mobile navigation. */
+@font-face{font-family:Archivo;font-style:normal;font-weight:400 900;font-display:swap;src:url("/assets/fonts/archivo-latin-var.woff2") format("woff2")}
+body.ed{
+ --fp-bg:#0B0E14;--fp-panel:#121724;--fp-raised:#1A2132;--fp-accent:#FFA62B;--fp-fg:#E8E5DF;--fp-secondary:#9BA3B4;
+ --navy:var(--fp-fg);--navy-2:var(--fp-raised);--navy-3:var(--fp-bg);--cream:var(--fp-bg);--beige:var(--fp-panel);--white:var(--fp-panel);--text:var(--fp-fg);--muted:var(--fp-secondary);--line:rgba(255,255,255,.14);--gold:var(--fp-accent);--gold-text:var(--fp-accent);--gold-light:var(--fp-accent);--on-navy:var(--fp-fg);--on-navy-muted:var(--fp-secondary);--ed-ink:var(--fp-fg);--ed-ground:var(--fp-bg);--ed-line:var(--line);--ed-soft:var(--fp-secondary);--ed-gold:var(--fp-accent);--ed-gold-ink:var(--fp-accent);--ed-rule:var(--line);--ed-serif:Archivo,system-ui,sans-serif;--font-head:Archivo,system-ui,sans-serif;--radius:10px;--radius-sm:6px;
+ color:var(--fp-fg);background:var(--fp-bg);color-scheme:dark;font-family:Inter,system-ui,sans-serif;caret-color:var(--fp-accent);scrollbar-color:var(--fp-secondary) var(--fp-bg)
+}
+.ed h1,.ed h2,.ed h3{font-family:var(--font-head);font-weight:900;letter-spacing:-.035em;color:var(--fp-fg)}
+.ed h1{line-height:1.06}.ed h2{line-height:1.13}.ed h3{line-height:1.25}
+.ed .container{max-width:1280px;padding-inline:clamp(20px,4vw,40px)}
+.ed .section-beige,.ed .legal-hero{background:var(--fp-panel)}
+.ed .section-cream,.ed .section-white,.ed .section-navy{background:var(--fp-bg);color:var(--fp-fg)}
+.ed .legal-hero{padding-block:clamp(56px,8vw,106px);border-color:var(--line)}
+.ed .legal-hero h1{font-size:clamp(2.35rem,5.5vw,4.5rem);max-width:24ch;line-height:1.05;letter-spacing:-.035em}
+.ed .kicker{color:var(--fp-accent);font-family:var(--font-head);font-weight:800;letter-spacing:.2em}
+.ed .legal-meta,.ed .pricing-lede,.ed .faq-a,.ed .legal-body p,.ed .legal-body li{color:var(--fp-secondary)}
+.ed .legal-body{background:var(--fp-panel);border:1px solid var(--line);border-radius:10px}
+.ed .legal-body h2{font-size:clamp(1.4rem,2.6vw,1.9rem)}
+.ed .legal-body h3{font-size:1.15rem}
+.ed .legal-body a:not(.btn),.ed .legal-toc a:hover,.ed .guide-read{color:var(--fp-accent)}
+.ed .legal-toc,.ed .article-page .legal-toc,.ed .answer-capsule,.ed .guide-card-item,.ed .faq-item,.ed .step,.ed .price-card,.ed .first-month,.ed .price-table-wrap,.ed .guide-table,.ed .feature,.ed .visit-card,.ed .review,.ed .consult-explainer,.ed .author-box,.ed .legal-contact,.ed .takeaways,.ed .guarantee-box{background:var(--fp-panel);color:var(--fp-fg);border:1px solid var(--line);border-radius:10px;box-shadow:none}
+.ed .answer-capsule,.ed .author-box,.ed .guarantee-box{border-left:3px solid var(--fp-accent)}
+.ed .answer-capsule{font-size:1.08rem;line-height:1.6;color:var(--fp-fg)}
+.ed .legal-toc-title,.ed .faq-group,.ed .card-tag,.ed .site-footer h2{font-family:var(--font-head);font-weight:800;color:var(--fp-accent)}
+.ed .legal-toc a,.ed .faq-item summary,.ed .guide-card-item h3 a{color:var(--fp-fg)}
+.ed .faq-item summary{font-family:var(--font-head);font-weight:700}
+.ed .faq-item summary svg{stroke:var(--fp-accent)}
+.ed .btn{font-family:var(--font-head);font-weight:800;letter-spacing:.07em;border-radius:6px;min-height:44px}
+.ed .btn-primary,.ed .legal-body a.btn-primary,.ed .consult-explainer .btn-primary,.ed .site-footer .btn-primary{background:var(--fp-accent);border-color:var(--fp-accent);color:#13161C;box-shadow:0 10px 30px rgba(255,166,43,.15)}
+.ed .btn-primary:hover,.ed .consult-explainer .btn-primary:hover{background:#FFB850;color:#13161C}
+.ed .btn-secondary{color:var(--fp-fg);border-color:var(--line);background:transparent}
+.ed .btn-secondary:hover{color:var(--fp-accent);border-color:var(--fp-accent);background:transparent}
+.ed .site-header{background:rgba(11,14,20,.95);border-color:var(--line)}
+.ed .brand img{height:38px;width:auto}
+.ed .nav ul a,.ed .header-phone{color:var(--fp-fg);font-family:var(--font-head);font-weight:800}
+.ed .nav ul a:hover,.ed .nav a[aria-current=page]{color:var(--fp-accent)}
+.ed .nav-toggle,.ed .header-phone{border-color:var(--line)}
+.ed .nav-toggle span{background:var(--fp-fg)}
+.ed .nav{background-color:transparent}
+@media(max-width:959px){.ed .nav{background:var(--fp-bg)}}
+.ed .site-footer{background:var(--fp-bg);color:var(--fp-secondary);border-top:1px solid var(--line)}
+.ed .site-footer a{color:var(--fp-fg)}
+.ed .price-card.featured{border:1px solid var(--fp-accent)}
+.ed .price-card.featured .card-tag{background:var(--fp-accent);color:#13161C}
+.ed .price-card.featured .tiers strong,.ed .price-card.featured .price .amount{color:var(--fp-accent)}
+.ed .price-card h3,.ed .pricing-lede strong,.ed .tiers strong,.ed .price-table tbody th,.ed .price-table strong{color:var(--fp-fg)}
+.ed .guarantee-box .g-head{font-family:var(--font-head);font-weight:800;color:var(--fp-fg)}
+.ed .guarantee-box .g-sub{color:var(--fp-secondary)}
+.ed .price-table thead th{background:var(--fp-raised)}
+.ed #fig-cost-calculator{max-width:720px;padding:clamp(20px,4vw,36px);border:1px solid var(--line);border-radius:10px;background:var(--fp-panel);margin:24px 0}
+.ed #fig-cost-calculator select{font:inherit;color:var(--fp-fg);background:var(--fp-raised);border:1px solid var(--line);border-radius:6px;padding:12px;width:100%;max-width:360px}
+.ed #fig-cost-output{display:block;color:var(--fp-accent);font-family:var(--font-head);font-size:clamp(1.2rem,3vw,1.65rem);font-weight:800}
+.ed :focus-visible{outline-color:var(--fp-accent)}
