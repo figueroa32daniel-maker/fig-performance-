@@ -165,3 +165,19 @@ body.ed{
 .ed #fig-cost-calculator select{font:inherit;color:var(--fp-fg);background:var(--fp-raised);border:1px solid var(--line);border-radius:6px;padding:12px;width:100%;max-width:360px}
 .ed #fig-cost-output{display:block;color:var(--fp-accent);font-family:var(--font-head);font-size:clamp(1.2rem,3vw,1.65rem);font-weight:800}
 .ed :focus-visible{outline-color:var(--fp-accent)}
+
+/* Homepage footer layout for all converted interiors; preserve legal links. */
+.ed .foot{border-top:1px solid var(--line);padding:52px 0 36px;font-size:.92rem;background:var(--fp-bg);color:var(--fp-secondary)}
+.ed .foot .wrap{width:100%;max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+.ed .foot-grid{display:grid;gap:34px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.ed .foot-grid{grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr))}}
+.ed .foot h3{font-size:.71rem;font-family:var(--font-head);font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--fp-accent);margin:0 0 16px}
+.ed .foot ul{list-style:none;margin:0;padding:0}
+.ed .foot li{margin-bottom:10px;color:var(--fp-secondary);overflow-wrap:anywhere}
+.ed .foot p,.ed .foot a{color:var(--fp-secondary)}
+.ed .foot a{text-decoration:none}.ed .foot a:hover{color:var(--fp-accent)}
+.ed .foot .bottom{border-top:1px solid var(--line);margin-top:38px;padding-top:22px;font-size:.84rem}
+.ed .fp-footer-logo{height:40px;width:auto;margin-bottom:16px}
+.ed .fp-footer-intro{margin:0;max-width:36ch;font-size:.92rem}
+.ed .fp-footer-legal{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:14px}
+@media(max-width:767px){body.ed.has-mobile-cta .foot{padding-bottom:96px}}
