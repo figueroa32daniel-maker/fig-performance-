@@ -15,7 +15,7 @@ ARTICLES = [
         "kicker": "InBody scan",
         "summary": "Where to get an InBody scan near Yorba Linda, Fullerton, Brea and Anaheim Hills, how to prepare and what it costs.",
         "capsule": "Fig Performance in Placentia offers an InBody body composition scan with a free consultation, and you do not have to buy training to book it. Yorba Linda, Fullerton, Brea and Anaheim Hills clients drive in for it. Semi-private clients are scanned weekly, and one-on-one clients are re-scanned as part of their program.",
-        "toc": [("where", "Where to go"), ("measures", "What it measures"), ("prepare", "How to prepare"), ("trend", "Why the trend matters"), ("cost", "What it costs"), ("book", "How to book")],
+        "toc": [("where", "Where to go"), ("measures", "What it measures"), ("prepare", "How to prepare"), ("trend", "Why the trend matters"), ("consult", "At the consultation"), ("cost", "What it costs"), ("book", "How to book")],
         "table": {
             "caption": "Ways to get an InBody scan at Fig Performance",
             "head": ["", "Free consultation", "Semi-private coaching", "One-on-one coaching"],
@@ -37,6 +37,9 @@ ARTICLES = [
 
 <h2 id="trend">Why does the trend matter more than one scan?</h2>
 <p>A lab method like DEXA is more precise for a single body fat percentage. Where InBody earns its place in training is tracking change. Scanned under similar conditions, it shows whether fat is going down and muscle is holding or going up, even when the scale barely moves. After 40 that is the question that matters, because it is common for weight to stay flat while muscle slowly drops. Our <a href="/muscle-loss-after-40">muscle loss after 40 guide</a> goes deeper. Coach Dan watches visceral fat on the scan as well, and uses a level under 6 as his working target. Weekly readings are data to collect, not a reason to expect visible change every seven days.</p>
+
+<h2 id="consult">What happens at the consultation?</h2>
+<p>You arrive, step on the scanner and get a baseline in about a minute. Coach Dan then walks you through every number on the printout: body fat, skeletal muscle, lean mass by body segment, visceral fat, body water and basal metabolic rate. From there he asks what you want, what you have tried and anything that hurts, and explains what he would change and what he would leave alone. The Fig method is scan, plan, train, recover and re-scan, so the first scan sets the baseline that every later scan is compared against. You leave with your numbers whether or not you decide to train here.</p>
 
 <h2 id="cost">What does it cost?</h2>
 <p>The first scan is free with a consultation. If you train here, one-on-one coaching is $60 to $90 a session with a 3-month minimum, and the exact rate is set at your free consult and given in writing. Semi-private coaching starts at $180 a month, includes a weekly InBody scan, red light therapy and whole-body vibration, and groups are limited to three people. See <a href="/pricing">pricing</a> for the full details.</p>
@@ -61,7 +64,7 @@ ARTICLES = [
         "kicker": "Beginners over 50",
         "summary": "A plain guide for beginners over 50 in Placentia, Yorba Linda, Fullerton and Brea: what the first weeks look like and what it costs.",
         "capsule": "If you are over 50 and new to lifting, the safest way to start is with a coach who builds the program around your joints, your history and your numbers. At Fig Performance in Placentia, that begins with a free consultation and an InBody scan. One-on-one coaching is $60 to $90 a session, and semi-private starts at $180 a month.",
-        "toc": [("why", "Why start now"), ("first", "The first weeks"), ("coach", "Why a coach helps"), ("cost", "What it costs"), ("close", "Who it fits"), ("book", "How to start")],
+        "toc": [("why", "Why start now"), ("first", "The first weeks"), ("sample", "A beginner session"), ("coach", "Why a coach helps"), ("cost", "What it costs"), ("close", "Who it fits"), ("book", "How to start")],
         "table": {
             "caption": "Ways a beginner over 50 can start strength training",
             "head": ["", "On your own", "Large group class", "Coached at Fig Performance"],
@@ -78,6 +81,9 @@ ARTICLES = [
 
 <h2 id="first">What do the first weeks look like?</h2>
 <p>Expect to start lighter than you think. The first sessions are about learning a handful of patterns: a squat, a hip hinge, a press, a pull and a carry. Your coach checks how your shoulders, hips, knees and back move, and works around anything that hurts. Early progress usually comes from your nervous system learning the movements, so you can feel stronger within weeks while the muscle itself builds more slowly. Coach Dan tells true beginners to expect roughly a pound of muscle a month early on, and for the scale to tell you very little, which is why we use an <a href="/inbody-scan-placentia">InBody scan</a> to track it. Protein, enough rest between sessions and an honest conversation about sleep matter as much as the workouts. If you want to see what a first dumbbell routine looks like, start with our <a href="/dumbbell-workout-for-beginners-over-50">dumbbell workout for beginners over 50</a>.</p>
+
+<h2 id="sample">What might a beginner session include?</h2>
+<p>Most first routines are built from a few simple lifts done with light dumbbells: a goblet squat, a dumbbell Romanian deadlift, a press, a one-arm row and a farmer's carry. Coach Dan's starting weights for beginners over 50 are in our <a href="/dumbbell-workout-for-beginners-over-50">dumbbell workout guide</a>. For example, a one-arm row usually starts at about 20 to 30 pounds for men and 15 to 20 for women, and a flat or incline press at about 20 to 25 pounds for men and 15 to 20 for women. These are starting points, not goals. A coach adjusts them to you, and the first month is about clean reps, a full range you can control and finishing each session feeling like you could have done a little more.</p>
 
 <h2 id="coach">Why work with a coach instead of starting alone?</h2>
 <p>You are more likely to keep going when someone adjusts the plan, watches your form and notices when a movement does not feel right. Teresa, 60, could not do a bodyweight exercise because of a shoulder injury. She did her first pull-up in about three months. That kind of progress needs a plan built around the injury, not a generic template. If you have a medical condition, see your doctor before you start, and tell your coach about anything you have been told to avoid.</p>
