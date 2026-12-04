@@ -126,7 +126,7 @@
   if (rc !== null) { $("f-recurring").value = rc; lock($("f-recurring")); prefilled.push("recurring"); }
   /* Standard plans: fill the amounts from the agreed session rate + sessions + billing,
      when the link doesn't set the amounts directly. Sessions are quoted as a range
-     (for example $90, or $72 paid in full) and the rate is agreed at the consult, so the rate MUST come from the
+     ($60 to $90) and the rate is agreed at the consult, so the rate MUST come from the
      link: /sign?...&rate=75. Without it nothing is prefilled, because this is a contract
      and a guessed number does not belong on one.
      Weekly = rate x sessions; monthly = rate x 4 x sessions. First payment = one period. */

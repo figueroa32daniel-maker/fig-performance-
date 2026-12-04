@@ -462,7 +462,7 @@
   var DAYS = [["mon", "Monday"], ["tue", "Tuesday"], ["wed", "Wednesday"], ["thu", "Thursday"], ["fri", "Friday"], ["sat", "Saturday"], ["sun", "Sunday"]];
   var settings = null;
   // The calendar runs on 30-minute cells, so these offer the half hours too
-  // (the gym closes at 8 PM). api/_db.js validates saved hours as :00 or :30.
+  // (the gym closes at 8:30 PM). api/_db.js validates saved hours as :00 or :30.
   function hourLabel(h, m) { return (h % 12 || 12) + ":" + (m ? "30" : "00") + " " + (h < 12 ? "AM" : "PM"); }
   function hourSelect(val, from, to, withClosed) {
     var s = el("select", "ib-select");
