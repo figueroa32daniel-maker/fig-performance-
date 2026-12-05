@@ -61,7 +61,7 @@ def graph(a, url, faqs):
         "@context": "https://schema.org",
         "@graph": [
             {"@type": "Article", "@id": f"{url}#article", "headline": a["h1"], "description": a["meta_desc"],
-             "datePublished": PUBLISHED, "dateModified": MODIFIED, "mainEntityOfPage": {"@type": "WebPage", "@id": url},
+             "datePublished": PUBLISHED, "dateModified": a.get("modified", MODIFIED), "mainEntityOfPage": {"@type": "WebPage", "@id": url},
              "url": url, "image": f"{BASE}/assets/og-image.jpg", "author": AUTHOR, "publisher": {"@id": ORG_ID}},
             ORG,
             {"@type": "FAQPage", "@id": f"{url}#faq", "mainEntity": [
@@ -98,11 +98,13 @@ def build_article(a):
     body = body + "\n" + AUTHOR_BOX
     faqs = a["faqs"]
     doc = page(f"guides/{a['slug']}", a["meta_title"], a["meta_desc"], a["h1"], a["kicker"], a["h1"], a["capsule"],
-               a["toc"], body, faqs, a["h1"], kind="article", published=DATE, updated=DATE)
+               a["toc"], body, faqs, a["h1"], kind="article", published=DATE, updated=a.get("modified", MODIFIED)[:10])
     # answer capsule directly under the H1
     doc = doc.replace(f'<p class="legal-meta">{a["capsule"]}</p>', f'<p class="answer-capsule">{a["capsule"]}</p>', 1)
     assert 'class="answer-capsule"' in doc
     doc = finish(doc, graph(a, url, faqs), url)
+    if a.get("modified"):
+        doc = doc.replace(f'article:modified_time" content="{MODIFIED}"', f'article:modified_time" content="{a["modified"]}"')
     (OUT / f"{a['slug']}.html").write_text(doc)
     return doc
 
