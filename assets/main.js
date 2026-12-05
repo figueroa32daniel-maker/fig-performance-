@@ -229,6 +229,35 @@ var CONFIG = {
 })();
 
 
+/* Keep the visitor's campaign or external referrer across same-site page navigation.
+   Only non-personal campaign fields are retained for this browser session. */
+(function () {
+  "use strict";
+  try {
+    var keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+    var q = new URLSearchParams(location.search);
+    var fresh = {};
+    keys.forEach(function (k) { if (q.get(k)) fresh[k] = q.get(k).slice(0, 100); });
+    if (q.get("gclid")) {
+      fresh.utm_source = fresh.utm_source || "google-ads";
+      fresh.utm_medium = fresh.utm_medium || "cpc";
+    }
+    if (q.get("fbclid")) fresh.utm_source = fresh.utm_source || "facebook";
+    if (Object.keys(fresh).length) {
+      sessionStorage.setItem("fig-utm", JSON.stringify(fresh));
+      return;
+    }
+    var saved = JSON.parse(sessionStorage.getItem("fig-utm") || "{}") || {};
+    if (saved.utm_source || !document.referrer) return;
+    var ref = new URL(document.referrer);
+    var host = ref.hostname.toLowerCase().replace(/^www\./, "");
+    var own = location.hostname.toLowerCase().replace(/^www\./, "");
+    if ((ref.protocol === "http:" || ref.protocol === "https:") && host && host !== own) {
+      sessionStorage.setItem("fig-utm", JSON.stringify(Object.assign({}, saved, { utm_source: host, utm_medium: "referral" })));
+    }
+  } catch (e) { /* Storage, malformed referrers or privacy settings must never block booking. */ }
+})();
+
 /* FIG Performance GA4 tracking — G-BTJWNH2G73 */
 (function () {
   "use strict";
