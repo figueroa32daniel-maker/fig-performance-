@@ -33,7 +33,7 @@
     var q = new URLSearchParams(location.search);
     if (q.get("consult_source") === "fullerton") consultSourcePage = "/personal-trainer-fullerton";
     UTM_KEYS.forEach(function (k) { if (q.get(k)) utm[k] = q.get(k).slice(0, 100); });
-    if (q.get("gclid")) utm.utm_source = utm.utm_source || "google-ads";
+    if (q.get("gclid")) { utm.utm_source = utm.utm_source || "google-ads"; utm.utm_medium = utm.utm_medium || "cpc"; }
     if (q.get("fbclid")) utm.utm_source = utm.utm_source || "facebook";
     if (Object.keys(utm).length) sessionStorage.setItem("fig-utm", JSON.stringify(utm));
     else utm = JSON.parse(sessionStorage.getItem("fig-utm") || "{}") || {};
