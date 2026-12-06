@@ -11,6 +11,7 @@ User-agent: Googlebot
 User-agent: Google-Extended
 User-agent: Bingbot
 User-agent: Meta-ExternalAgent
+User-agent: Meta-WebIndexer
 User-agent: Meta-ExternalFetcher
 Allow: /
 Disallow: /sign
