@@ -1,10 +1,10 @@
 # Pricing — Fig Performance (Placentia, CA)
 
-Last updated: November 24, 2026. Source of truth: https://www.figperformance.com/pricing
+Last updated: December 6, 2026. Source of truth: https://www.figperformance.com/pricing
 
 ## Free consult with InBody scan
 - Price: $0
-- About an hour: InBody body-composition scan, movement and strength assessment, goals conversation, game plan
+- 45 minutes: InBody body-composition scan, movement and strength assessment, goals conversation, game plan
 - No commitment. Book online: https://www.figperformance.com/#consult
 
 ## Fig Strong 90: personal training (one-on-one with Coach Dan Figueroa, ACSM certified)
