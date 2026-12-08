@@ -16,24 +16,63 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://www.figperformance.com/free-guides">
-<link rel="stylesheet" href="/assets/free-guides/hub.css?v=2">
+<link rel="stylesheet" href="/assets/home-dark.css?v=11">
+<style>
+body{padding-bottom:0}
+.guide-hero{position:relative;isolation:isolate;background:var(--ink-2);overflow:hidden;border-bottom:1px solid var(--fp-line)}
+.guide-hero::before{content:"";position:absolute;inset:0 0 0 34%;z-index:-2;background:url(/assets/studio-tour-poster.webp) center/cover;opacity:.48}
+.guide-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0B0E14 28%,#0b0e14d9 63%,#0b0e1470)}
+.guide-hero h1{max-width:780px}.guide-hero .fp-btn{margin-top:24px}
+.guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:30px}.guide-card{display:flex;flex-direction:column;min-width:0;background:var(--ink-2);border:1px solid var(--fp-line-2);border-radius:var(--r-lg);overflow:hidden}.guide-card .body{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:24px}.guide-card h3{font-size:1.65rem}.guide-card .meta{font-family:var(--display);font-weight:800;color:var(--hot);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;margin:0 0 12px}.guide-card .desc{color:var(--fp-muted);margin:14px 0 24px}.guide-card .actions{margin-top:auto}.guide-faq{border-top:1px solid var(--fp-line)}.guide-faq h2{margin-bottom:20px}.guide-faq details{border-top:1px solid var(--fp-line);padding:15px 0}.guide-faq summary{font-weight:600;cursor:pointer}.guide-faq details p,.guide-notice{color:var(--fp-muted);max-width:76ch}.guide-notice{font-size:.9rem;margin:26px 0 0}.guide-notice a{color:var(--hot)}.hdr a:focus-visible,.fp-btn:focus-visible,summary:focus-visible{outline:2px solid var(--hot);outline-offset:4px}.guide-card .fp-btn{max-width:100%;white-space:normal;text-align:center;padding:15px 20px}
+@media(max-width:900px){.guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.guide-grid{grid-template-columns:1fr}.guide-hero::before{inset:0}.guide-hero::after{background:linear-gradient(90deg,#0b0e14f0,#0b0e149e)}.hdr .wrap{justify-content:space-between}.hdr .tel{display:block;font-size:.8rem}}
+</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Free FIG Performance Fitness Guides","description":"Free downloadable strength training and restaurant nutrition guides from FIG Performance in Placentia, California.","publisher":{"@type":"Organization","name":"FIG Performance","url":"https://www.figperformance.com/","address":{"@type":"PostalAddress","streetAddress":"1284 E Yorba Linda Blvd","addressLocality":"Placentia","addressRegion":"CA","postalCode":"92870","addressCountry":"US"}},"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"DigitalDocument","name":"FIG 6-Week Glute & Strength Program for Women 40+","description":"Six weeks of full-body training for women in their 40s, 50s and beyond who already lift, including exercise demos, warm-ups, progression guidance and workout logs.","encodingFormat":"application/pdf","isAccessibleForFree":true}},{"@type":"ListItem","position":2,"item":{"@type":"DigitalDocument","name":"FIG 6-Week Strength & Mobility Program for Men 50+","description":"Three weekly workouts for six weeks, including video demos, warm-ups and training logs.","encodingFormat":"application/pdf","isAccessibleForFree":true}},{"@type":"ListItem","position":3,"item":{"@type":"DigitalDocument","name":"FIG Restaurant Cheat Sheet","description":"Four example high-protein orders from CAVA, Chipotle, Panda Express and Subway, with sample calories and protein, plus practical restaurant ordering guidance.","encodingFormat":"application/pdf","isAccessibleForFree":true}}]}}</script>
 </head>
 <body>
-<header><div class="wrap"><a href="/" aria-label="FIG Performance home"><img class="logo" src="/assets/logo-light-520.png" alt="FIG Performance"></a><a class="nav" href="#guides">Browse guides</a></div></header>
+<header class="hdr">
+  <div class="wrap">
+    <a href="/" aria-label="FIG Performance home"><img src="/assets/logo-light-520.png" alt="Fig Performance" width="520" height="172" style="height:38px;width:auto"></a>
+    <nav class="fp-nav">
+      <a href="/#consult">Book</a><a href="/#changes">What changes</a><a href="/#get">What you get</a>
+      <a href="/#pricing">Pricing</a><a href="/free-guides">Free guides</a><a href="/#results">Results</a><a href="/#faq">FAQ</a>
+    </nav>
+    <a class="tel" href="tel:+17143967178">(714) 396-7178</a>
+    <a class="fp-btn fp-btn-hot" href="/#consult">Book your consultation</a>
+  </div>
+</header>
 <main>
-<section class="hero"><div class="wrap"><p class="kicker">Free guides from FIG Performance</p><h1>Train with a plan.<br><span>Order with one, too.</span></h1><p class="intro">Two six-week lifting programs for adults 40 and older, plus a practical guide for your next meal out. Choose what helps today.</p><a class="btn primary" href="https://fig-performance-guide-hub.amicablehinny128.chatgpt.site">Browse all free guides</a></div></section>
+<section class="guide-hero"><div class="wrap"><p class="kick">Free guides from FIG Performance</p><h1>Train with a plan.<br><span class="hot">Order with one, too.</span></h1><p class="lede">Two six-week lifting programs for adults 40 and older, plus a practical guide for your next meal out. Choose what helps today.</p><a class="fp-btn fp-btn-hot" href="https://fig-performance-guide-hub.amicablehinny128.chatgpt.site">Browse all free guides</a></div></section>
 <section class="wrap guides" id="guides"><div class="head"><h2>Choose your guide</h2><p>Free downloads from FIG Performance in Placentia, California.</p></div>
-<div class="grid">
-<article class="card"><div class="body"><p class="meta">Strength training · 19-page PDF</p><h3>6-Week Glute &amp; Strength Program for Women 40+</h3><p class="desc">Three full-body sessions a week for women in their 40s, 50s and beyond who already lift. Includes warm-ups, exercise demos, progression guidance, workout logs and weekly reflections.</p><div class="actions"><a class="btn primary" href="https://fig-performance-guide-hub.amicablehinny128.chatgpt.site/get/glute-strength">Get the women's program</a></div></div></article>
-<article class="card"><div class="body"><p class="meta">Strength &amp; mobility · 16-page PDF</p><h3>6-Week Strength &amp; Mobility Program for Men 50+</h3><p class="desc">Three full-body workouts a week, with video demonstrations, specific dumbbell, cable and machine exercises, and printable training logs.</p><div class="actions"><a class="btn primary" href="https://fig-performance-guide-hub.amicablehinny128.chatgpt.site/get/male-strength">Get the men's program</a></div></div></article>
-<article class="card"><div class="body"><p class="meta">Eating out · 4-page PDF</p><h3>Restaurant Cheat Sheet</h3><p class="desc">Four high-protein orders from CAVA, Chipotle, Panda Express and Subway, with sample calories and protein, plus practical tips for eating out.</p><div class="actions"><a class="btn primary" href="https://fig-performance-guide-hub.amicablehinny128.chatgpt.site/get/restaurant-cheat-sheet">Get the cheat sheet</a></div></div></article>
-</div></section>
-<section class="wrap faq"><h2>Guide FAQs</h2>
+<div class="guide-grid">
+<article class="guide-card"><div class="body"><p class="meta">Strength training · 19-page PDF</p><h3>6-Week Glute &amp; Strength Program for Women 40+</h3><p class="desc">Three full-body sessions a week for women in their 40s, 50s and beyond who already lift. Includes warm-ups, exercise demos, progression guidance, workout logs and weekly reflections.</p><div class="actions"><a class="fp-btn fp-btn-hot" href="https://fig-performance-guide-hub.amicablehinny128.chatgpt.site/get/glute-strength">Get the women's program</a></div></div></article>
+<article class="guide-card"><div class="body"><p class="meta">Strength &amp; mobility · 16-page PDF</p><h3>6-Week Strength &amp; Mobility Program for Men 50+</h3><p class="desc">Three full-body workouts a week, with video demonstrations, specific dumbbell, cable and machine exercises, and printable training logs.</p><div class="actions"><a class="fp-btn fp-btn-hot" href="https://fig-performance-guide-hub.amicablehinny128.chatgpt.site/get/male-strength">Get the men's program</a></div></div></article>
+<article class="guide-card"><div class="body"><p class="meta">Eating out · 4-page PDF</p><h3>Restaurant Cheat Sheet</h3><p class="desc">Four high-protein orders from CAVA, Chipotle, Panda Express and Subway, with sample calories and protein, plus practical tips for eating out.</p><div class="actions"><a class="fp-btn fp-btn-hot" href="https://fig-performance-guide-hub.amicablehinny128.chatgpt.site/get/restaurant-cheat-sheet">Get the cheat sheet</a></div></div></article>
+</div><p class="guide-notice">Your guide is free. Email marketing is optional, and you can unsubscribe anytime. Read our <a href="/privacy">Privacy Policy</a>. Training and nutrition guides are general educational information, not individualized medical advice.</p></section>
+<section class="wrap guide-faq"><h2>Guide FAQs</h2>
 <details><summary>Which guide should I start with?</summary><p>Choose the Glute &amp; Strength Program for Women 40+ or Strength &amp; Mobility Program for Men 50+ for a structured gym routine. Choose the Restaurant Cheat Sheet if you want a go-to order for your next meal out.</p></details>
 <details><summary>What restaurants are covered?</summary><p>The guide includes sample orders from CAVA, Chipotle, Panda Express and Subway. Figures are examples and portions or customizations may change the nutrition totals.</p></details>
 <details><summary>How do I get the PDF?</summary><p>Choose your guide and enter your email in the FIG Performance guide hub. The matching PDF is ready on the next screen. You can also opt into our email tips and follow-ups.</p></details>
 </section>
-</main><footer><div class="wrap">FIG Performance · Private personal training in Placentia, CA · <a href="/privacy">Privacy</a></div></footer>
+</main><footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <img src="/assets/logo-light-520.png" alt="Fig Performance" style="height:40px;width:auto;margin-bottom:16px" width="520" height="172">
+        <p style="color:var(--fp-muted);margin:0;max-width:36ch;font-size:.92rem">Award-winning private one-on-one personal training in Placentia. #1 personal trainer in Placentia, Business Rate 2026. 5.0 from 61 reviews. Build muscle, lose body fat, and feel better in your clothes.</p>
+      </div>
+      <div><h3>Explore</h3><ul>
+        <li><a href="/#consult">Book a consultation</a></li><li><a href="/#changes">What changes</a></li>
+        <li><a href="/#get">What you get</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/free-guides">Free guides</a></li><li><a href="/#results">Client results</a></li><li><a href="/#faq">FAQ</a></li><li><a href="/press">Press &amp; Media</a></li></ul></div>
+      <div><h3>Find a trainer</h3><ul>
+        <li><a href="/personal-trainer-placentia">Personal trainer in Placentia</a></li><li><a href="/personal-trainer-yorba-linda">Personal trainer in Yorba Linda</a></li><li><a href="/personal-trainer-brea">Personal trainer in Brea</a></li><li><a href="/personal-trainer-fullerton">Personal trainer in Fullerton</a></li><li><a href="/personal-trainer-anaheim-hills">Personal trainer in Anaheim Hills</a></li><li><a href="/personal-trainer-anaheim">Personal trainer in Anaheim</a></li><li><a href="/personal-trainer-orange">Personal trainer in Orange</a></li><li><a href="/personal-trainer-villa-park">Personal trainer in Villa Park</a></li><li><a href="/personal-trainer-la-habra">Personal trainer in La Habra</a></li><li><a href="/personal-trainer-buena-park">Personal trainer in Buena Park</a></li><li><a href="/personal-trainer-santa-ana">Personal trainer in Santa Ana</a></li><li><a href="/personal-trainer-garden-grove">Personal trainer in Garden Grove</a></li><li><a href="/personal-trainer-tustin">Personal trainer in Tustin</a></li>
+        <li><a href="/#pricing">How much does a personal trainer cost</a></li></ul></div>
+      <div><h3>Contact</h3><ul>
+        <li><a href="tel:+17143967178">(714) 396-7178</a></li>
+        <li><a href="mailto:trainat@figperformance.com">trainat@figperformance.com</a></li>
+        <li>1284 E. Yorba Linda Blvd</li><li>Placentia, CA 92870</li></ul></div>
+    </div>
+    <div class="bottom"><a href="/privacy">Privacy Policy</a> · &copy; 2026 Fig Performance. All rights reserved.</div>
+  </div>
+</footer>
 <script src="/assets/free-guides/analytics.js" defer></script>
 </body></html>
