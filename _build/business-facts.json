@@ -1,0 +1,31 @@
+{
+  "name": "FIG PERFORMANCE",
+  "legalName": "Train With Dan Inc.",
+  "phone": "+1-714-396-7178",
+  "email": "trainat@figperformance.com",
+  "address": "1284 E Yorba Linda Blvd",
+  "city": "Placentia",
+  "state": "CA",
+  "zip": "92870",
+  "hours": {
+    "weekdays": "05:00–20:30",
+    "saturday": "05:00–12:00",
+    "sunday": "closed"
+  },
+  "consultationMinutes": 45,
+  "sessionMinutes": 50,
+  "privatePriceMin": 60,
+  "privatePriceMax": 90,
+  "semiPrivatePrices": [
+    180,
+    225,
+    279,
+    345
+  ],
+  "maxGroupSize": 3,
+  "minimumCommitmentMonths": 3,
+  "initiationFee": 0,
+  "bookingUrl": "https://www.figperformance.com/#consult",
+  "businessId": "https://www.figperformance.com/#gym",
+  "updated": "2026-12-09"
+}
