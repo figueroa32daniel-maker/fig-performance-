@@ -13,7 +13,7 @@
    ========================================================== */
 (function () {
   "use strict";
-  var DOC_VERSION = "waiver-v1 2026-10-24; checklist-v1 2026-10-24";
+  var DOC_VERSION = "waiver-v2 2026-12-10; checklist-v2 2026-12-10";
   var TZ = "America/Los_Angeles";
   var MIN_FILL_MS = 5000;             // nobody reads and signs two documents faster than this
   var doc = document;
@@ -77,7 +77,7 @@
      validated or submitted. */
   var WAIVER_ONLY = /^(waiver|gym)$/i.test(clean(q.get("type"), 10));
   if (WAIVER_ONLY) {
-    DOC_VERSION = "waiver-v1 2026-10-24";
+    DOC_VERSION = "waiver-v2 2026-12-10";
     var chk = $("sec-checklist");
     chk.hidden = true;
     chk.querySelectorAll("input").forEach(function (i) { i.disabled = true; i.required = false; });
@@ -85,7 +85,7 @@
     if (h1) h1.textContent = "Sign your liability waiver";
     doc.title = "Sign your liability waiver | Fig Performance";
     var meta = doc.querySelector(".legal-hero .legal-meta");
-    if (meta) meta.textContent = "Liability Waiver (waiver-v1) \u00b7 Version date: October 24, 2026";
+    if (meta) meta.textContent = "Liability Waiver (waiver-v2) \u00b7 Version date: December 10, 2026";
     var intro = doc.querySelector(".sign-intro .legal-intro");
     if (intro && intro.firstChild && intro.firstChild.nodeType === 3)
       intro.firstChild.nodeValue = "Please read the waiver below, fill in your details, and type your full legal name to sign. It takes about 2 minutes. When you submit, a signed record is emailed to Fig Performance (Train With Dan Inc.). Questions first? Call or text ";
@@ -211,9 +211,10 @@
     check("f-sig-waiver", !!sig && !!nf && !!nl && sig.split(" ").length >= 2 &&
       sigWords.indexOf(" " + nf.split(" ")[0] + " ") > -1 && sig.indexOf(nl) > -1);
     check("f-date-waiver", !!clean($("f-date-waiver").value, 40));
+    for (var wn = 1; wn <= 3; wn++) check("f-winit-" + wn, /^\p{L}{2,4}$/u.test($("f-winit-" + wn).value.trim()));
 
     if (!WAIVER_ONLY) {
-    for (var n = 1; n <= 6; n++) check("f-init-" + n, /^\p{L}{2,4}$/u.test($("f-init-" + n).value.trim()));
+    for (var n = 1; n <= 7; n++) check("f-init-" + n, /^\p{L}{2,4}$/u.test($("f-init-" + n).value.trim()));
 
     check("f-rate", money($("f-rate").value) !== null && +money($("f-rate").value) > 0);
     check("f-sessions", /^[1-7]$/.test($("f-sessions").value.trim()));
@@ -256,7 +257,8 @@
     w.push("Cell Phone: " + clean($("f-phone").value, 20));
     w.push("Email: " + clean($("f-email").value, 254));
     w.push("Emergency Contact (name and phone): " + clean($("f-ec-name").value, 80) + ", " + clean($("f-ec-phone").value, 20));
-    $("waiver-doc").querySelectorAll(".doc-head, .doc-p").forEach(function (p) { w.push(textOf(p)); });
+    $("waiver-doc").querySelectorAll(".doc-head, .doc-p, .initials").forEach(function (p) { if (p.classList.contains("initials")) w.push("Initials: " + p.querySelector("input").value.trim()); else w.push(textOf(p)); });
+    w.push("Optional photo and progress release: " + ($("f-photo").checked ? "YES, agreed" : "No (left unchecked)"));
     w.push("Sign Here: /s/ " + clean($("f-sig-waiver").value, 120) + " (MEMBER SIGNATURE, typed electronic signature)     Date: " + $("f-date-waiver").value);
     if (minor) w.push("If the member is under 18, parent or guardian signature: /s/ " + clean($("f-g-sig").value, 120) + " (" + clean($("f-g-rel").value, 40) + ")   Date: " + $("f-g-date").value);
     else w.push("Member confirmed they are 18 or older (under-18 box not checked).");
