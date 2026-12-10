@@ -26,7 +26,7 @@ body = f"""<p class="legal-intro">In a 2022 analysis of 74 randomized trials, ra
 <p>Anchor every meal with a palm or two of protein: eggs, Greek yogurt, chicken, beef, fish, cottage cheese, legumes. Breakfast is where most people fall short, and catching up at dinner is harder than spreading the grams across meals. Dan's <a href="/meal-plan-for-weight-loss">free meal plan</a> lays out a full day with examples. Nutrition coaching is included with private training at Fig Performance, and the plan is built around foods you already eat.</p>
 
 <h2 id="placentia">Working with a coach near Brea and Fullerton</h2>
-<p>Fig Performance is in Placentia at 1284 E Yorba Linda Blvd, a few minutes from <a href="/personal-trainer-brea">Brea</a> and <a href="/personal-trainer-fullerton">Fullerton</a>. Every new client starts with an <a href="/inbody-scan-placentia">InBody body composition scan</a> so the nutrition plan starts from actual muscle mass and body fat numbers, not estimates.
+<p>Fig Performance is in Placentia at 1284 E Yorba Linda Blvd, a few minutes from <a href="/personal-trainer-brea">Brea</a> and <a href="/personal-trainer-fullerton">Fullerton</a>. Every new client starts with an <a href="/inbody-scan-placentia">InBody scan</a> so the nutrition plan starts from actual muscle mass and body fat numbers, not estimates.
 {CTA}"""
 
 faqs = [

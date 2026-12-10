@@ -29,7 +29,7 @@ body = f"""<p class="legal-intro">Testosterone declines gradually after 30, and 
 
 <h2 id="body-composition">The body composition link</h2>
 <p>Body fat — particularly visceral fat, the fat stored around the organs — contains aromatase, an enzyme that converts testosterone to estrogen. The more visceral fat, the higher the conversion rate. Reducing body fat directly improves the hormonal environment, independent of anything else.</p>
-<p>This is why body composition measurement matters for men over 40. A scale tells you weight. An InBody body composition scan reads muscle mass and body fat by region, including visceral fat. At Fig Performance, every client starts with an InBody scan and re-scans every 30 days. The data drives the program, not how you feel on a given week.</p>
+<p>This is why InBody measurement matters for men over 40. A scale tells you weight. An InBody scan reads muscle mass and body fat by region, including visceral fat. At Fig Performance, every client starts with an InBody scan and re-scans every 30 days. The data drives the program, not how you feel on a given week.</p>
 
 {pullquote("The same program that builds muscle also improves the hormonal environment. That's not an accident.")}
 
@@ -56,7 +56,7 @@ faqs = [
     ("Should I see a doctor about testosterone before starting training?",
      "If you have symptoms of clinically low testosterone — persistent fatigue, significant mood changes, low libido — a blood panel is a good first step. Strength training supports natural production, but it doesn't replace medical treatment when levels are genuinely below normal."),
     ("What is an InBody scan and why does it matter for men over 40?",
-     "An InBody body composition scan reads your muscle mass and body fat by region, including visceral fat. At Fig Performance, every client starts with a baseline scan and re-scans every 30 days so the program adjusts to real data, not guesses."),
+     "An InBody scan reads your muscle mass and body fat by region, including visceral fat. At Fig Performance, every client starts with a baseline scan and re-scans every 30 days so the program adjusts to real data, not guesses."),
     ("Where is Fig Performance located?",
      "Fig Performance is at 1284 E. Yorba Linda Blvd in Placentia. We serve clients from Placentia, Yorba Linda, Fullerton, Brea, Anaheim Hills, and throughout North Orange County."),
 ]

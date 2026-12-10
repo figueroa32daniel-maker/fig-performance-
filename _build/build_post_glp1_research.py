@@ -20,10 +20,10 @@ body = f"""<p class="legal-intro">A 2026 meta-analysis of 20 randomized trials a
 <h2 id="nutrition">What a nutrition-first approach looks like</h2>
 <p>A 2026 narrative review proposed prioritizing protein, structured meals, hydration, fiber and resistance training for people on incretin therapy. The authors note that direct trials of structured nutrition in this population are still limited and that several recommendations are extrapolated from related research (<a href="https://doi.org/10.3390/nu18111751">Nutrients, 2026</a>). Guidance in this area is still forming, and that honesty matters.</p>
 
-{pullquote("Scale weight cannot tell fat from lean mass. A body composition scan can.")}
+{pullquote("Scale weight cannot tell fat from lean mass. An InBody scan can.")}
 
 <h2 id="tracking">How to know if you are losing muscle</h2>
-<p>Scale weight cannot distinguish fat from lean tissue. An <a href="/inbody-scan-placentia">InBody body composition scan</a> shows muscle mass and body fat in numbers, by region. Repeating the scan every 30 days tells you whether the weight coming off is fat or lean tissue. We offer InBody scans in Placentia, and every new client consult includes one. A scan is a screening tool and does not replace medical care.</p>
+<p>Scale weight cannot distinguish fat from lean tissue. An <a href="/inbody-scan-placentia">InBody scan</a> shows muscle mass and body fat in numbers, by region. Repeating the scan every 30 days tells you whether the weight coming off is fat or lean tissue. We offer InBody scans in Placentia, and every new client consult includes one. A scan is a screening tool and does not replace medical care.</p>
 
 <h2 id="serve">Training near Placentia while on medication</h2>
 <p>Fig Performance is at 1284 E Yorba Linda Blvd in Placentia. Every session is private, one on one, with a movement assessment at the start so the program fits your current state. Nutrition coaching is included. If you are on a GLP-1 medication and want to preserve muscle through the weight loss, that is exactly the kind of situation we work with.
@@ -37,7 +37,7 @@ faqs = [
     ("How much protein should I eat on a GLP-1 medication?",
      "Talk to your prescriber about a target for your situation. General resistance training research suggests 1.2 to 1.6 grams per kilogram of body weight per day for adults doing strength training. Your prescriber can apply that to your medication protocol."),
     ("How do I know if I am losing muscle?",
-     "Scale weight cannot tell fat from lean mass. A body composition scan like InBody shows muscle mass and body fat in numbers. Tracking it every 30 days tells you whether your plan is preserving muscle."),
+     "Scale weight cannot tell fat from lean mass. An InBody scan like InBody shows muscle mass and body fat in numbers. Tracking it every 30 days tells you whether your plan is preserving muscle."),
     ("Is this medical advice?",
      "No. I am an ACSM Certified Personal Trainer and a Precision Nutrition Level 1 Coach. What to take, at what dose and when is a conversation with your prescriber. I can support the training and nutrition side."),
 ]

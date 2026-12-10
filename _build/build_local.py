@@ -56,7 +56,7 @@ fc_body = f"""<p class="legal-intro">Book a free consult with InBody scan at Fig
 
 <h2 id="included">What's included</h2>
 <ul>
-  <li><strong>InBody body-composition scan:</strong> body fat, muscle mass and visceral fat, not just your weight. You keep the printout.</li>
+  <li><strong>InBody scan:</strong> body fat, muscle mass and visceral fat, not just your weight. You keep the printout.</li>
   <li><strong>Movement and strength assessment:</strong> how you move, where you're strong, and what to work around.</li>
   <li><strong>Goals conversation:</strong> what you want, what you've tried, and what's gotten in the way.</li>
   <li><strong>Your game plan:</strong> how often to train, what to focus on, and how nutrition fits, before you commit to anything.</li>
@@ -84,7 +84,7 @@ fc_faqs = [
     ("How long does the consult take?",
      "About an hour, including the InBody scan, a movement and strength assessment, and your game plan."),
     ("What is an InBody scan?",
-     "A quick, painless body-composition scan that measures body fat, muscle mass and visceral fat. You stand on the device for about a minute."),
+     "A quick, painless InBody scan that measures body fat, muscle mass and visceral fat. You stand on the device for about a minute."),
     ("Who shouldn't do an InBody scan?",
      "People with a pacemaker or other implanted electronic device, and people who are pregnant, should skip the scan. You can still do the rest of the consult."),
     ("Can I book online?",
@@ -103,12 +103,12 @@ pages = {
         pt_body, pt_faqs, "How Personal Training Works",
         service_name="Private One-on-One Personal Training in Placentia for Adults Over 40",
         service_type="Private one-on-one personal strength training",
-        service_desc="FIG PERFORMANCE provides private, coach-led strength training for adults over 40 at its Placentia studio. Sessions are one-on-one with ACSM-certified Coach Daniel Figueroa. The free initial consultation includes an InBody body-composition scan.",
+        service_desc="FIG PERFORMANCE provides private, coach-led strength training for adults over 40 at its Placentia studio. Sessions are one-on-one with ACSM-certified Coach Daniel Figueroa. The free initial consultation includes an InBody scan.",
         updated="2026-11-24"),
     "free-consult-placentia": page(
         "free-consult-placentia",
         "Free Consult + InBody Scan in Placentia | Fig Performance",
-        "Free consult with InBody body-composition scan in Placentia, CA. About an hour, free, no commitment. Book online with Coach Dan.",
+        "Free consult with InBody scan in Placentia, CA. About an hour, free, no commitment. Book online with Coach Dan.",
         "Free Consult + InBody Scan in Placentia",
         "Free offer", "Free Consult + InBody Scan in Placentia",
         "Free, no commitment. Your numbers, your strength and your plan in about an hour.",

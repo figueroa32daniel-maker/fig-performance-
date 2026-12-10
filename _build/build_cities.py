@@ -115,7 +115,7 @@ CITIES = {
             ("Can a personal trainer come to my home in Fullerton?",
              "Yes. In-home personal training is available in Fullerton. It's $150 a session, mileage included."),
             ("What's included in the free consult?",
-             "About an hour with Coach Dan: an InBody body-composition scan, a movement and strength assessment, a conversation about your goals, and a plan. There's no commitment."),
+             "About an hour with Coach Dan: an InBody scan, a movement and strength assessment, a conversation about your goals, and a plan. There's no commitment."),
         ],
     },
     "Anaheim Hills": {

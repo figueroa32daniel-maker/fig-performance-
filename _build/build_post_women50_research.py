@@ -24,7 +24,7 @@ body = f"""<p class="legal-intro">A 2026 systematic review looked at 126 studies
 {pullquote("Age was not what predicted results. The program was.")}
 
 <h2 id="inbody">Tracking what changes</h2>
-<p>Progress photos and scale weight tell part of the story. <a href="/inbody-scan-placentia">InBody body composition scans</a> show muscle mass and body fat in numbers, by region. We re-scan every 30 days. If muscle is going up and fat is going down, the numbers will show it, and the program adjusts from there.</p>
+<p>Progress photos and scale weight tell part of the story. <a href="/inbody-scan-placentia">InBody scans</a> show muscle mass and body fat in numbers, by region. We re-scan every 30 days. If muscle is going up and fat is going down, the numbers will show it, and the program adjusts from there.</p>
 
 <h2 id="serve">Where we train</h2>
 <p>Fig Performance is at 1284 E Yorba Linda Blvd in Placentia. Clients come from <a href="/personal-trainer-fullerton">Fullerton</a>, <a href="/personal-trainer-brea">Brea</a>, <a href="/personal-trainer-anaheim-hills">Anaheim Hills</a> and throughout North Orange County. Sessions run Monday through Friday, 5 AM to 8:30 PM, and Saturday 5 AM to noon.
@@ -40,7 +40,7 @@ faqs = [
     ("What strength training exercises are best for women over 50?",
      "Compound movements that use multiple muscle groups: a squat pattern, a hip hinge like a deadlift or Romanian deadlift, a press, a pull, and a carry. These build functional strength and are what the reviewed studies generally used."),
     ("How is Fig Performance different from a standard gym?",
-     "Every session is private and one on one. There are no group classes, no waiting for equipment, and the coach sees every rep. Progress is tracked with InBody body composition scans every 30 days."),
+     "Every session is private and one on one. There are no group classes, no waiting for equipment, and the coach sees every rep. Progress is tracked with InBody scans every 30 days."),
 ]
 
 html = page(

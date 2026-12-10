@@ -16,7 +16,7 @@ SHARED_TRAIN = """<h2 id="training">What training looks like</h2>
 SHARED_PRICE = """<h2 id="pricing">Pricing</h2>
 <p>Personal training is $60 to $90 a session, billed weekly or monthly, with a 3-month minimum. Your exact rate depends on how often you train, and we give you the number at your free consult. Semi-private small-group training starts at $180 a month. See <a href="/pricing">plans and pricing</a> or the <a href="/personal-training-cost-placentia">personal training cost guide</a>.</p>"""
 
-body = f"""<p class="legal-intro">Looking for a personal trainer near Diamond Bar? Fig Performance is a private, one-on-one strength gym at 1284 E. Yorba Linda Blvd in Placentia, about 15 minutes west on the 60 from Diamond Bar. It's built for adults over 40 who want structured, one-on-one strength training with real body composition tracking, not a gym membership that goes unused.</p>
+body = f"""<p class="legal-intro">Looking for a personal trainer near Diamond Bar? Fig Performance is a private, one-on-one strength gym at 1284 E. Yorba Linda Blvd in Placentia, about 15 minutes west on the 60 from Diamond Bar. It's built for adults over 40 who want structured, one-on-one strength training with real InBody tracking, not a gym membership that goes unused.</p>
 
 <h2 id="who">Who we help near Diamond Bar</h2>
 <p><a href="https://en.wikipedia.org/wiki/Diamond_Bar,_California">Diamond Bar</a> sits at the intersection of the 60 and 57, where LA County meets Orange County, in the foothills of the Puente Hills. The people Fig Performance is built for in this area are professionals, executives, and business owners in their 40s, 50s and 60s, often with demanding commutes, who want their training time to actually count. The pattern we hear most: "I'm putting in the time and nothing is changing." Usually something is changing, just not the number on the scale. We help them:</p>
@@ -27,7 +27,7 @@ body = f"""<p class="legal-intro">Looking for a personal trainer near Diamond Ba
 </ul>
 
 <h2 id="why">Why Diamond Bar clients drive to Placentia</h2>
-<p>Diamond Bar has a few gyms and fitness studios, but private one-on-one training with body composition tracking is a different category. At Fig Performance, the only people on the floor are you and your coach. No waiting, no crowd, no splitting attention between clients. Progress is measured on an InBody scan every month, so the program is adjusted based on data, not on how you feel about the mirror.</p>
+<p>Diamond Bar has a few gyms and fitness studios, but private one-on-one training with InBody tracking is a different category. At Fig Performance, the only people on the floor are you and your coach. No waiting, no crowd, no splitting attention between clients. Progress is measured on an InBody scan every month, so the program is adjusted based on data, not on how you feel about the mirror.</p>
 
 {SHARED_TRAIN}
 

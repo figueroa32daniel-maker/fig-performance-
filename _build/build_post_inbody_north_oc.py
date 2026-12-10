@@ -42,7 +42,7 @@ body = f"""<p class="legal-intro">An InBody scan gives you a breakdown of your b
 {pullquote("The numbers don't lie. Progress is in the data, not the feeling.")}
 
 <h2 id="north-oc">Who comes to Fig Performance from North OC</h2>
-<p>Fig Performance draws clients from Placentia, Yorba Linda, Fullerton, Brea, Anaheim Hills, and Villa Park. For anyone in North Orange County looking for body composition tracking as part of a structured training program, it's the nearest private studio with InBody built into every session.</p>
+<p>Fig Performance draws clients from Placentia, Yorba Linda, Fullerton, Brea, Anaheim Hills, and Villa Park. For anyone in North Orange County looking for InBody tracking as part of a structured training program, it's the nearest private studio with InBody built into every session.</p>
 <p>There's no extra charge for the scan. It's included in every training program. The free initial consult also includes the scan and a conversation about your goals and what your numbers show.</p>
 
 <h2 id="scan-guidelines">How to get an accurate InBody reading</h2>
@@ -76,7 +76,7 @@ faqs = [
 html = page(
     SLUG,
     "InBody Scan in North Orange County | Fig Performance Placentia",
-    "InBody body composition scans included with every training program at Fig Performance in Placentia. Serving Yorba Linda, Fullerton, Brea and North OC. Free consult.",
+    "InBody scans included with every training program at Fig Performance in Placentia. Serving Yorba Linda, Fullerton, Brea and North OC. Free consult.",
     "InBody Scan in North Orange County: What It Measures and Why It Matters",
     "Body Composition", "InBody Scan Guide",
     "Muscle mass, body fat, visceral fat — the numbers that tell you what the scale doesn't.",

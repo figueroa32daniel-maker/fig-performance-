@@ -36,7 +36,7 @@ body = f"""<p class="legal-intro">At Fig Performance in Placentia, nutrition coa
 
 faqs = [
     ("Do you offer nutrition coaching in Placentia?",
-     "Yes. Fig Performance includes nutrition coaching with one-on-one personal training: a nutrition questionnaire, more protein, set calories, and a simple plan with rotating meal options, checked with InBody body-composition scans."),
+     "Yes. Fig Performance includes nutrition coaching with one-on-one personal training: a nutrition questionnaire, more protein, set calories, and a simple plan with rotating meal options, checked with InBody scans."),
     ("Do I have to track calories or macros?",
      "No. Most clients follow a plan with rotating options, like breakfast A or B, built from foods they already like. If you enjoy tracking, you can."),
     ("Is Coach Dan a nutrition coach or a dietitian?",

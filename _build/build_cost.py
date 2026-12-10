@@ -11,7 +11,7 @@ body = f"""<p class="legal-intro"><a href="/">Personal training at Fig Performan
 <ul>
   <li>Every session is one-on-one with Coach Dan Figueroa, ACSM certified.</li>
   <li>3-month minimum on every training plan.</li>
-  <li>The first consult and InBody body-composition scan are free.</li>
+  <li>The first consult and InBody scan are free.</li>
 </ul>
 <p>Semi-private training, with coached small-group sessions, red light and vibration therapy, starts at $180 a month and depends on how many sessions a week you choose. No initiation fee on any plan. <a href="/in-home-personal-training">In-home training</a> at your home or office is $150 a session, mileage included. Full details are on the <a href="/pricing">pricing page</a>.</p>
 
@@ -27,7 +27,7 @@ body = f"""<p class="legal-intro"><a href="/">Personal training at Fig Performan
   <li><strong>One-on-one vs. shared sessions.</strong> Splitting a coach's hour with others lowers the price and the attention you get.</li>
   <li><strong>Session length.</strong> Compare the cost per minute, not just the price on the page. A 30-minute session can cost more per minute than a 50-minute one with a higher price on the page.</li>
   <li><strong>How often you train.</strong> Most adults over 40 see results training two times a week.</li>
-  <li><strong>What's included.</strong> Nutrition coaching, body-composition scans, recovery tools and a written program add value even when the session price looks the same.</li>
+  <li><strong>What's included.</strong> Nutrition coaching, InBody scans, recovery tools and a written program add value even when the session price looks the same.</li>
   <li><strong>Commitment.</strong> Longer commitments and multi-session packages usually lower the per-session cost.</li>
 </ul>
 
@@ -59,7 +59,7 @@ faqs = [
     ("How many personal training sessions a week do I need?",
      "Many Fig Performance clients over 40 train twice a week in 50-minute sessions and add daily walking."),
     ("Is there a free trial?",
-     "Fig Performance offers a free consult with an InBody body-composition scan, about an hour, with no commitment."),
+     "Fig Performance offers a free consult with an InBody scan, about an hour, with no commitment."),
 ]
 
 html = page(SLUG,

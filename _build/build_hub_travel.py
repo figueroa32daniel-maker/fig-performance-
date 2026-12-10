@@ -34,7 +34,7 @@ body = f"""<p class="legal-intro">Your routine does not fall apart because you l
 </ul>
 
 <h2 id="start">How to start</h2>
-<p>Book a free consultation at the studio in Placentia. We look at your travel schedule, your goals and your starting point, and we show you what your first weeks would look like. Your first session includes an InBody body composition scan, so you have a baseline for muscle and body fat. If you train your sessions, follow the plan, and your results have not moved at 90 days, we refund you.</p>
+<p>Book a free consultation at the studio in Placentia. We look at your travel schedule, your goals and your starting point, and we show you what your first weeks would look like. Your first session includes an InBody scan, so you have a baseline for muscle and body fat. If you train your sessions, follow the plan, and your results have not moved at 90 days, we refund you.</p>
 <p>Clients come from Placentia, Yorba Linda, Brea, Fullerton, Anaheim Hills and throughout North Orange County. See <a href="/personal-trainer-executives-placentia">personal training for executives</a> and <a href="/online-personal-trainer">online coaching</a> for more.</p>
 {CTA}"""
 

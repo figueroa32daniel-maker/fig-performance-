@@ -32,14 +32,14 @@ body = f"""<p class="legal-intro">Your HSA or FSA card can pay for groceries at 
 
 <h2 id="what-we-offer">What you get at Fig Performance</h2>
 <p>Fig Performance is a private one-on-one personal training studio at 1284 E. Yorba Linda Blvd in Placentia. Dan Figueroa, ACSM certified personal trainer and Precision Nutrition Level 1 certified nutrition coach, designs and runs each client's program.</p>
-<p>Sessions are 50 minutes, one on one. No group classes, no open gym time. Each program includes strength training, nutrition guidance, weekly check-ins, and InBody body composition scans. If your training is part of a medical management plan, the structured nature of private sessions and the data tracking we do may support your documentation.</p>
+<p>Sessions are 50 minutes, one on one. No group classes, no open gym time. Each program includes strength training, nutrition guidance, weekly check-ins, and InBody scans. If your training is part of a medical management plan, the structured nature of private sessions and the data tracking we do may support your documentation.</p>
 
 <h2 id="payment">Other payment options</h2>
 <p>Beyond HSA and FSA, Fig Performance offers financing through Affirm and Klarna for clients who want to spread the cost. We also accept Apple Pay and Google Pay. Personal training runs $60 to $90 a session, billed weekly or monthly. Semi-private training (groups of three) starts at $180 a month.</p>
 <p>The rate depends on your training frequency and how you pay. The exact number goes in your agreement at the consult.</p>
 
 <h2 id="consult">Get a free consult first</h2>
-<p>The first step is a free in-person consult at the studio. You'll get an InBody body composition scan and a conversation about your situation, your history, and what a program here would look like. We talk about payment options at the consult, including the Flex process.</p>
+<p>The first step is a free in-person consult at the studio. You'll get an InBody scan and a conversation about your situation, your history, and what a program here would look like. We talk about payment options at the consult, including the Flex process.</p>
 <p>Slots fill early. Sessions run Monday through Friday, 5 AM to 8:30 PM, and Saturday 5 AM to noon. Early morning spots go first.</p>
 {CTA}"""
 

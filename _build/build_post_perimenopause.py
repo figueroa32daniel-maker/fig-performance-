@@ -53,7 +53,7 @@ faqs = [
     ("Does strength training affect bone density during perimenopause?",
      "Yes. Heavy resistance training and high-impact exercise are among the most effective stimuli for maintaining bone mineral density. Bone responds to load. Walking and swimming do not load bone enough to build it. A supervised strength training program is a meaningful tool for perimenopausal bone health."),
     ("What is an InBody scan and how does it help?",
-     "An InBody body composition scan reads your muscle mass and body fat by region. During perimenopause, the scale often stays similar while body composition shifts — fat increases, muscle decreases. The InBody makes those changes visible in numbers so the program can target what's actually happening."),
+     "An InBody scan reads your muscle mass and body fat by region. During perimenopause, the scale often stays similar while body composition shifts — fat increases, muscle decreases. The InBody makes those changes visible in numbers so the program can target what's actually happening."),
     ("How much protein do I need during perimenopause?",
      "Research supports 0.7 to 1.0 g per pound of body weight daily during perimenopause. Estrogen decline reduces the efficiency of muscle protein synthesis, so adequate protein intake becomes more important. Dan designs nutrition plans around foods clients already eat, targeting protein at every main meal."),
     ("Where is Fig Performance in Placentia?",

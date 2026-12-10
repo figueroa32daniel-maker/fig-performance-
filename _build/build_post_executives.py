@@ -18,7 +18,7 @@ body = f"""<p class="legal-intro">You show up. You train. You eat what you belie
 <h2 id="moves">What actually moves the needle</h2>
 <p>At Fig Performance in Placentia, we work with clients in this exact situation: executives, CFOs, vice presidents, business owners. The pattern is consistent. The program wasn't personalized, the measurement was incomplete, and recovery was an afterthought.</p>
 <p>Sessions at Fig are private, one on one. No group classes, no waiting for equipment, no explaining your injury to a new trainer each month. One coach, your program, adjusted every four weeks so the body doesn't stop responding.</p>
-<p>We track progress four ways: progress photos, the weights you're actually moving in training, fasted morning weigh-ins, and <a href="/inbody-scan-placentia">InBody body composition scans</a>. The InBody reads your muscle mass and body fat in numbers, by region. That data adjusts the program, not how you feel on a given Tuesday.</p>
+<p>We track progress four ways: progress photos, the weights you're actually moving in training, fasted morning weigh-ins, and <a href="/inbody-scan-placentia">InBody scans</a>. The InBody reads your muscle mass and body fat in numbers, by region. That data adjusts the program, not how you feel on a given Tuesday.</p>
 
 {callout("What we measure", "Four ways to track real progress", ["Progress photos every 30 days", "Lifting numbers: weight and reps, every session", "Fasted morning weigh-ins", "InBody scan: muscle mass and body fat by region"])}
 
@@ -47,7 +47,7 @@ faqs = [
      "Yes. Fig Performance in Placentia offers private one-on-one training for executives and busy professionals over 40. Sessions are early morning through evening, Monday through Friday, to fit around demanding work schedules."),
     ("Why did my results stop after 40?",
      "Three factors hit at once: testosterone and growth hormone decline, cortisol from sustained work stress works against fat loss and muscle retention, and your body has adapted to the same routine. The fix is a personalized program that changes every four weeks, backed by real body composition data."),
-    ("Do you offer InBody body composition scans?",
+    ("Do you offer InBody scans?",
      "Yes. Every new client starts with an InBody scan to establish a baseline for muscle mass and body fat. We re-scan every 30 days so your progress is in numbers, not guesswork."),
     ("What is red light therapy and vibration therapy?",
      "Red light therapy uses specific light wavelengths to stimulate cellular repair and reduce post-workout soreness. Vibration therapy drives lymphatic drainage and reduces stiffness after training. Both are built into the program at Fig Performance, not sold separately."),

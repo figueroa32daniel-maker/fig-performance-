@@ -22,7 +22,7 @@ body = f"""<p class="legal-intro">Private training or group fitness? For adults 
 
 <h2 id="placentia">How it works at Fig Performance</h2>
 <p>Sessions at Fig are private and one on one, in a studio in Placentia at 1284 E Yorba Linda Blvd. The coach's attention stays on your lifts for the full session, no rotation, no waiting. We start with a movement assessment: what your hips, shoulders and knees actually do, not what you hope they do. The program changes every four weeks so the body keeps responding.</p>
-<p>Progress gets tracked four ways: your lifting numbers each session, fasted weigh-ins, monthly photos, and <a href="/inbody-scan-placentia">InBody body composition scans</a> that show muscle mass and body fat by region in numbers, not estimates.</p>
+<p>Progress gets tracked four ways: your lifting numbers each session, fasted weigh-ins, monthly photos, and <a href="/inbody-scan-placentia">InBody scans</a> that show muscle mass and body fat by region in numbers, not estimates.</p>
 
 {pullquote("A crowded class cannot see your reps. We can.")}
 
@@ -38,7 +38,7 @@ faqs = [
     ("Does group fitness count after 40?",
      "Quality varies. The question is how much individual attention your reps get. A small group with a coach who sees every set can work. A crowded class where no one adjusts your load is a different situation."),
     ("What is the first step at Fig Performance?",
-     "A free in-person consult that includes an InBody body composition scan. You get a baseline for muscle mass and body fat before the program starts, so progress is tracked in numbers."),
+     "A free in-person consult that includes an InBody scan. You get a baseline for muscle mass and body fat before the program starts, so progress is tracked in numbers."),
 ]
 
 html = page(

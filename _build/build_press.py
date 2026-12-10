@@ -31,7 +31,7 @@ body = """<p class="legal-intro">For interview requests, expert quotes or photos
 </ul>
 
 <h2 id="about">About Fig Performance</h2>
-<p>Fig Performance is a private, one-on-one strength gym in Placentia, California, built for adults over 40 who want to lose fat, build muscle and get stronger. Every client starts with an InBody body-composition scan, so progress is measured, not guessed. Recovery is built in with red light and vibration therapy. The gym opened on Saturday, November 14, 2026, at 1284 E. Yorba Linda Blvd, Placentia, CA 92870.</p>
+<p>Fig Performance is a private, one-on-one strength gym in Placentia, California, built for adults over 40 who want to lose fat, build muscle and get stronger. Every client starts with an InBody scan, so progress is measured, not guessed. Recovery is built in with red light and vibration therapy. The gym opened on Saturday, November 14, 2026, at 1284 E. Yorba Linda Blvd, Placentia, CA 92870.</p>
 
 <h2 id="dan">About Coach Dan Figueroa</h2>
 <p>Daniel Figueroa is the owner and head coach of Fig Performance. He is an ACSM certified personal trainer, a Precision Nutrition Level 1 certified nutrition coach, certified in CPR, AED and first aid, and a former lifeguard. He has trained since age 15&frac12; and placed first and second in bodybuilding competitions. Before opening Fig Performance, he coached clients through Train With Dan, his coaching business, which holds a 5.0 rating across 38 Yelp reviews.</p>

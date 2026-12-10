@@ -240,11 +240,11 @@ TAKEAWAYS = {
     "personal-trainer-whittier": [
         "Fig Performance is about 20 minutes from Whittier via the 60 east or Imperial Highway.",
         "Sessions run Monday through Friday 5 AM to 8:30 PM and Saturday 5 AM to noon.",
-        "The first consult and InBody body composition scan are free. No commitment required."],
+        "The first consult and InBody scan are free. No commitment required."],
     "personal-trainer-diamond-bar": [
         "Fig Performance is about 15 to 20 minutes from Diamond Bar via the 60 west.",
         "Early morning slots start at 5 AM Monday through Friday, so you can train before the 60/57 interchange gets heavy.",
-        "The first consult and InBody body composition scan are free. No commitment required."],
+        "The first consult and InBody scan are free. No commitment required."],
 }
 
 
@@ -439,7 +439,7 @@ CTA = ('<p class="legal-contact">Fig Performance &middot; 1284 E. Yorba Linda Bl
 inbody_body = f"""<p class="legal-intro">You eat well. You exercise. You might have worked with a trainer before. But the bathroom scale barely moves, and you can't tell whether you're losing fat, losing muscle, or both. An InBody scan answers that in about a minute, so you know exactly where you stand.</p>
 
 <h2 id="what">What an InBody scan measures</h2>
-<p>InBody is a body-composition analyzer. Instead of one number, it breaks your weight down into what it's actually made of:</p>
+<p>InBody is an InBody analyzer. Instead of one number, it breaks your weight down into what it's actually made of:</p>
 <ul>
   <li><strong>Body fat percentage and fat mass</strong>: how much of your weight is fat.</li>
   <li><strong>Skeletal muscle mass</strong>: the muscle you build and keep with strength training.</li>
@@ -558,10 +558,10 @@ pages = {
     "inbody-scan-placentia.html": page(
         "inbody-scan-placentia",
         "InBody Scan in Placentia, CA | Fig Performance",
-        "Get an InBody body-composition scan in Placentia. See your body fat, muscle and visceral fat, not just your weight. Included free with your consult.",
-        "InBody Body-Composition Scan in Placentia | Fig Performance",
+        "Get an InBody scan in Placentia. See your body fat, muscle and visceral fat, not just your weight. Included free with your consult.",
+        "InBody Scan in Placentia | Fig Performance",
         "InBody scan", "InBody Scan in Placentia, CA",
-        "Body-composition testing for adults over 40 who want real numbers, not guesses. Included with your free consult.",
+        "InBody testing for adults over 40 who want real numbers, not guesses. Included with your free consult.",
         [("what", "What it measures"), ("why-40", "Why it matters after 40"), ("how", "How it works"),
          ("accurate", "Is it accurate?"), ("prep", "How to prepare"), ("safety", "Who shouldn't use it"),
          ("fig", "How we use it"), ("visit", "Get your scan")],

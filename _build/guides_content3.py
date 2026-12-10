@@ -10,11 +10,11 @@ ARTICLES = [
     {
         "slug": "inbody-scan-near-yorba-linda-fullerton-brea",
         "meta_title": "InBody Scan Near Yorba Linda, Fullerton & Brea | Fig Performance",
-        "meta_desc": "Where to get an InBody body composition scan near Yorba Linda, Fullerton, Brea and Anaheim Hills: how it works, how to prepare and what it costs.",
+        "meta_desc": "Where to get an InBody scan near Yorba Linda, Fullerton, Brea and Anaheim Hills: how it works, how to prepare and what it costs.",
         "h1": "Where to Get an InBody Scan Near Yorba Linda, Fullerton and Brea",
         "kicker": "InBody scan",
         "summary": "Where to get an InBody scan near Yorba Linda, Fullerton, Brea and Anaheim Hills, how to prepare and what it costs.",
-        "capsule": "Fig Performance in Placentia offers an InBody body composition scan with a free consultation, and you do not have to buy training to book it. Yorba Linda, Fullerton, Brea and Anaheim Hills clients drive in for it. Semi-private clients are scanned weekly, and one-on-one clients are re-scanned as part of their program.",
+        "capsule": "Fig Performance in Placentia offers an InBody scan with a free consultation, and you do not have to buy training to book it. Yorba Linda, Fullerton, Brea and Anaheim Hills clients drive in for it. Semi-private clients are scanned weekly, and one-on-one clients are re-scanned as part of their program.",
         "toc": [("where", "Where to go"), ("measures", "What it measures"), ("prepare", "How to prepare"), ("trend", "Why the trend matters"), ("consult", "At the consultation"), ("cost", "What it costs"), ("book", "How to book")],
         "table": {
             "caption": "Ways to get an InBody scan at Fig Performance",

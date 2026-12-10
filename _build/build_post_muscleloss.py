@@ -21,7 +21,7 @@ body = f"""<p class="legal-intro">Muscle loss after 40 is real, but it is not a 
 {stats([("29", "trials in the main review"), ("1,622", "adults studied"), ("2 days a week", "minimum resistance training guideline")])}
 
 <h2 id="measure">How to know if you are losing muscle</h2>
-<p>The scale cannot tell you. A body composition scan can show muscle and fat separately, so you can see whether the weight you lose is fat. An <a href="/inbody-scan-placentia">InBody scan</a> is one way to track this, and our <a href="/body-composition-glossary">body composition glossary</a> explains the terms. If muscle is dropping while the scale drops, that is the signal to eat more protein and train harder.</p>
+<p>The scale cannot tell you. An InBody scan can show muscle and fat separately, so you can see whether the weight you lose is fat. An <a href="/inbody-scan-placentia">InBody scan</a> is one way to track this, and our <a href="/body-composition-glossary">body composition glossary</a> explains the terms. If muscle is dropping while the scale drops, that is the signal to eat more protein and train harder.</p>
 
 <h2 id="start">Where to start</h2>
 <p>Two days a week of resistance work covering your major muscle groups is the minimum the World Health Organization suggests, and that line comes from the same clinical review above. Add walking or other cardio, and keep protein steady across your meals. If you want a plan, start with the guide for <a href="/strength-training-for-women-over-40">women over 40</a> or <a href="/workout-plan-for-men-over-40">men over 40</a>, or go to <a href="/personal-training-placentia">personal training in Placentia</a> for one on one coaching. The <a href="/fitness-after-40">fitness after 40 guide</a> has the full picture.</p>

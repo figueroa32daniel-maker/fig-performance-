@@ -78,7 +78,7 @@ faqs = [
     ("Is a 1,000-calorie deficit safe?",
      "It can be done for a short stretch, with high protein and lifting, but it's not where to start, especially if you're very heavy. Expect more headaches and lower performance. Most adults over 40 do better at 300 to 500 calories a day. Talk to your doctor if you have a medical condition."),
     ("Why am I in a calorie deficit but not losing weight?",
-     "Water can hold the scale still while fat comes off, then drop all at once. Give a new deficit one to two weeks, track your weekly average, and use a body-composition scan to see what changed."),
+     "Water can hold the scale still while fat comes off, then drop all at once. Give a new deficit one to two weeks, track your weekly average, and use an InBody scan to see what changed."),
     ("Does intermittent fasting work better than a calorie deficit?",
      "No. Intermittent fasting works because it's a structured way to eat fewer calories. One 800-calorie meal a day is a big deficit, and without enough protein and lifting it often leaves people skinny fat."),
     ("What is the 80/20 rule for dieting?",
