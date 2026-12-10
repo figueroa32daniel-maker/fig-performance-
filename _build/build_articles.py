@@ -178,6 +178,14 @@ hub_body = f"""<p class="legal-intro">Straight answers for adults over 40 who ar
   <li><a href="/why-am-i-not-losing-weight">Why am I not losing weight? (When you already eat well and exercise)</a><br>Nine common reasons the scale won't move after 40, and what to do about each one.</li>
   <li><a href="/strength-training-for-women-over-40">Strength training for women over 40: where to start</a><br>Why it matters, how often to lift, the movements to focus on, and a sample week.</li>
   <li><a href="/personal-trainer-executives-placentia">Personal training for executives over 40</a><br>Why results stop after 40, how InBody tracking and red light and vibration therapy change the equation, and the 90-day guarantee.</li>
+  <li><a href="/strength-training-tennis-players-over-40">Strength training for tennis players over 40</a><br>Rotator cuff balance, single-leg stability, posterior chain strength, and the hip mobility that tennis demands after 40.</li>
+  <li><a href="/strength-training-hikers-over-50-north-oc">Strength training for hikers over 50</a><br>Quad and glute strength for the climb, eccentric knee control for the descent, single-leg stability for the trail.</li>
+  <li><a href="/strength-training-runners-over-40">Strength training for runners over 40</a><br>The posterior chain, single-leg stability and running economy work that keeps runners on the road after 40.</li>
+  <li><a href="/strength-training-cyclists-over-40">Strength training for cyclists over 40</a><br>Posterior chain balance, bone density, and upper back strength: the three things cycling leaves out.</li>
+  <li><a href="/cortisol-belly-fat-strength-training-over-40">Cortisol, belly fat and strength training over 40</a><br>Why chronic stress stores fat in the belly first, what training does to cortisol, and the sleep-cortisol loop.</li>
+  <li><a href="/strength-training-high-blood-pressure-over-40">Strength training and high blood pressure over 40</a><br>What the research shows, how resistance training lowers resting BP, and how to train safely with medical clearance.</li>
+  <li><a href="/strength-training-type-2-diabetes-over-40">Strength training and type 2 diabetes over 40</a><br>GLUT4, HbA1c reduction data from clinical trials, and what to know about training alongside medical care.</li>
+  <li><a href="/collagen-joints-strength-training-over-40">Collagen, joints and strength training over 40</a><br>How collagen production declines, why loading joints stimulates fibroblasts, and the evidence on supplement timing.</li>
 </ul>
 
 <h2 id="tools">Measure and recover</h2>

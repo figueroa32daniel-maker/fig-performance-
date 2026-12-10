@@ -197,6 +197,46 @@ TAKEAWAYS = {
         "Golfers over 50 lose 15 to 20% of clubhead speed per decade without training. Strength training reverses that trend.",
         "The posterior chain, hip mobility, and rotational core stability are the three things that drive a consistent golf swing.",
         "Jonathan quit golf because bending over hurt. After 90 days of private training he Jefferson curls 135 lb and golfs again."],
+    "strength-training-tennis-players-over-40": [
+        "The rotator cuff muscles that stabilize your shoulder need direct training or they fall behind the muscles that swing.",
+        "Single-leg strength is the difference between setting up your shot and scrambling to reach it.",
+        "Posterior chain strength protects the lower back on every serve. If your back is the weak link, it shows in the third set."],
+    "strength-training-hikers-over-50-north-oc": [
+        "Quad and glute strength determines how hard the climb feels. Weak legs work harder and tire faster.",
+        "Eccentric strength controls your descent. The pounding on the way down breaks people, not the climb.",
+        "Single-leg stability keeps you upright on uneven ground. It's the difference between a confident stride and a rolled ankle."],
+    "strength-training-runners-over-40": [
+        "Single-leg stability is the fix for IT band syndrome and runner's knee. Weak glutes let your hip drop on every stride.",
+        "Strength training improves running economy by 2 to 8%, which means faster times without more mileage.",
+        "Thinzar went from a hip thrust of 55 lb to 135 lb in about six weeks. Her stride changed and her knee pain stopped."],
+    "strength-training-cyclists-over-40": [
+        "Cycling builds strong quads but neglects the posterior chain. The imbalance loads your lower back and limits your power output.",
+        "Cyclists lose 1 to 2% of bone density per year because riding is non-impact. Strength training is how you replace that stimulus.",
+        "Upper back weakness from the riding position causes neck pain and limits how long you can sustain your power. Rows fix it."],
+    "cortisol-belly-fat-strength-training-over-40": [
+        "Visceral fat tissue has four times more cortisol receptors than subcutaneous fat, which is why chronic stress stores fat in your belly first.",
+        "A single strength session reduces cortisol for two to four hours. Three sessions a week compounds that effect over time.",
+        "Sleep is a cortisol intervention. Poor sleep raises cortisol, cortisol disrupts sleep. The cycle breaks when you train and prioritize seven or more hours."],
+    "strength-training-high-blood-pressure-over-40": [
+        "A 2013 meta-analysis of 93 trials found resistance training lowers resting systolic BP by an average of 3.5 mmHg and diastolic by 3.2 mmHg.",
+        "Strength training reduces arterial stiffness and lowers resting sympathetic nervous system activity, two of the main drivers of elevated blood pressure.",
+        "Train with your doctor's clearance, avoid holding your breath during heavy lifts, and start at a moderate load while your body adapts."],
+    "strength-training-type-2-diabetes-over-40": [
+        "Resistance training activates GLUT4 transporters in muscle, moving glucose out of the blood without insulin. The effect lasts up to 48 hours after a session.",
+        "Combined resistance and aerobic training cuts HbA1c by an average of 0.97% in people with type 2 diabetes, more than either alone.",
+        "If you are on insulin or diabetes medication, monitor your blood sugar before and after sessions and train with your doctor's guidance."],
+    "collagen-joints-strength-training-over-40": [
+        "Collagen production drops about 1% per year after 25 and roughly 30% in the first five years after menopause.",
+        "Loading a tendon or joint through its range of motion triggers fibroblasts to produce more collagen. Rest alone does not rebuild it.",
+        "If you use collagen supplements, take them 30 to 60 minutes before training, not after. The loading stimulus is what tells your body where to put it."],
+    "personal-trainer-whittier": [
+        "Fig Performance is about 20 minutes from Whittier via the 60 east or Imperial Highway.",
+        "Sessions run Monday through Friday 5 AM to 8:30 PM and Saturday 5 AM to noon.",
+        "The first consult and InBody body composition scan are free. No commitment required."],
+    "personal-trainer-diamond-bar": [
+        "Fig Performance is about 15 to 20 minutes from Diamond Bar via the 60 west.",
+        "Early morning slots start at 5 AM Monday through Friday, so you can train before the 60/57 interchange gets heavy.",
+        "The first consult and InBody body composition scan are free. No commitment required."],
 }
 
 
