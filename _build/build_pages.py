@@ -157,6 +157,46 @@ TAKEAWAYS = {
         "Red light therapy reduces muscle soreness in the 24 to 72 hours after training and lowers inflammatory markers.",
         "Vibration therapy drives lymphatic drainage and reduces post-training stiffness without adding a cooldown walk.",
         "Both are built into the Fig Performance program. They're not sold separately."],
+    "private-vs-group-training-after-40": [
+        "Private clients gain nearly twice the strength in bench press and squat compared to group training (Mazzetti 2000).",
+        "Group training produces similar fat loss to private training, but falls behind on strength gains and form correction.",
+        "After 40, side-to-side imbalances and old injuries matter more. A private coach sees and fixes both."],
+    "strength-training-women-over-50-research": [
+        "A 2026 review of 126 studies and 4,019 women found strength training improves muscle mass, strength, and bone density across all fitness levels.",
+        "No specific rep range is best. The key is progressive overload: add weight or reps over time.",
+        "Starting at any age produces results. The earlier you start building the habit, the more you protect."],
+    "protein-build-muscle-after-40-research": [
+        "A meta-analysis of 74 trials found 1.6 g of protein per kg of body weight is the threshold for muscle gain. More doesn't add more muscle.",
+        "Protein timing matters less than total daily intake. Spread it across meals, 25 to 35 g at a time.",
+        "After 40, protein needs stay the same or increase slightly. The body becomes less efficient at using it."],
+    "glp-1-muscle-loss-research": [
+        "In a 2026 meta-analysis of 15,782 people, GLP-1 users lost an average of 39% of weight lost as muscle, not fat.",
+        "Resistance training 2 to 3 times a week is the most effective way to protect muscle while on GLP-1 medications.",
+        "Protein intake of 1.2 to 1.6 g per kg per day supports muscle preservation on GLP-1s. Under-eating accelerates loss."],
+    "red-light-vibration-therapy-research": [
+        "A 2024 meta-analysis of 34 trials found red light therapy significantly reduces muscle soreness (DOMS) and accelerates recovery.",
+        "A 2025 review of 19 studies found whole-body vibration reduces lower back pain and improves function in adults over 40.",
+        "Both tools are built into the Fig Performance program and are not sold as add-ons."],
+    "hsa-fsa-personal-training-placentia": [
+        "Personal training may qualify for HSA or FSA coverage if a licensed provider determines it is medically necessary.",
+        "Fig Performance works with Flex. The consult with a licensed provider determines whether you may qualify for a Letter of Medical Necessity.",
+        "The letter is a clinical judgment, not a guarantee. It depends on your specific health situation and plan."],
+    "testosterone-strength-training-men-over-40": [
+        "Testosterone declines about 1% a year after 30. Strength training supports the hormonal environment by reducing visceral fat and lowering cortisol.",
+        "Compound movements at moderate to heavy loads — squat, deadlift, press, row — produce the strongest acute hormonal response.",
+        "If symptoms point to clinically low testosterone, a blood panel is the right first step. Training supports; it doesn't replace medical care."],
+    "perimenopause-strength-training-placentia": [
+        "Perimenopause accelerates muscle loss and bone density decline. Strength training is the most effective intervention for both.",
+        "Progressive resistance training preserves muscle mass even as estrogen declines. The load matters more than the duration.",
+        "Protein needs increase during perimenopause. Aim for 0.7 to 1.0 g per pound of body weight, spread across meals."],
+    "inbody-scan-north-orange-county": [
+        "An InBody scan reads muscle mass, body fat, and visceral fat by region in under two minutes.",
+        "The scale shows weight. The InBody shows whether you're losing fat, muscle, or both — and how much.",
+        "Visceral fat (around the organs) is the most health-relevant number. Dan's target for clients is under 6."],
+    "strength-training-golf-over-50-placentia": [
+        "Golfers over 50 lose 15 to 20% of clubhead speed per decade without training. Strength training reverses that trend.",
+        "The posterior chain, hip mobility, and rotational core stability are the three things that drive a consistent golf swing.",
+        "Jonathan quit golf because bending over hurt. After 90 days of private training he Jefferson curls 135 lb and golfs again."],
 }
 
 
