@@ -149,6 +149,14 @@ TAKEAWAYS = {
         "Personal training at Fig Performance is $60 to $90 a session, billed weekly or monthly.",
         "Your exact rate depends on how often you train. The first consult and InBody scan are free.",
         "Compare trainers on price per session, who coaches you, and how they measure progress."],
+    "eating-on-the-road-for-work": [
+        "Count your protein: at least 100 g a day for men and 80 g for women, and aim for at least 0.8 g per pound of body weight or goal weight.",
+        "Airports, client dinners and gas stations all have a protein option. Choose the protein first.",
+        "Zero and diet drinks are fine, and one grocery run covers the whole trip."],
+    "workout-when-work-gets-crazy": [
+        "One 30 minute workout a week is the minimum when work gets crazy. Two is the best case, and three if you are an overachiever.",
+        "Thirty minutes is enough if you lift intensely and use the right amount of weight.",
+        "Keep your protein up while you are busy: at least 100 g for men and 80 g for women."],
     "personal-trainer-executives-placentia": [
         "Testosterone and growth hormone drop between 40 and 50, and chronic work stress raises cortisol that works against fat loss.",
         "The fix is a personalized program that changes every four weeks, backed by InBody body composition data, not scale weight.",
