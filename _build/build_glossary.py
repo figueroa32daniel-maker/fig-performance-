@@ -54,7 +54,7 @@ TERMS = [
      "Semi-private training is coached small-group strength training, by appointment, in groups of no more than three. You still train on your own program, with Coach Dan correcting form and loading the sessions, and <a href=\"/red-light-therapy-placentia\">red light therapy</a> and <a href=\"/vibration-therapy-placentia\">vibration therapy</a> are included. It starts at $180 a month."),
 
     ("red-light-therapy", "Red light therapy",
-     "Red light therapy means sitting or standing in front of a panel that emits red and near-infrared light. At Fig Performance it is part of the recovery routine and is included with semi-private training. It is offered for general wellness and does not diagnose, treat, cure or prevent any disease. See our <a href=\"/disclaimer#recovery-tech\">health disclaimer</a>."),
+     "Red light therapy means sitting or standing in front of a panel that emits red and near-infrared light. At Fig Performance it is part of the recovery routine and is included for every client. It is offered for general wellness and does not diagnose, treat, cure or prevent any disease. See our <a href=\"/disclaimer#recovery-tech\">health disclaimer</a>."),
 
     ("whole-body-vibration", "Whole body vibration",
      "Whole body vibration means standing or holding a position on a platform that vibrates quickly, which makes your muscles contract and relax many times a second. According to the <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">Mayo Clinic</a>, some research suggests it may help muscle strength, balance in older adults and bone loss, though the research is limited. We use it for recovery, never as a replacement for training. More on the <a href=\"/vibration-therapy-placentia\">vibration therapy page</a>." % MAYO),
@@ -72,7 +72,7 @@ GROUPS = [
      "Two offers, and what each one includes.",
      ["one-on-one-training", "semi-private-training"]),
     ("recovery", "Recovery",
-     "Both are included with semi-private training, and both are offered for general wellness rather than as medical treatment.",
+     "Both are included for every client, and both are offered for general wellness rather than as medical treatment.",
      ["red-light-therapy", "whole-body-vibration"]),
 ]
 
