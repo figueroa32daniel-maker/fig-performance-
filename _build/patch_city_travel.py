@@ -19,7 +19,7 @@ for slug, (name, route) in CITIES.items():
     via = f" by {route}" if route else ""
     sec = (f'<h2 id="travel">If you travel for work from {name}</h2>\n'
            f'<p>Many of our clients near {name} are sales leaders, finance leaders and business owners who are on the road as much as they are home. '
-           f'We schedule your private sessions around the days you are in town, and give you a short travel workout and online coaching for the days you are not. '
+           f'We schedule your private sessions around the days you are in town, and give you workouts to do on the weeks you are away. '
            f'The studio is a short trip{via} from {name}, open from 5 AM. Read more about <a href="/personal-training-business-travelers">personal training for business travelers</a>.</p>\n\n')
     t = t.replace('<h2 id="start">', sec + '<h2 id="start">', 1)
     t = t.replace('<li><a href="#pricing">Pricing</a></li>', f'<li><a href="#travel">If you travel for work</a></li><li><a href="#pricing">Pricing</a></li>', 1)

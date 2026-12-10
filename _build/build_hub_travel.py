@@ -17,7 +17,7 @@ body = f"""<p class="legal-intro">Your routine does not fall apart because you l
 <ul>
 <li><strong>Studio sessions on the days you are home.</strong> Private, one on one, with a coach who adjusts your program as you progress. We open at 5 AM, Monday through Friday, and stay open until 8:30 PM, with Saturday hours from 5 AM to noon.</li>
 <li><strong>A travel workout you can run anywhere.</strong> Coach Dan's hotel method: use the hotel gym if it has dumbbells, find a gym nearby with a day or week pass if it does not, and fall back on bands or a room circuit. The travel session is push, squat, pull, core, and a carry or arms. Read the <a href="/hotel-workout">full hotel workout guide</a>, and <a href="/workout-when-work-gets-crazy">the minimum workout when work gets crazy</a>.</li>
-<li><strong>Accountability when you are away.</strong> Your coach stays in touch while you travel, and online coaching is included, so the plan keeps moving between studio visits.</li>
+<li><strong>Workouts for the weeks you are away.</strong> If you train with us in person, we give you workouts to do while you travel, for example the week you are at a conference in Denver. You can send us questions while you are away, and when you are back you pick your program up where you left off in the studio.</li>
 </ul>
 
 {callout("On the road", "The rules we use for travel weeks", ["Hotel gym with dumbbells first, a nearby gym pass second, bands or a room circuit last", "One or two workouts a week is enough to maintain what you built", "Protein floor of about 100 g for men and 80 g for women, from two shakes plus a bar or Greek yogurt, and a protein and fiber dinner", "Twenty minutes beats nothing"])}
@@ -40,11 +40,11 @@ body = f"""<p class="legal-intro">Your routine does not fall apart because you l
 
 faqs = [
     ("Can I keep training if I travel every week?",
-     "Yes. We pair private studio sessions on the days you are home with a short travel workout and a coach who stays in touch while you are away. One or two workouts a week on the road is enough to maintain what you built."),
+     "Yes. We pair private studio sessions on the days you are home with workouts for the weeks you are away, and you can send us questions while you travel. One or two workouts a week on the road is enough to maintain what you built."),
     ("What do I do if my hotel gym is bad?",
      "Use the hotel gym if it has dumbbells. If not, find a gym nearby with a day or week pass, then fall back on bands, then a 20 minute room circuit. Our hotel workout guide walks through each option."),
-    ("Is online coaching included?",
-     "Yes. Online coaching is included, so your plan and your accountability continue while you are away from the studio."),
+    ("What do I do on the weeks I travel?",
+     "If you train with us in person, we give you workouts to do while you are away, and you can ask us questions along the way. When you are back, you pick your program up where you left off in the studio. For scheduled video calls and a fully remote program, see our online coaching."),
     ("What are your hours?",
      "Monday through Friday, 5 AM to 8:30 PM, and Saturday 5 AM to noon. We are closed Sunday."),
     ("Who is this for?",
@@ -65,7 +65,7 @@ html = page(
     kind="service", updated=DATE,
     service_name="Personal Training for Business Travelers",
     service_type="Personal training",
-    service_desc="Private one-on-one personal training in Placentia for busy professionals over 40 who travel for work, with a travel workout plan and online coaching included.")
+    service_desc="Private one-on-one personal training in Placentia for busy professionals over 40 who travel for work, with workouts for the weeks you are away.")
 
 if __name__ == "__main__":
     (SITE / f"{SLUG}.html").write_text(html)
