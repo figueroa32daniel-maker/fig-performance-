@@ -226,7 +226,7 @@ A4 = dict(
 <p>Think of them as optional extras on top of a solid program. If you get very sore after heavy days, try red light or vibration for a few minutes after your session and see if you feel better. If you notice no difference, skip it and spend the time on sleep. Both are offered for general wellness, not to diagnose or treat any condition. Check with your doctor if you are pregnant, have an implanted device, or take medication that affects light sensitivity.</p>
 
 <h2 id="start">How are both offered at Fig Performance?</h2>
-<p>Red light and vibration are on site at our Placentia studio and included with <a href="/pricing">semi-private training</a>. Ask about adding them to one-on-one training. Come in for a free consultation and InBody scan, and see how <a href="/personal-training-placentia">personal training in Placentia</a> fits your recovery. Brea and Yorba Linda clients are a short drive away, see <a href="/personal-trainer-brea">personal training for Brea</a>.</p>
+<p>Red light and vibration are on site at our Placentia studio and included for every client, in both one-on-one and <a href="/pricing">semi-private</a> training. Come in for a free consultation and InBody scan, and see how <a href="/personal-training-placentia">personal training in Placentia</a> fits your recovery. Brea and Yorba Linda clients are a short drive away, see <a href="/personal-trainer-brea">personal training for Brea</a>.</p>
 """,
     faqs=[
         ("Should I use red light therapy before or after a workout?",
@@ -299,7 +299,7 @@ P = dict(
     fig_monthly="$480 to $720 a month at 8 sessions",
     fig_block=("<p>At Fig Performance, one-on-one training is <strong>$60 to $90 a session</strong> with a 3-month minimum, billed weekly or monthly. "
                "Your exact rate depends on how often you train, and we give it to you in writing at the free consult. That includes a weekly InBody scan. "
-               "Red light and vibration recovery are on site and included with semi-private training; ask about adding them to one-on-one.</p>"),
+               "Red light and vibration recovery are on site and included for every client.</p>"),
     faq1=("At Fig Performance, one-on-one training is $60 to $90 a session with a 3-month minimum, billed weekly or monthly. "
           "Sessions are 50 minutes with an ACSM certified coach, and a weekly InBody scan is included. Your exact rate depends on how often you train and is given to you in writing at the free consult, with no initiation fee."),
 )

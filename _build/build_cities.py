@@ -79,7 +79,7 @@ CITIES = {
         "route": "From Brea, take Kraemer Blvd south into Placentia and turn onto Yorba Linda Blvd, or take the 57 south and exit at Yorba Linda Blvd. From the Brea Mall area, Imperial Highway to Kraemer is the simplest route.",
         "faqs": [
             ("Is there a personal trainer near Brea for adults over 40?",
-             "Yes. Fig Performance offers private one-on-one personal training for adults over 40 at 1284 E. Yorba Linda Blvd in Placentia, a quick drive south of Brea by Kraemer Blvd or the 57. Every session is with Coach Dan, an ACSM certified personal trainer."),
+             "Yes. Fig Performance offers private one-on-one personal training for adults over 40 at 1284 E. Yorba Linda Blvd in Placentia, about a 15-minute drive south of Brea by Kraemer Blvd or the 57. Every session is with Coach Dan, an ACSM certified personal trainer."),
             ("How much does a personal trainer cost near Brea?",
              "Personal training at Fig Performance is $60 to $90 a session, billed weekly or monthly, with a 3-month minimum. Where you land in that range depends on how often you train, and we give you the exact number at your free consult. The first consult and InBody scan are free."),
             ("Can I train before work?",
