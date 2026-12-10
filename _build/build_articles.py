@@ -177,6 +177,7 @@ hub_body = f"""<p class="legal-intro">Straight answers for adults over 40 who ar
   <li><a href="/build-muscle-after-60">Can you build muscle after 60?</a><br>Yes. How Teresa, 60, got her first pull-up and Sam, 70, deadlifts 135 pounds.</li>
   <li><a href="/why-am-i-not-losing-weight">Why am I not losing weight? (When you already eat well and exercise)</a><br>Nine common reasons the scale won't move after 40, and what to do about each one.</li>
   <li><a href="/strength-training-for-women-over-40">Strength training for women over 40: where to start</a><br>Why it matters, how often to lift, the movements to focus on, and a sample week.</li>
+  <li><a href="/personal-trainer-executives-placentia">Personal training for executives over 40</a><br>Why results stop after 40, how InBody tracking and red light and vibration therapy change the equation, and the 90-day guarantee.</li>
 </ul>
 
 <h2 id="tools">Measure and recover</h2>
@@ -184,6 +185,7 @@ hub_body = f"""<p class="legal-intro">Straight answers for adults over 40 who ar
   <li><a href="/inbody-scan-placentia">InBody scan in Placentia</a><br>See your body fat, muscle and visceral fat, not just your weight.</li>
   <li><a href="/body-composition-glossary">Body composition terms explained</a><br>What every number on your scan printout actually means, in plain language.</li>
   <li><a href="/red-light-therapy-placentia">Red light therapy in Placentia</a><br>Part of the recovery routine at Fig Performance, included with semi-private training.</li>
+  <li><a href="/red-light-vibration-therapy-over-40">Red light and vibration therapy for adults over 40</a><br>What each one does for muscle recovery, the research behind them, and how Fig uses both together.</li>
 </ul>
 
 <h2 id="train">Train with Coach Dan</h2>

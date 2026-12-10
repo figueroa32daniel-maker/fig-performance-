@@ -37,6 +37,7 @@ body = f"""<p class="legal-intro">At Fig Performance in Placentia, vibration the
 <h2 id="access">Vibration therapy in Placentia</h2>
 <p>Vibration therapy is included with Fig Performance's semi-private training, along with red light therapy and coached small-group sessions. Semi-private starts at $180 a month. See <a href="/pricing">plans and pricing</a>.</p>
 <p>We're at 1284 E. Yorba Linda Blvd, Placentia, a short drive from <a href="/personal-trainer-yorba-linda">Yorba Linda</a>, Fullerton, <a href="/personal-trainer-brea">Brea</a>, Anaheim Hills and Villa Park.</p>
+<p>For a deeper look at what both red light and vibration therapy do for recovery after 40, read <a href="/red-light-vibration-therapy-over-40">red light and vibration therapy for adults over 40</a>.</p>
 {CTA}"""
 
 faqs = [

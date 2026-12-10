@@ -80,6 +80,8 @@ body = """<p class="legal-intro">For interview requests, expert quotes or photos
   <li><a href="/build-muscle-after-60">Can you build muscle after 60?</a></li>
   <li><a href="/why-am-i-not-losing-weight">Why am I not losing weight?</a></li>
   <li><a href="/strength-training-for-women-over-40">Strength training for women over 40</a></li>
+  <li><a href="/personal-trainer-executives-placentia">Personal training for executives over 40</a></li>
+  <li><a href="/red-light-vibration-therapy-over-40">Red light and vibration therapy for adults over 40</a></li>
 </ul>
 
 <h2 id="contact">Press contact</h2>

@@ -149,6 +149,14 @@ TAKEAWAYS = {
         "Personal training at Fig Performance is $60 to $90 a session, billed weekly or monthly.",
         "Your exact rate depends on how often you train. The first consult and InBody scan are free.",
         "Compare trainers on price per session, who coaches you, and how they measure progress."],
+    "personal-trainer-executives-placentia": [
+        "Testosterone and growth hormone drop between 40 and 50, and chronic work stress raises cortisol that works against fat loss.",
+        "The fix is a personalized program that changes every four weeks, backed by InBody body composition data, not scale weight.",
+        "If your InBody hasn't moved at 90 days, we refund you. That commitment is in writing."],
+    "red-light-vibration-therapy-over-40": [
+        "Red light therapy reduces muscle soreness in the 24 to 72 hours after training and lowers inflammatory markers.",
+        "Vibration therapy drives lymphatic drainage and reduces post-training stiffness without adding a cooldown walk.",
+        "Both are built into the Fig Performance program. They're not sold separately."],
 }
 
 
@@ -434,6 +442,7 @@ red_body = f"""<p class="legal-intro">At Fig Performance, red light therapy is p
 
 <h2 id="access">How to use it at Fig Performance</h2>
 <p>Red light therapy is included with Fig Performance's semi-private training, along with <a href="/vibration-therapy-placentia">vibration therapy</a> and coached small-group sessions. See <a href="/pricing">plans and pricing</a>, or ask about it at your free consult.</p>
+<p>For a deeper look at how both tools work and why they matter more after 40, read <a href="/red-light-vibration-therapy-over-40">red light and vibration therapy for adults over 40</a>.</p>
 
 <h2 id="cost">How much does red light therapy cost?</h2>
 <p>Standalone red light sessions at wellness studios are usually sold per visit or as a monthly package. At Fig Performance, red light therapy comes with semi-private training instead, so you get recovery, training space and coaching in one place. Semi-private is $180 to $345 a month. Ask about it at your <a href="/free-consult-placentia">free consult</a>.</p>
