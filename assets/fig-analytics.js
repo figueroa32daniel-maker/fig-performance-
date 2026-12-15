@@ -51,6 +51,9 @@
   function filter(event) {
     if (!event || blocked || preference !== "allow" || names.indexOf(event.event)<0) return null;
     var raw=event.properties||{}, clean={};
+    // PostHog requires its public ingestion token even on anonymous events.
+    if (typeof raw.token !== "string" || !/^phc_[A-Za-z0-9_-]+$/.test(raw.token)) return null;
+    clean.token=raw.token;
     ["distinct_id","$device_id","$session_id","$window_id","$insert_id","$lib","$lib_version","$browser","$browser_version","$os","$os_version","$device_type","$screen_height","$screen_width","$viewport_height","$viewport_width","$time","$prev_pageview_duration","$prev_pageview_scroll_percentage","$prev_pageview_max_scroll","$prev_pageview_last_scroll"].forEach(function(k){
       var v=raw[k]; if ((typeof v==="number" && Number.isFinite(v)) || (typeof v==="string" && /^[a-zA-Z0-9 ._:\-]{1,100}$/.test(v))) clean[k]=v;
     });
