@@ -253,6 +253,11 @@
         if (consultSourcePage) window.gtag("event", eventName, { consult_source_page: consultSourcePage });
         else window.gtag("event", eventName);
       }
+      // Only the successful booking response counts as a confirmed consultation.
+      // The fallback is an attempted request, not proof of email delivery.
+      if (typeof window.figAnalyticsCapture === "function") {
+        window.figAnalyticsCapture(booked ? "consult_booked" : "consult_request_attempted");
+      }
       showDone(name, booked, result);
     };
 
