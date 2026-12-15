@@ -10,43 +10,6 @@
   var root = document.getElementById("booking");
   if (!root) return;
 
-  // Homepage travel offer pilot. Leave the original HTML intact after Jan 11 PT.
-  var travelArm = "";
-  function travelEvent(step) {
-    try {
-      if (travelArm && typeof window.gtag === "function")
-        window.gtag("event", "fig_trip1_" + travelArm + "_" + step);
-    } catch (ignore) {}
-  }
-  (function () {
-    try {
-      if (location.pathname !== "/" || Date.now() >= Date.parse("2027-01-12T00:00:00-08:00")) return;
-      var intro = document.querySelector(".fp-hero-inner h1 + p.lede");
-      var link = document.querySelector('.fp-hero-ctas a[href="#consult"]');
-      if (!intro || !link || !("IntersectionObserver" in window)) return;
-      var arm = localStorage.getItem("fig.trip1");
-      if (arm !== "a" && arm !== "b") {
-        arm = Math.random() < 0.5 ? "a" : "b";
-        localStorage.setItem("fig.trip1", arm);
-      }
-      var observer = new IntersectionObserver(function (entries) {
-        if (entries.some(function (e) { return e.isIntersecting && e.intersectionRatio >= 0.5; })) {
-          observer.disconnect();
-          travelArm = arm;
-          travelEvent("view");
-        }
-      }, { threshold: 0.5 });
-      if (arm === "b") {
-        intro.textContent = "Travel for work? Bring your travel dates to a free 45-minute consultation in Placentia. We’ll map out a strength routine for your days at home and a hotel gym workout for the road.";
-        link.textContent = "Plan my travel week";
-      }
-      observer.observe(intro);
-      document.addEventListener("click", function (e) {
-        if (e.target.closest && e.target.closest('a[href="#consult"]')) travelEvent("click");
-      });
-    } catch (ignore) { /* Storage and measurement are optional. */ }
-  })();
-
   var TZ = "America/Los_Angeles";
   var DAYS = 14;
   var PHONE = (window.CONFIG && CONFIG.PHONE) || "(714) 396-7178";
@@ -287,7 +250,6 @@
       remember({ name: name, phone: phone, email: email });
       if (typeof window.gtag === "function") {
         var eventName = booked ? "consult_booked" : "consult_requested";
-        travelEvent(booked ? "booked" : "request");
         if (consultSourcePage) window.gtag("event", eventName, { consult_source_page: consultSourcePage });
         else window.gtag("event", eventName);
       }
