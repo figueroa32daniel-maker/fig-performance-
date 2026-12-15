@@ -1,18 +1,18 @@
 # Pricing — Fig Performance (Placentia, CA)
 
-Last updated: December 6, 2026. Source of truth: https://www.figperformance.com/pricing
+Last updated: December 15, 2026. Source of truth: https://www.figperformance.com/pricing
 
-## Free consult with InBody scan
+## Free consult with body composition scan
 - Price: $0
-- 45 minutes: InBody scan, movement and strength assessment, goals conversation, game plan
+- 45 minutes: body composition scan, movement and strength assessment, goals conversation, game plan
 - No commitment. Book online: https://www.figperformance.com/#consult
 
 ## Fig Strong 90: personal training (one-on-one with Coach Dan Figueroa, ACSM certified)
 - A 90-day program to lose fat, get stronger and tone up
 - Price: $60 to $90 per session, billed weekly or monthly
-- Where you land in that range depends on how often you train. The exact rate is given at the free consult, in writing, before you commit
+- Confirm the exact rate and package eligibility at the complimentary consultation
 - 3-month minimum commitment on every plan; no drop-ins or one-off sessions
-- Includes: 50-minute one-on-one sessions (warm-up, workout, cool-down), planned around your goals, schedule and fitness level; a nutrition program; a training program in the app; support from Dan Monday through Saturday; a weekly InBody scan
+- Includes: 50-minute one-on-one sessions (warm-up, workout, cool-down), planned around your goals, schedule and fitness level; a nutrition program; a training program in the app; support from Dan Monday through Saturday; a weekly body composition scan
 - Missed sessions are still billed; pause with notice for travel or a break
 
 ## Semi-private (coached training in groups of 3 people max)
@@ -23,7 +23,7 @@ Last updated: December 6, 2026. Source of truth: https://www.figperformance.com/
 - 4 group sessions a week: $345/month
 - No initiation fee. 3-month minimum, then month to month until you pause or cancel. Pause with notice (travel, a break). Otherwise missed sessions are still billed and don't carry over.
 - Booked by appointment, sessions available all day, groups of 3 people max
-- Includes: 50-minute coached small-group sessions (warm-up, workout, cool-down), a nutrition program, a training program in the Fig app, a weekly InBody scan, red light therapy, vibration therapy
+- Includes: 50-minute coached small-group sessions (warm-up, workout, cool-down), a nutrition program, a training program in the Fig app, a weekly body composition scan, red light therapy, vibration therapy
 - Does not include weekly one-on-one personal training
 
 ## In-home personal training
