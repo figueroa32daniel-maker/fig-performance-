@@ -363,3 +363,5 @@ Read this at the start of every session, together with `_build/README.md` (how t
 - 2026-12-18: Added navigation to the existing Smart Fit comparison and coaching sections on the Yorba Linda landing page, linked the Yorba Linda small-group guide from the semi-private service page, and listed both local sources in llms.txt.
 
 - 2026-12-18: Published the Yorba Linda gym-tour checklist after Dan approved it. Linked it from the city page, fitness hub, press page, sitemap and llms.txt.
+
+- 2026-12-18: Added a sourced Forever Fit Training comparison to the existing Yorba Linda landing page and updated its entity reference, sitemap date and llms.txt. Dan canceled both The OC Local and Placentia Chamber pitches.
