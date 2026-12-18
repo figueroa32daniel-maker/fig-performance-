@@ -31,7 +31,10 @@
   var consultSourcePage = "";
   try {
     var q = new URLSearchParams(location.search);
-    if (q.get("consult_source") === "fullerton") consultSourcePage = "/personal-trainer-fullerton";
+    var sourceCity = q.get("consult_source");
+    if (sourceCity === "fullerton" || sourceCity === "yorba-linda") {
+      consultSourcePage = "/personal-trainer-" + sourceCity;
+    }
     UTM_KEYS.forEach(function (k) { if (q.get(k)) utm[k] = q.get(k).slice(0, 100); });
     if (q.get("gclid")) { utm.utm_source = utm.utm_source || "google-ads"; utm.utm_medium = utm.utm_medium || "cpc"; }
     if (q.get("fbclid")) utm.utm_source = utm.utm_source || "facebook";
