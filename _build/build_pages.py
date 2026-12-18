@@ -13,6 +13,11 @@ header = header.replace(' aria-current="page"', "").replace('          <li><a hr
 footer = pricing[pricing.index("  <!-- ============ FOOTER ============ -->"):]
 
 TAKEAWAYS = {
+    "gym-tour-questions-yorba-linda": [
+        "Ask who coaches your regular sessions and how many clients can book at once.",
+        "Bring a normal workweek and ask how the studio handles missed sessions.",
+        "Get the full cost and minimum commitment in writing before choosing a plan.",
+    ],
     "el-pollo-loco-after-40": [
         "A fire-grilled chicken breast is 200 calories and 34 g of protein.",
         "The Mexican Caesar Salad is about 52 g of protein for 350 calories.",

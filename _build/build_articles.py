@@ -160,6 +160,7 @@ hub_body = f"""<p class="legal-intro">Straight answers for adults over 40 who ar
   <li><a href="/hip-thrust">Hip thrust form and why women over 40 need it</a><br>Setup, the mistakes I fix, and the 3-day glute program I learned from Bret Contreras.</li>
   <li><a href="/jefferson-curls">Are Jefferson curls safe? My unpopular opinion</a><br>Why I load a rounded spine, how to start at body weight, and who should wait.</li>
   <li><a href="/strength-training-for-seniors">Strength training for seniors</a><br>The 6 movements to train, how to start, and why you're not too old to lift heavy.</li>
+  <li><a href="/gym-tour-questions-yorba-linda">What to Ask at a Gym Tour Near Yorba Linda After 40</a></li>
   <li><a href="/how-to-lose-belly-fat-after-menopause">How to lose belly fat after menopause</a><br>What the research says about strength training, protein, creatine, diet and sleep.</li>
   <li><a href="/meal-plan-for-weight-loss">Simple meal plan for weight loss (free PDF)</a><br>Protein, carbs, fats and fiber at every meal, a sample day and a grocery list.</li>
   <li><a href="/how-to-lose-10-pounds-in-a-month">How to lose 10 pounds in a month</a><br>The 1,000-calorie deficit, what to expect, and a client who did it.</li>

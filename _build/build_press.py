@@ -68,6 +68,7 @@ body = """<p class="legal-intro">For interview requests, expert quotes or photos
   <li><a href="/hip-thrust">Hip thrust form for women over 40</a></li>
   <li><a href="/jefferson-curls">Are Jefferson curls safe?</a></li>
   <li><a href="/strength-training-for-seniors">Strength training for seniors</a></li>
+  <li><a href="/gym-tour-questions-yorba-linda">What to Ask at a Gym Tour Near Yorba Linda After 40</a></li>
   <li><a href="/how-to-lose-belly-fat-after-menopause">How to lose belly fat after menopause</a></li>
   <li><a href="/meal-plan-for-weight-loss">Simple meal plan for weight loss</a></li>
   <li><a href="/glp-1-muscle-loss">GLP-1s and muscle loss</a></li>

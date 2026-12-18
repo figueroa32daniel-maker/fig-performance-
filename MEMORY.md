@@ -361,3 +361,5 @@ Read this at the start of every session, together with `_build/README.md` (how t
   - December count: 43 new pages live plus page updates (8 of 8 well past); backlinks 0 of 4 confirmed (Good Neighbor, Patch, Canvas Rebel, Alignable waiting on Dan).
 
 - 2026-12-18: Added navigation to the existing Smart Fit comparison and coaching sections on the Yorba Linda landing page, linked the Yorba Linda small-group guide from the semi-private service page, and listed both local sources in llms.txt.
+
+- 2026-12-18: Published the Yorba Linda gym-tour checklist after Dan approved it. Linked it from the city page, fitness hub, press page, sitemap and llms.txt.
