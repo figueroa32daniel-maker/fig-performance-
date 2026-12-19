@@ -192,7 +192,18 @@ module.exports = async function handler(req, res) {
             !["", "any", "morning", "afternoon", "evening"].includes(period)) {
           return send(res, 400, { error: "invalid_filter" });
         }
-        return send(res, 200, assistantAvailability(await db.openSlots(), date === "any" ? "" : date, period));
+        const slots = await db.openSlots();
+        if (!date && !period) {
+          const now = new Date();
+          const options = ["morning", "afternoon", "evening"].map(part =>
+            part + ": " + assistantAvailability(slots, "", part, now).availability
+          );
+          return send(res, 200, {
+            today: db.dateKey(now), timeZone: db.TZ,
+            availability: options.join(" | "), reservationCreated: false
+          });
+        }
+        return send(res, 200, assistantAvailability(slots, date === "any" ? "" : date, period));
       }
       const slots = await db.openSlots();
       try { await db.carrierWatch(); } catch (e) { /* never slows or breaks the calendar */ }
