@@ -367,3 +367,5 @@ Read this at the start of every session, together with `_build/README.md` (how t
 - 2026-12-18: Added a sourced Forever Fit Training comparison to the existing Yorba Linda landing page and updated its entity reference, sitemap date and llms.txt. Dan canceled both The OC Local and Placentia Chamber pitches.
 
 - 2026-12-18: Improved the Yorba Linda landing page title, direct answer, consultation links and nearby Placentia location details. Added a relevant published client case and a contextual link from the cost guide.
+
+- 2026-12-18: Dan approved optional AI consult callbacks after testing the voice and turn-taking on his phone. The homepage booking form offers a separate unchecked AI-call consent box and a callback request button. The production-only Bland integration uses the existing daily cron, checks whether a consultation was booked before dispatch, and makes at most one automated attempt per opted-in number. It routes consult time preferences and human callback requests to Needs you for confirmation. The callback feature is controlled by FIG_AI_CALLBACKS and uses a restricted organization key stored in the production Vercel environment.

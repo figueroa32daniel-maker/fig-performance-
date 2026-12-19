@@ -58,6 +58,7 @@
   function telHref() { return "tel:+1" + PHONE.replace(/\D/g, "").slice(-10); }
   function smsHref() { return "sms:+1" + PHONE.replace(/\D/g, "").slice(-10); }
 
+  var aiCallbackAvailable = false;
   var dayList = [];
   (function () {
     var noon = new Date();
@@ -70,6 +71,7 @@
     var p = fetch("/api/booking?from=" + fromKey, { headers: { Accept: "application/json" }, credentials: "same-origin" })
       .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
       .then(function (j) {
+        aiCallbackAvailable = j.aiCallbackAvailable === true;
         (j.slots || []).forEach(function (iso) {
           var k = key(new Date(iso));
           (st.slots[k] = st.slots[k] || []).push(iso);
@@ -148,6 +150,9 @@
       "</div>" +
       '<label class="bk-check"><input type="checkbox" name="smsAppt" value="yes"><span>Text me about my appointment: my confirmation, reminders and replies to my questions from Fig Performance. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Optional: you can book without it.</span></label>' +
       '<label class="bk-check"><input type="checkbox" name="marketing" value="yes"><span>Optional: also text me training tips and offers from Fig Performance, up to 4 messages a month. Msg &amp; data rates may apply. Reply STOP to opt out. Not required to book or buy anything.</span></label>' +
+      (aiCallbackAvailable ?
+        '<label class="bk-check"><input type="checkbox" name="aiCallback" value="yes"><span>Optional: I agree that Fig Performance (Train With Dan Inc.) may call the number I entered using an automated, AI-generated voice to follow up about its personal training services and help me book a free consultation. Consent is not required to book or buy anything. I can withdraw consent by telling the assistant to stop or contacting Fig Performance.</span></label>' +
+        '<button class="btn btn-block" type="button" data-ai-callback disabled>Request an AI callback instead</button>' : "") +
       '<p class="consent">By booking, you agree to our <a href="/privacy">Privacy Policy</a> and <a href="/terms#sms">Terms, including the text message terms</a>. We never sell or share your number or text opt-in with anyone for their marketing.</p>' +
       '<p class="form-status" role="alert" tabindex="-1"></p>' +
       '<button class="btn btn-gold btn-lg btn-block" type="submit">' + (request ? "Request my free consult" : "Confirm my free consultation") + "</button>" +
@@ -208,6 +213,41 @@
       e.target.removeAttribute("aria-invalid"); e.target.removeAttribute("aria-describedby");
     }
     var s = f.querySelector(".form-status.err"); if (s) { s.className = "form-status"; s.textContent = ""; }
+  });
+
+  root.addEventListener("change", function (e) {
+    if (e.target.name !== "aiCallback") return;
+    var form = e.target.closest(".bk-form");
+    form.querySelector("[data-ai-callback]").disabled = !e.target.checked;
+  });
+
+  root.addEventListener("click", async function (e) {
+    var button = e.target.closest("[data-ai-callback]");
+    if (!button) return;
+    var form = button.closest(".bk-form");
+    var name = form.elements.name.value.trim(), phone = form.elements.phone.value.trim();
+    var status = form.querySelector(".form-status");
+    clearFieldErrors(form);
+    if (!form.elements.aiCallback.checked || form.elements.website.value) return;
+    if (name.length < 2) return fieldError(form, "name", "Please enter your name.");
+    if (digits(phone).length !== 10) return fieldError(form, "phone", "Please enter your 10-digit mobile number.");
+    button.disabled = true;
+    try {
+      var response = await fetch("/api/booking", {
+        method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin",
+        body: JSON.stringify({ action: "ai_callback", name: name, phone: phone, aiCallback: true, page: location.pathname })
+      });
+      if (!response.ok) throw new Error("callback");
+      status.className = "form-status";
+      status.textContent = "We received your request. You can still book online and skip the callback.";
+      partialSent = true;
+      form.elements.aiCallback.disabled = true;
+    } catch (err) {
+      status.className = "form-status err";
+      status.textContent = "We couldn’t accept your callback request. You can still book online or call us.";
+      button.disabled = !form.elements.aiCallback.checked;
+    }
+    status.focus();
   });
 
   function digits(v) { var d = String(v || "").replace(/\D/g, ""); if (d.length === 11 && d[0] === "1") d = d.slice(1); return d; }

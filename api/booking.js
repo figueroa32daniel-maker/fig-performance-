@@ -11,6 +11,7 @@
 "use strict";
 const sms = require("./_sms.js");
 const db = require("./_db.js");
+const bland = require("./_bland.js");
 
 const SITE = "https://www.figperformance.com";
 const CONSENT_VERSION = "2026-11-24.1";      // bump when the wording next to the booking button changes
@@ -158,11 +159,15 @@ module.exports = async function handler(req, res) {
     if (req.method === "GET") {
       const slots = await db.openSlots();
       try { await db.carrierWatch(); } catch (e) { /* never slows or breaks the calendar */ }
-      return send(res, 200, { duration: db.CONSULT_MIN, slots }, "public, max-age=0, s-maxage=30, stale-while-revalidate=30");
+      return send(res, 200, { duration: db.CONSULT_MIN, slots, aiCallbackAvailable: bland.enabled() }, "public, max-age=0, s-maxage=30, stale-while-revalidate=30");
     }
     if (req.method === "POST") {
       if (!String(req.headers["content-type"] || "").includes("application/json")) return send(res, 415, { error: "json_only" });
       const b = await readBody(req);
+      if (b.action === "ai_callback") {
+        const status = await bland.accept(req, b);
+        return send(res, status, { ok: status === 202 });
+      }
       if (b.action === "manage" || b.action === "cancel" || b.action === "move") return await manage(req, res, b);
       return await book(req, res, b);
     }

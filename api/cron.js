@@ -12,6 +12,7 @@ const sms = require("./_sms.js");
 const db = require("./_db.js");
 const ai = require("./_ai.js");
 const health = require("./health.js");
+const bland = require("./_bland.js");
 
 function done(res, code, body) { res.statusCode = code; res.setHeader("Content-Type", "application/json"); res.setHeader("Cache-Control", "no-store"); res.end(JSON.stringify(body)); }
 function eligible(lead) {
@@ -58,6 +59,8 @@ module.exports = async function handler(req, res) {
       if ((await db.cmd("SET", "cron:ran:" + db.dateKey(new Date()), "1", "NX", "EX", "90000")) !== "OK") return done(res, 200, { ok: true, skipped: "already ran today" });
     }
     const now0 = Date.now();
+    try { await bland.collect(now0); await bland.dispatch(now0); }
+    catch (e) { console.error("AI consult callback processing failed"); }
     try { await db.cmd("SET", "health:cron", String(now0)); } catch (e) { /* heartbeat for /api/health */ }
     let low = [];
     try { low = (await db.tallySessions(now0)).low; } catch (e) { console.error("session count failed", e && e.message); }   // sessions that happened come off each client's count

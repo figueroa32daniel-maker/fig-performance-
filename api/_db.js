@@ -185,11 +185,20 @@ async function openSlots(now, ignoreId) {             // ignoreId: a booking bei
 /* ---------- bookings ---------- */
 function newId() { return crypto.randomBytes(18).toString("base64url"); }
 async function createBooking(b) {                    // returns the booking, or null if the time was just taken
-  const id = newId();
-  if (!(await lockCells(cellsFor(b.start, CONSULT_MIN), id))) return null;
-  const rec = Object.assign({ id, status: "booked", minutes: CONSULT_MIN, created: new Date().toISOString() }, b);
-  await pipeline([["SET", "bk:" + id, JSON.stringify(rec)], ["ZADD", "bk:byStart", String(Date.parse(b.start)), id]]);
-  return rec;
+  const bland = require("./_bland.js");
+  const persist = async () => {
+    const id = newId();
+    if (!(await lockCells(cellsFor(b.start, CONSULT_MIN), id))) return null;
+    const rec = Object.assign({ id, status: "booked", minutes: CONSULT_MIN, created: new Date().toISOString() }, b);
+    await pipeline([
+      ["SET", "consult:has-booked:" + b.phone, "1"],
+      ["SET", "bk:" + id, JSON.stringify(rec)],
+      ["ZADD", "bk:byStart", String(Date.parse(b.start)), id],
+      ["ZREM", "ai-callback:due", b.phone]
+    ]);
+    return rec;
+  };
+  return bland.enabled() ? bland.withPhoneLock(b.phone, persist, null) : persist();
 }
 async function getBooking(id) { return /^[A-Za-z0-9_-]{20,40}$/.test(String(id || "")) ? getJSON("bk:" + id) : null; }
 async function saveBooking(rec) { return setJSON("bk:" + rec.id, rec); }
