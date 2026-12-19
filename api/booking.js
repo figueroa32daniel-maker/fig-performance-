@@ -153,10 +153,47 @@ async function manage(req, res, b) {
   return send(res, 400, { error: "action" });
 }
 
+function assistantAvailability(slots, date, period, now = new Date()) {
+  const format = new Intl.DateTimeFormat("en-US", {
+    timeZone: db.TZ, weekday: "long", month: "long", day: "numeric",
+    hour: "numeric", minute: "2-digit"
+  });
+  const today = db.dateKey(now);
+  const matches = [];
+  const chosenDays = new Set();
+  for (const iso of slots) {
+    const start = new Date(iso);
+    const day = db.dateKey(start);
+    const { hour } = db.pacificParts(start);
+    if (date && date !== day) continue;
+    if (period === "morning" && hour >= 12) continue;
+    if (period === "afternoon" && (hour < 12 || hour >= 17)) continue;
+    if (period === "evening" && hour < 17) continue;
+    if (!date && chosenDays.has(day)) continue;
+    matches.push(format.format(start) + " Pacific");
+    chosenDays.add(day);
+    if (matches.length === 2) break;
+  }
+  return {
+    today, timeZone: db.TZ,
+    availability: matches.length ? matches.join(" or ") : "No matching openings",
+    reservationCreated: false
+  };
+}
+
 module.exports = async function handler(req, res) {
   try {
     if (!db.configured()) return send(res, 503, { error: "not_configured" });
     if (req.method === "GET") {
+      const search = new URL(req.url || "/", SITE).searchParams;
+      if (search.get("view") === "assistant") {
+        const date = search.get("date") || "", period = search.get("period") || "";
+        if ((date && date !== "any" && !/^\d{4}-\d{2}-\d{2}$/.test(date)) ||
+            !["", "any", "morning", "afternoon", "evening"].includes(period)) {
+          return send(res, 400, { error: "invalid_filter" });
+        }
+        return send(res, 200, assistantAvailability(await db.openSlots(), date === "any" ? "" : date, period));
+      }
       const slots = await db.openSlots();
       try { await db.carrierWatch(); } catch (e) { /* never slows or breaks the calendar */ }
       return send(res, 200, { duration: db.CONSULT_MIN, slots, aiCallbackAvailable: bland.enabled() }, "public, max-age=0, s-maxage=30, stale-while-revalidate=30");
