@@ -13,6 +13,7 @@ const db = require("./_db.js");
 const ai = require("./_ai.js");
 const health = require("./health.js");
 const bland = require("./_bland.js");
+const vera = require("./_vera.js");
 
 function done(res, code, body) { res.statusCode = code; res.setHeader("Content-Type", "application/json"); res.setHeader("Cache-Control", "no-store"); res.end(JSON.stringify(body)); }
 function eligible(lead) {
@@ -106,7 +107,10 @@ module.exports = async function handler(req, res) {
     } catch (e) { console.error("health check failed", e && e.message); }
     // Sunday morning: the assistant asks clients with nothing booked what times they want this week.
     let asked = 0;
-    try { asked = await ai.weeklyAsk(now); } catch (e) { console.error("weekly ask failed", e && e.message); }
+    try {
+      const plan = vera.campaign(now);
+      asked = plan ? await vera.outreach(plan, now) : await ai.weeklyAsk(now);
+    } catch (e) { console.error("weekly ask failed", e && e.message); }
     try { await db.carrierWatch(true); } catch (e) { console.error("carrier check failed", e && e.message); }
     // Consults Dan didn't mark by now count as "showed", so their follow-ups start on their own.
     let auto = { showed: [], signed: [] };
