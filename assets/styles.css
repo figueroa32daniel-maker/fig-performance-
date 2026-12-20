@@ -105,7 +105,7 @@ address { font-style: normal; }
   .brand img { height: 40px; }
   .header-cta { padding: .62em .8em; font-size: .7rem; letter-spacing: .04em; }
   .header-actions { gap: 6px; }
-  .header-phone, .nav-toggle { width: 40px; height: 40px; }
+  .header-phone, .nav-toggle, .theme-toggle, .search-toggle { width: 40px; height: 40px; }
   .nav-toggle span { left: 10px; right: 10px; } .nav-toggle span:nth-child(1) { top: 13px; } .nav-toggle span:nth-child(2) { top: 19px; } .nav-toggle span:nth-child(3) { top: 25px; }
 }
 @media (max-width: 370px) { .header-cta { display: none; } }
@@ -1098,4 +1098,64 @@ address { font-style: normal; }
 .press-cov-date { margin: 0; font-size: .86rem; color: var(--muted); }
 .press-disclosure { font-size: .92rem; color: var(--muted); border-left: 3px solid var(--gold); padding: 4px 0 4px 14px; margin: 0 0 20px; }
 @media (max-width: 639px) { .press-cov { grid-template-columns: 1fr; } }
+
+/* ==========================================================
+   Dark mode (added Dec 19, 2026). Reuses the brand's own navy
+   tones for dark backgrounds and the existing gold accent, so
+   no new colors are introduced. Toggled by assets/theme.js via
+   html[data-theme="dark"]; defaults to the visitor's OS setting
+   when they have not chosen one yet. Not loaded on the homepage,
+   which keeps its own fixed dark design (home-dark.css).
+   ========================================================== */
+html[data-theme="dark"] {
+  --beige: #141d33;
+  --cream: #0f1829;
+  --white: #16213b;
+  --black: #f5f0e8;
+  --text: #e9e4da;
+  --muted: #a9b0c2;
+  --line: rgba(233, 228, 218, .16);
+  --gold-text: #d1a65a;
+  --shadow: 0 24px 50px -28px rgba(0,0,0,.6);
+  --shadow-sm: 0 10px 30px -20px rgba(0,0,0,.5);
+}
+html[data-theme="dark"] body { background: var(--cream); }
+html[data-theme="dark"] .site-header { background: rgba(15,24,41,.92); border-bottom-color: var(--line); }
+html[data-theme="dark"] img:not(.no-dark-dim) { filter: brightness(.92) contrast(1.02); }
+html[data-theme="dark"] .ed {
+  --ed-ink: #e9e4da;
+  --ed-ground: #0f1829;
+  --ed-line: rgba(233,228,218,.16);
+  --ed-soft: #a9b0c2;
+  --ed-gold: #d1a65a;
+  --ed-gold-ink: #d1a65a;
+}
+html[data-theme="dark"] .ed ::selection { background: var(--ed-gold); color: #0f1829; }
+
+/* Theme and search trigger buttons, inserted next to the nav-toggle button. */
+.theme-toggle, .search-toggle { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; background: transparent; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; padding: 0; color: var(--navy); flex-shrink: 0; }
+html[data-theme="dark"] .theme-toggle, html[data-theme="dark"] .search-toggle { color: var(--text); }
+.theme-toggle:hover, .search-toggle:hover { background: var(--beige); }
+.theme-toggle svg, .search-toggle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.theme-toggle .icon-moon, html[data-theme="dark"] .theme-toggle .icon-sun { display: none; }
+html[data-theme="dark"] .theme-toggle .icon-moon { display: block; }
+
+/* Site search modal (assets/search.js). */
+.search-modal { position: fixed; inset: 0; z-index: 90; display: none; }
+.search-modal[data-open="true"] { display: block; }
+.search-modal-backdrop { position: absolute; inset: 0; background: rgba(10,16,30,.55); }
+.search-modal-panel { position: relative; max-width: 640px; margin: 10vh auto 0; background: var(--white); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); max-height: 76vh; display: flex; flex-direction: column; }
+.search-modal-field { display: flex; align-items: center; gap: 10px; padding: 16px 18px; border-bottom: 1px solid var(--line); }
+.search-modal-field svg { width: 20px; height: 20px; flex-shrink: 0; stroke: var(--muted); fill: none; stroke-width: 2; }
+.search-modal-field input { flex: 1; border: 0; background: transparent; font-family: var(--font-body); font-size: 1.05rem; color: var(--text); outline: none; }
+.search-modal-close { border: 0; background: transparent; color: var(--muted); font-family: var(--font-head); font-size: .8rem; cursor: pointer; padding: 6px 8px; }
+.search-modal-results { list-style: none; margin: 0; padding: 8px; overflow-y: auto; }
+.search-modal-results li { border-radius: 6px; }
+.search-modal-results a { display: block; padding: 10px 12px; border-radius: 6px; color: var(--text); text-decoration: none; }
+.search-modal-results a:hover, .search-modal-results a:focus-visible, .search-modal-results li[data-active="true"] a { background: var(--beige); }
+.search-result-title { font-family: var(--font-head); font-weight: 700; font-size: .96rem; }
+.search-result-desc { margin: 2px 0 0; font-size: .86rem; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.search-modal-empty, .search-modal-hint { padding: 20px 18px; color: var(--muted); font-size: .92rem; }
+body.search-open { overflow: hidden; }
+@media (max-width: 639px) { .search-modal-panel { margin-top: 0; max-height: 100vh; border-radius: 0; } }
 .press-cov-logo { display: block; width: auto; height: auto; max-width: 120px; max-height: 38px; margin: 0 0 10px; object-fit: contain; object-position: left center; }
