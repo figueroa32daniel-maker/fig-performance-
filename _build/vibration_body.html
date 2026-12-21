@@ -1,0 +1,124 @@
+<nav class="vt-bar" aria-label="On this page"><div class="vt-wrap"><a href="#work">Evidence</a><a href="#settings">Settings</a><a href="#who-not">Who should skip it</a><a href="#session">At the studio</a><a href="#faq">Questions</a><a href="#sources">Sources</a></div></nav>
+<div class="vt-hero">
+<canvas id="scene" role="img" aria-label="A three-dimensional figure made of light stands on a vibration platform and holds the rail. Color shows how much shaking reaches each part of the body. With bent knees it fades out by the hips. With locked knees the whole body lights up to the head."></canvas>
+<div class="vt-wrap">
+<div class="vt-copy">
+<h1>Vibration therapy in Placentia: what it does, and what it doesn’t</h1>
+<p class="vt-lede">Vibration therapy means standing, sitting or exercising on a platform that shakes many times a second, so your muscles keep reacting to stay steady. It may ease soreness after training and may help older adults fall less. It does not replace strength training, and on its own it does not burn meaningful fat.</p>
+<div class="vt-actions"><a class="vt-button" href="/#consult">Book a free consult</a><a class="vt-button vt-ghost" href="#work">See the evidence</a></div>
+</div>
+<div class="vt-panel" role="group" aria-label="Platform demo">
+<div class="vt-cell"><span>Knees</span><div class="vt-knees"><button type="button" id="bent" aria-pressed="true">Bent</button><button type="button" id="locked" aria-pressed="false">Locked</button></div></div>
+<div class="vt-cell"><label for="hz0"><span>Speed</span><output id="hz0o" for="hz0">30 Hz</output></label><input type="range" id="hz0" min="20" max="50" step="1" value="30"></div>
+<div class="vt-cell"><span>Reaching the head</span><strong id="reach" aria-live="polite">Softened by the knees</strong><canvas class="vt-scope" id="scope" aria-hidden="true"></canvas></div>
+<div class="vt-cell"><span>Shakes since you got here</span><strong class="vt-num" id="live">0</strong></div>
+</div>
+</div></div>
+
+<div class="vt-wrap vt-under"><p>Bend your knees. In a 12-person lab test, that cut the shaking that reached the head at every speed tested. With straight legs at 20 and 25 Hz, the head shook harder than the platform did.<a href="#s1"> [1]</a></p>
+<p class="vt-byline">By Daniel Figueroa, ACSM certified personal trainer. Updated <time datetime="2026-12-21">December 21, 2026</time>. The figure is an illustration, slowed down and exaggerated.</p></div>
+
+<section id="work" class="vt-wrap">
+<h2>What the research supports</h2>
+<p class="vt-intro">We went to systematic reviews, which pool many trials, rather than single studies or machine makers’ claims.</p>
+<table>
+<thead><tr><th scope="col">If you want</th><th scope="col">Our read</th><th scope="col">What the reviews found</th></tr></thead>
+<tbody>
+<tr><th scope="row">Less soreness after training</th><td class="vt-v vt-yes">Promising</td><td>Pooling 10 trials with 258 people, vibration lowered soreness ratings 24, 48 and 72 hours after hard exercise.<a href="#s2"> [2]</a><small>This covers vibration in general, not only platforms you stand on.</small></td></tr>
+<tr><th scope="row">Fewer falls after 50</th><td class="vt-v vt-yes">Promising</td><td>In four trials with 746 adults aged 50 and over, the rate of falls was about a third lower with platform training.<a href="#s3"> [3]</a><small>The authors rated this moderate-quality evidence.</small></td></tr>
+<tr><th scope="row">Relief from long-term low back pain</th><td class="vt-v vt-mix">Possible, weak evidence</td><td>Across 14 trials with 860 people, pain scores fell. The authors rated the certainty as low and questioned whether the change is big enough to matter day to day.<a href="#s4"> [4]</a></td></tr>
+<tr><th scope="row">Stronger bones</th><td class="vt-v vt-mix">Mixed</td><td>A 2022 review found gains in spine bone density in women after menopause.<a href="#s5"> [5]</a> A 2017 review found no overall effect.<a href="#s3"> [3]</a></td></tr>
+<tr><th scope="row">More strength</th><td class="vt-v vt-no">Lift instead</td><td>In older adults with age-related muscle loss, resistance training improved leg strength and walking speed. Vibration training did not.<a href="#s6"> [6]</a></td></tr>
+<tr><th scope="row">Fat loss</th><td class="vt-v vt-no">Not on its own</td><td>Twenty trials with 585 people found no significant change in body weight or fat mass from vibration alone.<a href="#s7"> [7]</a></td></tr>
+</tbody></table>
+</section>
+
+<section id="dose"><div class="vt-wrap vt-dose">
+<div><h2>The bone research used far more time than a gym visit gives you</h2>
+<p class="vt-intro">Every dot is one minute on the platform. All 7,000 of them are roughly the total a 2022 review tied to better spine bone density, at about 30 Hz and a gentle 0.3 g.<a href="#s5"> [5]</a> The five bright ones are a five-minute visit.</p>
+<p>At 10 minutes a day, 7,000 minutes takes 700 days. At three 10-minute sessions a week it takes about four and a half years. So we will not tell you a few minutes after training rebuilds bone. For bone health, talk to your doctor and lift weights.</p></div>
+<div><p class="vt-big">7,000 <span>minutes</span></p><canvas id="dots" role="img" aria-label="A field of 7,000 dots, one for each minute, with five lit to show a five-minute visit."></canvas></div>
+</div></section>
+
+<section id="settings" class="vt-wrap">
+<h2>What the settings on a machine mean</h2>
+<p class="vt-intro">Two numbers decide how hard a platform shakes you: how fast it moves and how far. Speed counts for more, because doubling it makes the force four times greater. Move the sliders to see.</p>
+<div class="vt-calc">
+<div>
+<label for="hz">Speed (frequency) <output id="hzo" for="hz">30 Hz</output></label><input type="range" id="hz" min="10" max="50" step="1" value="30">
+<label for="mm">Travel, top to bottom <output id="mmo" for="mm">2.0 mm</output></label><input type="range" id="mm" min="0.1" max="10" step="0.1" value="2">
+<label for="min">Time on the platform <output id="mino" for="min">5 min</output></label><input type="range" id="min" min="1" max="15" step="1" value="5">
+</div>
+<div class="vt-out" aria-live="polite">
+<div class="vt-read" id="g">3.6 g</div><p>peak acceleration at the platform</p>
+<div class="vt-gauge" aria-hidden="true"><i id="bar"></i><b></b></div><p class="vt-gkey" id="zone">At or above 1 g, the range the bone review says needs more care and better study.</p>
+<div class="vt-read" id="cyc">9,000</div><p>shakes in the session</p>
+</div></div>
+<p class="vt-fine">Worked example: 30 Hz with 2 mm of travel peaks at about 3.6 g, and five minutes adds up to 9,000 shakes. The bone review’s setting of 30 Hz and 0.3 g needs under 0.2 mm of travel. The math assumes a smooth up-and-down motion at the platform. It is not a safety rating or a prescription.</p>
+</section>
+
+<section id="who-not" class="vt-wrap"><div class="vt-two">
+<div><h2>Who should skip it or ask a doctor first</h2>
+<ul class="vt-list">
+<li>Anyone who is pregnant</li>
+<li>Anyone with a pacemaker, defibrillator or other implanted device</li>
+<li>Recent injury or surgery, especially a joint replacement or spine surgery</li>
+<li>A blood clot or clotting disorder</li>
+<li>A heart condition, a past heart attack or stroke, or high blood pressure</li>
+<li>Epilepsy or another seizure disorder</li>
+<li>Severe osteoporosis</li>
+<li>Migraines or vertigo</li>
+</ul>
+<p class="vt-fine">Drawn from University Hospitals’ patient guidance<a href="#s8"> [8]</a> and our own studio policy. It is not a complete list. If you are unsure, ask your doctor.</p></div>
+<div><h2>How to use a platform well</h2>
+<ol class="vt-list">
+<li><strong>Bend your knees.</strong> Never stand with your legs locked.</li>
+<li><strong>Start low and short.</strong> University Hospitals suggests 5 to 10 minutes at a low setting when you are new.<a href="#s8"> [8]</a></li>
+<li><strong>Hold the rail</strong> until you know how it feels.</li>
+<li><strong>Train first.</strong> Treat the platform as the add-on, not the workout.</li>
+</ol>
+<div class="vt-stop"><p><strong>Step off right away</strong> if you feel dizzy, sick, numb or in pain.</p></div></div>
+</div></section>
+
+<div class="vt-studio" id="session"><div class="vt-wrap"><div><h2>Vibration therapy at Fig Performance</h2>
+<p class="vt-intro">Coach Dan shows you how to stand and sets the intensity the first time you use it. After that, most clients step on for a few minutes once training is done, often alongside <a href="/red-light-therapy-placentia">red light therapy</a> on the same visit.</p>
+<p>It supports the training. It is not a treatment, and it does not diagnose, cure or prevent any disease. See our <a href="/disclaimer#recovery-tech">health disclaimer</a>.</p>
+<p>For more on how the two fit together, read <a href="/red-light-vibration-therapy-over-40">red light and vibration therapy for adults over 40</a>.</p></div>
+<img src="/assets/gym/coach-dan-portrait.webp" width="480" height="600" alt="Coach Dan Figueroa at the Fig Performance studio in Placentia" loading="lazy"></div></div>
+<section class="vt-wrap vt-after" id="access"><dl class="vt-specs">
+<div><dt>Cost</dt><dd>Included with every training plan, not sold as an add-on</dd></div>
+<div><dt>One-on-one</dt><dd>$60 to $90 a session. See <a href="/pricing">plans and pricing</a>.</dd></div>
+<div><dt>Semi-private</dt><dd>From $180 a month, three people at most</dd></div>
+<div><dt>Minimum</dt><dd>Three months on both plans</dd></div>
+<div><dt>Address</dt><dd>1284 E. Yorba Linda Blvd, Placentia, CA 92870</dd></div>
+<div><dt>Hours</dt><dd>Mon to Fri 5:00 AM to 8:30 PM, Sat 5:00 AM to 12:00 PM, closed Sun. By appointment.</dd></div>
+<div><dt>Nearby</dt><dd><a href="/personal-trainer-yorba-linda">Yorba Linda</a>, <a href="/personal-trainer-fullerton">Fullerton</a>, <a href="/personal-trainer-brea">Brea</a>, <a href="/personal-trainer-anaheim-hills">Anaheim Hills</a> and <a href="/personal-trainer-villa-park">Villa Park</a></dd></div>
+</dl></section>
+
+<section id="faq" class="vt-wrap vt-faq"><h2>Common questions</h2>
+%%FAQ%%
+</section>
+
+<section id="terms" class="vt-wrap"><h2>Terms in plain language</h2>
+<dl class="vt-terms">
+<div><dt>Whole-body vibration (WBV)</dt><dd>The research name for standing, sitting or exercising on a vibrating platform.</dd></div>
+<div><dt>Frequency (Hz)</dt><dd>How many times the platform shakes each second. 30 Hz is 30 shakes a second.</dd></div>
+<div><dt>Peak-to-peak displacement</dt><dd>How far the platform travels from its lowest to its highest point, in millimeters.</dd></div>
+<div><dt>Magnitude (g)</dt><dd>How hard the platform accelerates, compared with gravity. 1 g equals gravity.</dd></div>
+<div><dt>Synchronous platform</dt><dd>The whole plate moves up and down together, so both feet rise at once.</dd></div>
+<div><dt>Side-alternating platform</dt><dd>The plate tilts like a seesaw, so one foot rises as the other drops.</dd></div>
+</dl></section>
+
+<div class="vt-cta"><div class="vt-wrap"><div><h2>Want to train with recovery built in?</h2><p>Start with a free consult at the Placentia studio. It includes an InBody scan and a movement assessment. Or call or text <a href="tel:+17143967178">(714) 396-7178</a>.</p></div><a class="vt-button" href="/#consult">Book a free consult</a></div></div>
+
+<section class="vt-wrap vt-sources" id="sources"><h2>Sources</h2><p class="vt-intro">Studies 1 to 7 were found through PubMed. We read the published abstracts.</p>
+<ol>
+<li id="s1">Caryn, Hazell, Dickey. Transmission of acceleration from a synchronous vibration exercise platform to the head. <em>Int J Sports Med</em>, 2014. <a href="https://doi.org/10.1055/s-0033-1349105">doi.org/10.1055/s-0033-1349105</a></li>
+<li id="s2">Lu et al. Does vibration benefit delayed-onset muscle soreness? <em>J Int Med Res</em>, 2019. <a href="https://doi.org/10.1177/0300060518814999">doi.org/10.1177/0300060518814999</a></li>
+<li id="s3">Jepsen et al. Effect of whole-body vibration exercise in preventing falls and fractures. <em>BMJ Open</em>, 2017. <a href="https://doi.org/10.1136/bmjopen-2017-018342">doi.org/10.1136/bmjopen-2017-018342</a></li>
+<li id="s4">Li et al. Vibration therapy to improve pain and function in patients with chronic low back pain. <em>J Orthop Surg Res</em>, 2023. <a href="https://doi.org/10.1186/s13018-023-04217-2">doi.org/10.1186/s13018-023-04217-2</a></li>
+<li id="s5">de Oliveira et al. Effectiveness of whole-body vibration on bone mineral density in postmenopausal women. <em>Osteoporos Int</em>, online 2022, print 2023. <a href="https://doi.org/10.1007/s00198-022-06556-y">doi.org/10.1007/s00198-022-06556-y</a></li>
+<li id="s6">Lu et al. Effects of different exercise training modes in older people with sarcopenia. <em>BMC Geriatrics</em>, 2021. <a href="https://doi.org/10.1186/s12877-021-02642-8">doi.org/10.1186/s12877-021-02642-8</a></li>
+<li id="s7">Gou et al. Effectiveness of whole-body vibration training on body mass reduction. <em>Int J Obes</em>, 2025. <a href="https://doi.org/10.1038/s41366-025-01894-3">doi.org/10.1038/s41366-025-01894-3</a></li>
+<li id="s8">University Hospitals. <a href="https://www.uhhospitals.org/blog/articles/2025/04/can-vibration-plates-improve-your-fitness">Can Vibration Plates Improve Your Fitness?</a> April 2025.</li>
+</ol></section>

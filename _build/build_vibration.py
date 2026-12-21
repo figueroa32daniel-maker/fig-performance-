@@ -1,68 +1,63 @@
-"""Service page: vibration therapy in Placentia (answers Google 'People also ask')."""
-from build_pages import page, SITE, CTA
+"""Builds /vibration-therapy-placentia (new look, Dec 21, 2026).
+
+This page has its own bright look, asked for by Dan, so only the shared head, header and
+footer come from build_pages. The body is vibration_body.html, the styles are
+assets/vibration.css, and the 3D figure and sliders are assets/vibration-scene.js and
+assets/vibration.js. Bump V when any of those three assets change.
+The machine's brand, model and settings are left out on purpose until Dan gives them.
+"""
+import html, json, re
+from pathlib import Path
+from build_pages import page, pricing, BASE, SITE
 
 SLUG = "vibration-therapy-placentia"
-MAYO = "https://www.mayoclinic.org/healthy-lifestyle/fitness/expert-answers/whole-body-vibration/faq-20057958"
-
-body = f"""<p class="legal-intro">At Fig Performance in Placentia, vibration therapy is part of the recovery routine, included for every client alongside red light therapy. Here's what it is, what the research actually says, who should skip it, and how we use it with adults over 40.</p>
-
-<h2 id="what">What vibration therapy is</h2>
-<p>Whole-body vibration therapy means standing, sitting or holding a position on a platform that vibrates quickly. The vibration makes your muscles contract and relax many times a second. You can stand still on it, or do simple moves like a squat or a calf raise while it runs.</p>
-
-<h2 id="work">Does vibration therapy actually work?</h2>
-<p>It can help a little, but it isn't magic. According to the <a href="{MAYO}" target="_blank" rel="noopener noreferrer">Mayo Clinic</a>, some research suggests whole-body vibration may help muscle strength, balance in older adults, back pain and bone loss, and may support weight loss when paired with eating less. The research is limited, though, and it's not clear that it's as good for you as regular exercise.</p>
-<p>So we're straight with you: a vibration plate won't build muscle or burn fat on its own. Coached strength training, good nutrition and daily walking do that. Vibration therapy is one part of recovery, not a shortcut.</p>
-
-<h2 id="ten-minutes">What is 10 minutes on a vibration plate equivalent to?</h2>
-<p>There's no reliable answer. Claims like "10 minutes equals an hour at the gym" come from marketing, not research. Ten minutes on a plate is ten minutes of light muscle work. Treat it as a warm-up or a recovery tool, and keep your real training.</p>
-
-<h2 id="who-not">Who should not do vibration therapy?</h2>
-<p>Skip it, or get your doctor's OK first, if any of these apply to you:</p>
-<ul>
-  <li>You're pregnant.</li>
-  <li>You have a pacemaker, defibrillator or other implanted electronic device.</li>
-  <li>You have a heart condition, an arrhythmia or uncontrolled high blood pressure.</li>
-  <li>You've had recent surgery, especially a joint replacement or spine surgery.</li>
-  <li>You have a blood clot, deep vein thrombosis or a clotting disorder.</li>
-</ul>
-<p>If you're not sure, ask your physician. Vibration therapy is offered for general wellness. It doesn't diagnose, treat, cure or prevent any disease. See our <a href="/disclaimer#recovery-tech">health disclaimer</a>.</p>
-
-<h2 id="session">How we use it at Fig Performance</h2>
-<ul>
-  <li>Coach Dan shows you how to use the platform the first time, and sets the intensity for you.</li>
-  <li>Most clients use it for a few minutes after training, often with <a href="/red-light-therapy-placentia">red light therapy</a> on the same visit.</li>
-  <li>Stop if anything feels wrong: dizziness, pain, or numbness.</li>
-</ul>
-
-<h2 id="access">Vibration therapy in Placentia</h2>
-<p>Vibration therapy is included for every Fig Performance client, along with red light therapy. One-on-one is $60 to $90 a session and semi-private starts at $180 a month. See <a href="/pricing">plans and pricing</a>.</p>
-<p>We're at 1284 E. Yorba Linda Blvd, Placentia, a short drive from <a href="/personal-trainer-yorba-linda">Yorba Linda</a>, Fullerton, <a href="/personal-trainer-brea">Brea</a>, Anaheim Hills and Villa Park.</p>
-<p>For a deeper look at what both red light and vibration therapy do for recovery after 40, read <a href="/red-light-vibration-therapy-over-40">red light and vibration therapy for adults over 40</a>.</p>
-{CTA}"""
+UPDATED = "2026-12-21"
+V = 1
+TITLE = "Vibration Therapy in Placentia: Does It Work? | Fig Performance"
+H1 = "Vibration therapy in Placentia: what it does, and what it doesn’t"
+DESC = "Vibration therapy in Placentia, included with Fig Performance training. See what research supports, who should skip it, and how platform settings work."
 
 faqs = [
-    ("Does vibration therapy actually work?",
-     "Some research suggests whole-body vibration may help muscle strength, balance in older adults and bone loss, but the research is limited and it isn't as proven as regular exercise. At Fig Performance we use it as part of recovery, not as a replacement for strength training."),
-    ("Who should not do vibration therapy?",
-     "People who are pregnant, have a pacemaker or other implanted device, have a heart condition or uncontrolled high blood pressure, have had recent surgery such as a joint replacement, or have a blood clot or clotting disorder should skip it or get their doctor's OK first."),
-    ("What is 10 minutes on a vibration plate equivalent to?",
-     "There's no reliable equivalent. Claims that 10 minutes on a plate equals a full workout come from marketing, not research. Use it as a warm-up or recovery tool alongside real training."),
-    ("Can vibration therapy help you lose weight?",
-     "Not on its own. Some studies show it may support weight loss when combined with eating fewer calories, but fat loss after 40 comes from strength training, nutrition and daily activity."),
-    ("Where can I find vibration therapy near Placentia?",
-     "Fig Performance at 1284 E. Yorba Linda Blvd in Placentia includes vibration therapy and red light therapy for every client. It's close to Yorba Linda, Fullerton, Brea, Anaheim Hills and Villa Park."),
+    ("What is vibration therapy?","Vibration therapy, also called whole-body vibration, means standing, sitting or exercising on a platform that shakes many times a second. Your muscles react to each movement to keep you steady."),
+    ("Does vibration therapy work?","It depends on the goal. Reviews of clinical trials suggest it can ease soreness after hard exercise and lower the rate of falls in adults 50 and over. Evidence for back pain is weak, evidence for bone density is mixed, and it does not cause meaningful fat loss on its own."),
+    ("Is 10 minutes on a vibration plate the same as a workout?","No. We found no reliable basis for claims that 10 minutes equals an hour of exercise. Treat it as a recovery tool or a light add-on to strength training."),
+    ("Can a vibration plate help you lose weight?","Not on its own. A 2025 review of 20 trials with 585 people found no significant change in body weight or fat mass from vibration training alone."),
+    ("Should you bend your knees on a vibration plate?","Yes. In a lab study, bending the knees reduced how much shaking reached the head at every speed tested. With straight legs at 20 and 25 Hz, the head shook harder than the platform."),
+    ("How long should you stand on a vibration plate?","University Hospitals suggests starting with 5 to 10 minutes at a low setting. At Fig Performance, most clients use it for a few minutes after training."),
+    ("Who should not use a vibration plate?","People who are pregnant, have a pacemaker or other implanted device, or had a recent injury or surgery should not use one. Ask a doctor first if you have a clotting disorder, a heart condition, high blood pressure, seizures, severe osteoporosis, migraines or vertigo."),
+    ("Where can I get vibration therapy in Placentia, CA?","Fig Performance, a private strength studio at 1284 E. Yorba Linda Blvd in Placentia, includes vibration therapy with every training plan. One-on-one training is $60 to $90 a session and semi-private training starts at $180 a month."),
 ]
 
-html = page(SLUG,
-    "Vibration Therapy in Placentia: Does It Work? | Fig Performance",
-    "Vibration therapy in Placentia, included with Fig Performance training. Does it work, who should skip it, and how we use it for recovery after 40.",
-    "Vibration Therapy in Placentia: Does It Actually Work?",
-    "Recovery", "Vibration Therapy in Placentia, CA",
-    "What it is, what the research says, and who should skip it. Included for every client.",
-    [("what", "What it is"), ("work", "Does it work?"), ("ten-minutes", "Is 10 minutes a workout?"),
-     ("who-not", "Who should skip it"), ("session", "How we use it"), ("access", "Vibration therapy in Placentia")],
-    body, faqs, "Vibration Therapy", updated="2026-11-24")
+# Old links to these two answers on the previous version of the page keep working.
+ANCHORS = {0: "what", 2: "ten-minutes"}
+
+faq_html = "\n".join(
+    f'<details{f" id={chr(34)}{ANCHORS[i]}{chr(34)}" if i in ANCHORS else ""}{" open" if i == 0 else ""}>'
+    f"<summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>"
+    for i, (q, a) in enumerate(faqs)
+)
+body = (Path(__file__).parent / "vibration_body.html").read_text().replace("%%FAQ%%", faq_html)
+
+out = page(SLUG, TITLE, DESC, H1, "", H1, "", [], "", faqs, "Vibration Therapy", updated=UPDATED,
+           service_desc="Whole-body vibration platform use for recovery, included with every Fig Performance training plan.")
+webpage = {
+    "@context": "https://schema.org", "@type": "WebPage", "name": H1, "url": f"{BASE}/{SLUG}",
+    "description": DESC, "dateModified": UPDATED,
+    "author": {"@type": "Person", "name": "Daniel Figueroa", "jobTitle": "ACSM Certified Personal Trainer", "url": f"{BASE}/#coach"},
+    "publisher": {"@id": f"{BASE}/#gym"},
+}
+out = out.replace(">body composition scans</a>", ">InBody scans</a>")
+styles = re.search(r"/assets/styles\.css\?v=\d+", pricing)[0]
+out = re.sub(r"/assets/styles\.css\?v=\d+", styles, out)
+out = out.replace("</head>", f'''  <script type="application/ld+json">{json.dumps(webpage, ensure_ascii=False)}</script>
+  <link rel="preload" href="/assets/fonts/anybody-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/vibration.css?v={V}">
+  <script src="/assets/vibration-scene.js?v={V}" defer></script>
+  <script src="/assets/vibration.js?v={V}" defer></script>
+</head>''', 1)
+start, end = out.index('<main id="main">') + len('<main id="main">'), out.index("</main>")
+out = out[:start] + "\n" + body + out[end:]
 
 if __name__ == "__main__":
-    (SITE / f"{SLUG}.html").write_text(html)
-    print("wrote", len(html))
+    (SITE / f"{SLUG}.html").write_text(out)
+    print("wrote", len(out))
