@@ -16,7 +16,7 @@ html[data-theme="light"] #main {
 #main a { color: var(--link); text-underline-offset: 3px; }
 #main :is(a, button, input, summary, ul):focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 #main h1, #main h2 { color: inherit; font-family: var(--display); font-weight: 900; text-transform: none; text-wrap: balance; margin: 0; }
-#main h1 { font-size: clamp(38px, 5.1vw, 74px); letter-spacing: -.028em; line-height: .98; }
+#main h1 { font-size: clamp(38px, min(5vw, 8.2vh), 72px); letter-spacing: -.028em; line-height: .98; }
 #main h2 { font-size: clamp(32px, 4.6vw, 64px); letter-spacing: -.028em; line-height: 1; }
 #main p { margin: 0 0 16px; max-width: 62ch; }
 #main .vt-intro { color: var(--muted); margin: 18px 0 36px; font-size: 19px; line-height: 1.6; }
@@ -41,7 +41,7 @@ html[data-theme="light"] #main {
 #main .vt-act { position: relative; }
 #main .vt-act1 { padding-block: 32px 28px; }
 @media (min-width: 1001px) { #main #plate { height: calc(100svh - 120px); min-height: 560px; } #main .vt-act1 { position: absolute; inset: 0 0 auto; z-index: 1; height: calc(100svh - 120px); min-height: 560px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; pointer-events: none; } }
-#main .vt-act1 > * { max-width: 600px; }
+#main .vt-act1 > * { max-width: 680px; }
 #main .vt-act1 .vt-actions { pointer-events: auto; }
 #main .vt-lede { font-size: 18px; margin: 24px 0 28px; }
 #main .vt-act1 .vt-lede { max-width: 480px; }

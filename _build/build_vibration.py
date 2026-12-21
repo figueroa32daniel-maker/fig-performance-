@@ -12,7 +12,7 @@ from build_pages import page, pricing, BASE, SITE
 
 SLUG = "vibration-therapy-placentia"
 UPDATED = "2026-12-21"
-V = 2
+V = 3
 TITLE = "Vibration Therapy in Placentia: Does It Work? | Fig Performance"
 H1 = "Vibration therapy in Placentia: what it does, and what it doesn’t"
 DESC = "Vibration therapy in Placentia, included with Fig Performance training. See what research supports, who should skip it, and how platform settings work."
