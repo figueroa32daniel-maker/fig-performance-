@@ -1,9 +1,9 @@
 """Builds /vibration-therapy-placentia (new look, Dec 21, 2026).
 
-This page has its own bright look, asked for by Dan, so only the shared head, header and
+This page has its own dark, cinematic look, asked for by Dan, so only the shared head, header and
 footer come from build_pages. The body is vibration_body.html, the styles are
-assets/vibration.css, and the 3D figure and sliders are assets/vibration-scene.js and
-assets/vibration.js. Bump V when any of those three assets change.
+assets/vibration.css. assets/vibration-plate.js is the opening film, assets/vibration-scene.js
+the figure, assets/vibration.js everything else. Bump V when any of those change.
 The machine's brand, model and settings are left out on purpose until Dan gives them.
 """
 import html, json, re
@@ -12,7 +12,7 @@ from build_pages import page, pricing, BASE, SITE
 
 SLUG = "vibration-therapy-placentia"
 UPDATED = "2026-12-21"
-V = 1
+V = 2
 TITLE = "Vibration Therapy in Placentia: Does It Work? | Fig Performance"
 H1 = "Vibration therapy in Placentia: what it does, and what it doesn’t"
 DESC = "Vibration therapy in Placentia, included with Fig Performance training. See what research supports, who should skip it, and how platform settings work."
@@ -50,8 +50,9 @@ out = out.replace(">body composition scans</a>", ">InBody scans</a>")
 styles = re.search(r"/assets/styles\.css\?v=\d+", pricing)[0]
 out = re.sub(r"/assets/styles\.css\?v=\d+", styles, out)
 out = out.replace("</head>", f'''  <script type="application/ld+json">{json.dumps(webpage, ensure_ascii=False)}</script>
-  <link rel="preload" href="/assets/fonts/anybody-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/vibration.css?v={V}">
+  <script src="/assets/vibration-plate.js?v={V}" defer></script>
   <script src="/assets/vibration-scene.js?v={V}" defer></script>
   <script src="/assets/vibration.js?v={V}" defer></script>
 </head>''', 1)

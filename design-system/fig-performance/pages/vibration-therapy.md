@@ -1,10 +1,12 @@
 # /vibration-therapy-placentia
 
-Overrides MASTER.md for this one page. Dan asked on Dec 21, 2026 for the vibration, red light and InBody pages to be high tech and all look different from each other, and for this one to replace the old page.
+Overrides MASTER.md for this one page. On Dec 21, 2026 Dan turned down the first version (lime and blue) and asked for: cinematic, dark, engaging, more visuals and motion graphics, a dark and a light mode, credible YouTube videos next to the studies, and a photo gallery. It must not look like the red light page (glowing red) or the InBody page (aqua body scan).
 
-- **Color:** lime `#d4f53c` (ground), electric blue `#2b1cff` (shaking, links, buttons), ink `#10130a`, white. Red-orange `#c92a06` only for "too much shaking" and "no" answers. The shared header and footer keep the site look.
-- **Type:** Anybody (headings, big numbers) and Instrument Sans (text), self-hosted in `assets/fonts`.
-- **Motion:** the point figure on the platform and the headline shake. Reduced motion shows a still figure.
-- **Files:** `_build/vibration_body.html` (text), `_build/build_vibration.py` (FAQ, head, schema), `assets/vibration.css`, `assets/vibration-scene.js`, `assets/vibration.js`. All styles sit under `#main` with `vt-` class names. The site CSP blocks inline styles and scripts.
-- **Left empty on purpose:** the machine's brand, model and settings. Add them only when Dan gives them.
+- **Color:** the homepage's dark palette, near-black `#0b0e14` with one gold `#ffa62b`. Red-orange only for "too much shaking" and "no" answers. Light mode is cream and navy. Dark is this page's default; a visitor's saved choice wins.
+- **Type:** Archivo and Inter, as on the homepage.
+- **Idea:** sand on a shaking steel plate (Chladni patterns). The camera follows the scroll. Then the point figure, the 7,000-minute grains, the live wave over the settings sliders, and real studio footage.
+- **Motion:** "Pause motion" in the page bar stops all of it. Reduced motion shows still frames.
+- **Files:** `_build/vibration_body.html` (text), `_build/build_vibration.py` (FAQ, head, schema), `assets/vibration.css`, `assets/vibration-plate.js`, `assets/vibration-scene.js`, `assets/vibration.js`. All styles sit under `#main` with `vt-` class names. The site CSP blocks inline styles, inline scripts and embedded players, so videos are links to YouTube.
+- **Videos:** only sources that do not sell machines. No product or affiliate links (Dan).
+- **Left empty on purpose:** the machine's brand, model and settings.
 - **Photos:** real ones only. There is no real photo of the platform yet.

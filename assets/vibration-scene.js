@@ -88,12 +88,12 @@
       for (let j = 0; j < c; j++) { const a = (j + (i % 2) * .5) / c * 6.2832; solid([r * Math.cos(a) + .1, 0, r * Math.sin(a)], 4, r); } }
 
     const vs = `precision highp float;
-attribute vec3 p,q,n,m;attribute vec4 e;uniform float K,A,T,F,S;uniform vec3 eye;uniform mat4 M;varying vec3 C;varying float O;
+attribute vec3 p,q,n,m;attribute vec4 e;uniform float K,A,T,F,S;uniform vec3 eye,ink,sig,hot;uniform mat4 M;varying vec3 C;varying float O;
 void main(){
  float kind=e.z,damp=clamp(1.-(F-25.)*.014,.6,1.);
  float lock=mix(e.y,e.y*damp,smoothstep(.1,1.,abs(e.x-e.y)*2.));
  float sh=mix(lock,e.x,K);
- vec3 P=mix(q,p,K),N=normalize(mix(m,n,K)),ink=vec3(.05,.06,.04),sig=vec3(.14,.08,1.),hot=vec3(1.,.2,.04);
+ vec3 P=mix(q,p,K),N=normalize(mix(m,n,K));
  float o=1.,sz=1.;
  if(kind>3.5){float r=e.x,w=sin(r*F*.42-T),f=exp(-(r-.55)*.62);P.y+=w*A*1.5*f;o=(.1+.75*pow(max(w,0.),2.))*min(1.,f*1.3);C=mix(ink,sig,smoothstep(1.6,.6,r));sz=1.35;}
  else{
@@ -114,11 +114,11 @@ void main(){
     const arr = new Float32Array(data), stride = 64, count = arr.length / 16;
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW);
     [["p", 3, 0], ["q", 3, 12], ["n", 3, 24], ["m", 3, 36], ["e", 4, 48]].forEach(([k, size, off]) => { const l = gl.getAttribLocation(prog, k); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, size, gl.FLOAT, false, stride, off); });
-    const U = k => gl.getUniformLocation(prog, k), u = Object.fromEntries(["K", "A", "T", "F", "S", "eye", "M"].map(k => [k, U(k)]));
-    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.clearColor(.831, .961, .235, 1);
+    const U = k => gl.getUniformLocation(prog, k), u = Object.fromEntries(["K", "A", "T", "F", "S", "eye", "M", "ink", "sig", "hot"].map(k => [k, U(k)]));
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); 
 
     let W = 0, H = 0, shift = 0, K = 1, T = 1.2, last = 0, visible = true, mx = 0, my = 0, ax = 0, ay = 0;
-    function size() { const d = Math.min(devicePixelRatio || 1, 2); W = canvas.clientWidth; H = canvas.clientHeight; canvas.width = W * d; canvas.height = H * d; gl.viewport(0, 0, canvas.width, canvas.height); shift = W > 1000 ? .16 : 0; draw(); }
+    function size() { const d = Math.min(devicePixelRatio || 1, 2); W = canvas.clientWidth; H = canvas.clientHeight; canvas.width = W * d; canvas.height = H * d; gl.viewport(0, 0, canvas.width, canvas.height); shift = W > 1000 ? -.36 - Math.max(0, 1280 - W) / 256 * .12 : 0; draw(); }
     function draw() {
       const phone = W <= 1000, yaw = 1.02 + ax * .28 + Math.sin(T * .02) * .1, dist = phone ? 4.3 : 4.5, h = 1.35 + ay * .25;
       const eye = [Math.sin(yaw - 1.57) * dist * -.62 + .1, h, Math.cos(yaw - 1.57) * dist], tgt = [.08, phone ? 1.02 : 1.0, 0];
@@ -128,15 +128,18 @@ void main(){
       for (let c = 0; c < 3; c++) M.push(row[0][c] + shift * f[c], row[1][c], f[c] * 1.002, f[c]);
       M.push(tr[0] + shift * tr[2], tr[1], tr[2] * 1.002 - .1, tr[2]);
       gl.uniformMatrix4fv(u.M, false, M); gl.uniform3fv(u.eye, eye);
+      const day = window.film && film.light; gl.clearColor(...(day ? [.961, .941, .91] : [.043, .055, .078]), 1);
+      gl.uniform3fv(u.ink, day ? [.06, .12, .24] : [.42, .5, .64]); gl.uniform3fv(u.sig, day ? [.72, .38, 0] : [1, .65, .17]); gl.uniform3fv(u.hot, day ? [.78, .12, .02] : [1, .27, .12]);
       gl.uniform1f(u.K, K); gl.uniform1f(u.T, T); gl.uniform1f(u.F, rig.hz); gl.uniform1f(u.A, .02); gl.uniform1f(u.S, H * (canvas.width / W) / 88);
       gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.POINTS, 0, count);
     }
     function frame(t) {
       const d = Math.min(.05, (t - last) / 1000); last = t;
-      if (visible && !still.matches) { T += d * rig.hz * .4; K += ((rig.bent ? 1 : 0) - K) * Math.min(1, d * 6); ax += (mx - ax) * .05; ay += (my - ay) * .05; draw(); }
+      if (visible && !still.matches && !(window.film && film.paused)) { T += d * rig.hz * .4; K += ((rig.bent ? 1 : 0) - K) * Math.min(1, d * 6); ax += (mx - ax) * .05; ay += (my - ay) * .05; draw(); }
       requestAnimationFrame(frame);
     }
-    rig.redraw = () => { if (still.matches) { K = rig.bent ? 1 : 0; draw(); } };
+    if (window.film) film.watchers.push(draw);
+    rig.redraw = () => { if (still.matches || (window.film && film.paused)) { K = rig.bent ? 1 : 0; draw(); } };
     const seen = new IntersectionObserver(e => { visible = e[0].isIntersecting; }); seen.observe(canvas);
     const sized = new ResizeObserver(size); sized.observe(canvas);
     addEventListener("pointermove", e => { if (e.pointerType === "mouse") { mx = e.clientX / innerWidth * 2 - 1; my = 1 - e.clientY / innerHeight * 2; } }, { passive: true });
