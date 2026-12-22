@@ -126,7 +126,8 @@
   function hero(P) {
     const stage = document.getElementById('stage'), cv = document.getElementById('scan'), draw = view(cv, P);
     let target = want.all, now = [0, 0, 0, 0], clock = 0, last = 0, seen = true, paused = still, raf = 0;
-    const paint = () => { const c = (clock % 7) / 7; draw({ who: both, ring: 1.18, zoom: .85, yaw: (still ? -.3 : Math.sin(clock * .45) * .55), scan: .47 - (.5 - .5 * Math.cos(c * 6.28318)) * .95, t: clock, intro: still ? 1 : Math.min(1, clock / 2.2), lit: still ? 1 : 0, m: now }); };
+    const paint = () => { const c = (clock % 7) / 7; draw({ who: both, ring: 1.18, zoom: Math.min(.85, .92 * cv.clientWidth / (cv.clientHeight || 1)), // keep both bodies clear of the text and the panel
+       yaw: (still ? -.3 : Math.sin(clock * .45) * .55), scan: .47 - (.5 - .5 * Math.cos(c * 6.28318)) * .95, t: clock, intro: still ? 1 : Math.min(1, clock / 2.2), lit: still ? 1 : 0, m: now }); };
     function frame(ms) {
       raf = 0; const dt = Math.min(.05, (ms - last) / 1000 || 0); last = ms; if (!paused) clock += dt;
       let moving = false; const e = ease(dt, 6);

@@ -13,7 +13,7 @@ from build_pages import page, pricing, BASE, SITE
 
 HERE = Path(__file__).parent / "inbody"
 UPDATED = "2026-12-21"
-V = 1
+V = 2
 HOME = "inbody-scan-placentia"
 PAGES = {  # slug: (title, description, breadcrumb)
     HOME: ("InBody Scan in Placentia, CA | Fig Performance",
