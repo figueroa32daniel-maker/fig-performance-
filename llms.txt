@@ -15,7 +15,12 @@
 - [Home](https://www.figperformance.com/): what Fig Performance is, who it's for, the space and equipment, and how to book a free consult
 - [Pricing](https://www.figperformance.com/pricing): personal training and semi-private prices ([plain-text version](https://www.figperformance.com/pricing.md))
 - [In-home personal training](https://www.figperformance.com/in-home-personal-training): Coach Dan trains you one-on-one in your own home gym across North Orange County and nearby cities ($150 a session, mileage included)
-- [InBody scan in Placentia](https://www.figperformance.com/inbody-scan-placentia): InBody body composition scan, complimentary with a consultation; estimates for fitness tracking, best read as a trend over time
+- [InBody scan in Placentia](https://www.figperformance.com/inbody-scan-placentia): free InBody scan with the 45-minute consult; what it measures, accuracy against DEXA with study links, preparation, glossary and FAQ; estimates for fitness tracking, best read as a trend over time
+- [What Is an InBody Scan?](https://www.figperformance.com/what-is-an-inbody-scan): what it measures, how long it takes and who should skip it
+- [How Does an InBody Scan Work?](https://www.figperformance.com/how-does-an-inbody-scan-work): the electrical measurement behind the numbers, in plain language
+- [How Accurate Is an InBody Scan?](https://www.figperformance.com/how-accurate-is-an-inbody-scan): what moves the reading, and three 2025 and 2026 studies against DEXA
+- [How to Prepare for an InBody Scan](https://www.figperformance.com/how-to-prepare-for-an-inbody-scan): a short checklist for readings you can compare
+- [How to Read InBody Results](https://www.figperformance.com/how-to-read-inbody-results): which sections to look at first, and common mistakes
 - [Red light therapy in Placentia](https://www.figperformance.com/red-light-therapy-placentia): 8 wavelengths, included for every client; what trials found on soreness, strength, skin and hair, with sources; cost, safety, near Fullerton and Yorba Linda
 - [Vibration therapy in Placentia](https://www.figperformance.com/vibration-therapy-placentia): whole-body vibration included for every client; what systematic reviews support for soreness, falls, back pain, bone, strength and fat loss, who should skip it, what platform settings (Hz, mm, g) mean, FAQ and sources
 

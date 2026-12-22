@@ -6,6 +6,7 @@ These scripts generate the guide, service and city pages. `_build/` is excluded 
 - `build_articles.py`: fitness-after-40 hub and older articles
 - `build_post_*.py`: one file per article written from Coach Dan's answers
 - `build_cities.py`, `build_local.py`, `build_cost.py`, `build_vibration.py`, `build_redlight.py`, `build_nutrition.py`, `build_press.py`: service and local pages
+- `build_inbody.py`: /inbody-scan-placentia and its five guides, from the files in `inbody/` (needs Node)
 - `*.md`: Dan's raw answers and notes for the articles
 
 ## Publishing a new article
