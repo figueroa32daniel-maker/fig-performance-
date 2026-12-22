@@ -1,4 +1,4 @@
-"""Red light, vibration and InBody scan articles (first nine approved by Dan Dec 21, 2026).
+"""Red light, vibration and InBody scan articles (first 18 approved by Dan Dec 21, 2026).
 
 The text lives in therapy/<slug>.md exactly as Dan approved it, in his voice: first person,
 contractions, short lines, about one joke per section and none in safety or doctor lines.
@@ -84,6 +84,60 @@ ARTICLES = {
         ["Yes, you can get an InBody scan on your period.",
          "Weight may read about a pound higher, and the studies say that’s mostly water.",
          "Compare scans from the same point in your cycle."]),
+    "how-long-red-light-therapy-takes": (
+        "red", "2026-12-21", "The timeline for skin, sore knees and sore muscles, from the actual studies.",
+        "how long red light therapy takes to work",
+        ["For fine lines around the eyes, one trial saw a difference at 8 weeks.",
+         "For knee arthritis, relief peaked 2 to 4 weeks after laser treatment ended.",
+         "Two sessions a week did as well as three in the trial that compared them."]),
+    "too-much-red-light-therapy": (
+        "red", "2026-12-21", "Where the limits showed up in safety trials, and the signs to back off.",
+        "can you get too much red light therapy",
+        ["Yes. At very high doses, a few people in safety trials got blisters or redness that lasted.",
+         "Darker skin was more sensitive to the light, so start with shorter sessions.",
+         "More light and more sessions don’t automatically mean better results."]),
+    "red-light-therapy-knee-arthritis": (
+        "red", "2026-12-21", "Two big reviews, why laser and panel aren’t the same thing, and what I’d do first.",
+        "red light therapy and knee arthritis",
+        ["Light therapy lowered knee arthritis pain in pooled trials, but reviewers disagree on how sure to be.",
+         "Most of the best-known trials used lasers on the knee, not a panel.",
+         "Use it alongside strength work and your doctor’s plan, not in place of them."]),
+    "vibration-plate-hz": (
+        "vibration", "2026-12-21", "What the number means, why slow isn’t always gentler, and why your knees matter.",
+        "what Hz a vibration plate should be",
+        ["For up-and-down plates, about 30 Hz or a little higher is a sensible start.",
+         "At 20 and 25 Hz with straight legs, the head shook more than the plate.",
+         "Bend your knees. It lowered the shake at the head at every speed tested."]),
+    "vibration-plate-calories": (
+        "vibration", "2026-12-21", "About 17 extra calories in 10 minutes, and the math behind it.",
+        "how many calories a vibration plate burns",
+        ["About 17 extra calories in 10 minutes for a 165-pound person, by my math from one lab study.",
+         "The bump is small, and it depends on how the plate is set up.",
+         "For burning calories, walk. For changing your body, lift and watch your food."]),
+    "vibration-plate-lower-back-pain": (
+        "vibration", "2026-12-21", "What 14 trials found, why exercise still comes first, and when to skip the plate.",
+        "vibration plates and lower back pain",
+        ["It might help a little with long-lasting back pain, but the evidence is low certainty.",
+         "Exercise has far more proof, with 249 trials in one review.",
+         "Numbness around the groin, bladder or bowel trouble, or new leg weakness needs medical help right away."]),
+    "inbody-visceral-fat-level": (
+        "inbody", "2026-12-21", "What the level measures, how it compared with an MRI, and what brings it down.",
+        "what your visceral fat level means",
+        ["InBody says to stay under 10. The target I use with clients is under 6.",
+         "It’s an estimate. It didn’t match well with an MRI for deep belly fat.",
+         "Strength training, short hard intervals and eating a little less bring it down."]),
+    "creatine-inbody-results": (
+        "inbody", "2026-12-21", "How much lean mass one week can add on paper, and how to read your trend.",
+        "what creatine does to your InBody results",
+        ["One week of high-dose creatine added about 4 pounds of lean mass on an InBody in one study.",
+         "At first, that’s mostly water and not new muscle.",
+         "Scan before you start, then set a new baseline about four weeks in."]),
+    "inbody-vs-smart-scale": (
+        "inbody", "2026-12-21", "What a test of 15 devices found, and how to use both.",
+        "InBody vs a smart scale",
+        ["Trust the InBody more for muscle and fat, and use the scale for your weight trend.",
+         "In a test of 15 devices, average body fat error ran from 3.5 points low to 11.7 points high.",
+         "Compare the scale with the scale, and the InBody with the InBody."]),
 }
 
 
