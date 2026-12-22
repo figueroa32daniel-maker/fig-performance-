@@ -1,5 +1,6 @@
 """Dec 22, 2026: point the site's own links at the two local pages that should rank, /personal-trainer-placentia and
-/personal-trainer-yorba-linda. Before this only one page linked to the Placentia page in its text. Safe to run again."""
+/personal-trainer-yorba-linda. Before this only one page linked to the Placentia page in its text. Safe to run again.
+SUPERSEDED later on Dec 22, 2026: Dan chose the homepage as the owner of "personal trainer Placentia". Do not re-run for the Placentia page; see MEMORY.md."""
 from pathlib import Path
 import glob, re
 ROOT = Path(__file__).resolve().parents[1]
