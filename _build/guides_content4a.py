@@ -8,12 +8,12 @@ ARTICLES = [
     {
         "slug": "best-personal-trainers-placentia-yorba-linda-brea",
         "meta_title": "Best Personal Trainers in Placentia, Yorba Linda & Brea",
-        "meta_desc": "An honest comparison of seven personal training options near Placentia, Yorba Linda and Brea: format, published prices and who each one fits.",
+        "meta_desc": "An honest comparison of eight personal training options near Placentia, Yorba Linda and Brea: format, published prices and who each one fits.",
         "h1": "Best Personal Trainers in Placentia, Yorba Linda and Brea: An Honest Comparison",
         "kicker": "Local comparison",
-        "summary": "Seven personal training options near Placentia, Yorba Linda and Brea compared by format, published price and who each one fits.",
+        "summary": "Eight personal training options near Placentia, Yorba Linda and Brea compared by format, published price and who each one fits.",
         "capsule": "There is no single best personal trainer in North Orange County. The right one depends on how much coaching you want, how long you want to train and what you can spend. I own Fig Performance in Placentia, so I'm biased. To keep this fair I only used what each business publishes on its own website.",
-        "toc": [("how", "How I compared them"), ("table", "The comparison"), ("fig", "Fig Performance"), ("nolimit", "No Limit Personal Training"), ("grit", "American Grit"), ("smartfit", "The Smart Fit Method"), ("others", "Z FIT, Lifting Standards and Train With Dave"), ("pick", "How to pick")],
+        "toc": [("how", "How I compared them"), ("table", "The comparison"), ("fig", "Fig Performance"), ("nolimit", "No Limit Personal Training"), ("grit", "American Grit"), ("smartfit", "The Smart Fit Method"), ("tribe", "Tribe Fitness"), ("others", "Z FIT, Lifting Standards and Train With Dave"), ("pick", "How to pick")],
         "table_before": "fig",
         "table": {
             "caption": "Personal training options near Placentia, Yorba Linda and Brea (checked December 21, 2026 unless noted)",
@@ -26,6 +26,7 @@ ARTICLES = [
                 ["Z FIT", "Brea", "One-on-one and semi-private or group", "Not listed on the homepage"],
                 ["Lifting Standards", "Placentia", "Private strength and boxing coaching", "Not listed; website being rebuilt"],
                 ["Train With Dave", "Orange", "Private training", "$60 to $80 a session (checked December 5, 2026)"],
+                ["Tribe Fitness", "Anaheim Hills", "Classes of 6 to 8, one-on-one, online coaching, 24-hour member access", "Not listed on their website"],
             ],
         },
         "body": """
@@ -43,6 +44,9 @@ ARTICLES = [
 
 <h2 id="smartfit">Who is The Smart Fit Method for?</h2>
 <p>Smart Fit in Yorba Linda is a different model. Their workouts are about 20 minutes on computer-controlled machines, with a longevity focus. Their published monthly prices were $349 and $469 when I checked on December 17, 2026. They're open Sundays, which I'm not. If time is your biggest limit and you like data-driven equipment, try their free workout. I wrote a longer <a href="/guides/20-minute-workouts-vs-50-minute-strength-training">comparison of 20-minute and 50-minute training</a>.</p>
+
+<h2 id="tribe">Who is Tribe Fitness for?</h2>
+<p>Tribe is at 5741 E La Palma Ave in Anaheim Hills. Their site lists classes capped at 6 to 8 people, one-on-one coaching, online programs and 24-hour access for members, and they advertise your first two classes free. I didn't find prices on their site, so ask before you go. If you want group energy and a gym you can get into at odd hours, try them. I can't offer you a 2 AM deadlift, and I'm fine with that.</p>
 
 <h2 id="others">What about Z FIT, Lifting Standards and Train With Dave?</h2>
 <p>Z FIT is at 2800 E Imperial Hwy in Brea and offers one-on-one and semi-private or group training. I didn't find prices on their homepage, so ask. Lifting Standards is a private strength and boxing studio at 780 S Van Buren St in Placentia. Their website is being rebuilt, so call them. If boxing is what gets you in the door, they're the only one on this list teaching it. Train With Dave has several Orange County studios, and the closest to us is in Orange. Their Orange studio advertised private training at $60 to $80 a session when I checked on December 5, 2026.</p>

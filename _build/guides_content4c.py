@@ -187,7 +187,7 @@ ARTICLES = [
 <p><strong>Am I too old or too out of shape to start?</strong> No. Programs start from where you are. I've written separately about starting <a href="/strength-training-after-50">after 50</a>, <a href="/build-muscle-after-60">after 60</a> and as a <a href="/strength-training-for-seniors">senior</a>.</p>
 
 <h2 id="cost">How much does personal training cost in North Orange County?</h2>
-<p>At Fig Performance, one-on-one is $60 to $90 a session and semi-private is $180 to $345 a month, both with a 3-month minimum. Other local studios publish prices in a similar range for one-on-one, and I compared seven of them in <a href="/guides/best-personal-trainers-placentia-yorba-linda-brea">best personal trainers in Placentia, Yorba Linda and Brea</a>. My <a href="/guides/personal-trainer-cost-north-orange-county-2027">cost guide</a> has more detail.</p>
+<p>At Fig Performance, one-on-one is $60 to $90 a session and semi-private is $180 to $345 a month, both with a 3-month minimum. Other local studios publish prices in a similar range for one-on-one, and I compared eight of them in <a href="/guides/best-personal-trainers-placentia-yorba-linda-brea">best personal trainers in Placentia, Yorba Linda and Brea</a>. My <a href="/guides/personal-trainer-cost-north-orange-county-2027">cost guide</a> has more detail.</p>
 <p><strong>Can I use HSA or FSA money?</strong> Sometimes, with the right paperwork from your doctor. See <a href="/hsa-fsa-personal-training-placentia">HSA and FSA for personal training</a>.</p>
 
 <h2 id="schedule">How many days a week do I need?</h2>
