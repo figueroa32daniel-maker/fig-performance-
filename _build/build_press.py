@@ -50,6 +50,7 @@ body = """<p class="legal-intro">For interview requests, expert quotes or photos
 </ul>
 
 <h2 id="facts">Fast facts</h2>
+<p>Every fact with its source and the date we checked it is on the <a href="/facts">facts page</a>.</p>
 <ul>
   <li><strong>Location:</strong> Placentia, CA (Orange County), serving <a href="/personal-trainer-yorba-linda">Yorba Linda</a>, <a href="/personal-trainer-brea">Brea</a>, <a href="/personal-trainer-fullerton">Fullerton</a>, <a href="/personal-trainer-anaheim-hills">Anaheim Hills</a> and <a href="/personal-trainer-villa-park">Villa Park</a></li>
   <li><strong>Facility:</strong> private 1,500 sq ft strength gym</li>

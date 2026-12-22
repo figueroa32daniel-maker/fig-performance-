@@ -128,7 +128,26 @@
         li.appendChild(el("span", "", first(a.who) + ": " + a.did.join(", ")));
         ac.appendChild(li);
       });
+      loadBots();
     });
+  }
+  /* AI bot visits, last 7 days. Separate from the rest of Today so a problem here never hides the schedule. */
+  function loadBots() {
+    var sum = $("td-bots-sum"), ol = $("td-bots");
+    return api("GET", { view: "bots" }).then(function (r) {
+      ol.textContent = "";
+      if (!r.j || !r.j.totals) { sum.textContent = "Couldn't load the bot counts right now."; return; }
+      var j = r.j, t = j.totals, what = { live: "answering someone's question", search: "building a search index", training: "collecting pages for training" };
+      sum.textContent = j.total ? "Last 7 days: " + j.total + " visits (" + j.before + " the week before). " + t.live + " came from an AI assistant opening a page to answer someone, " +
+        t.search + " from AI search, " + t.training + " from training bots." : "No AI bot visits counted in the last 7 days.";
+      j.bots.forEach(function (b) {
+        var li = el("li"); li.appendChild(el("span", "td-when", String(b.n))); li.appendChild(el("span", "", b.name + ", " + what[b.kind])); ol.appendChild(li);
+      });
+      if (j.pages.length) {
+        var li = el("li"); li.appendChild(el("span", "td-when", "Top pages"));
+        li.appendChild(el("span", "", j.pages.map(function (p) { return p.name + " (" + p.n + ")"; }).join(", "))); ol.appendChild(li);
+      }
+    }).catch(function () { sum.textContent = "Couldn't load the bot counts right now."; });
   }
   $("ib-today").addEventListener("click", function (e) { var b = e.target.closest("[data-go]"); if (b) setTab(b.getAttribute("data-go")); });
 

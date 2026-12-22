@@ -2,6 +2,7 @@
  * The staff side of the system, behind figperformance.com/inbox (Dan only).
  *   POST {action:"login", password} / {action:"logout"}
  *   GET  ?view=list                         -> text conversations, newest first, with each lead's status
+ *   GET  ?view=bots                         -> AI bot visits: last 7 days and the 7 before
  *   GET  ?view=thread&with=+1714...         -> every text with one person, pending reminders, their lead card
  *   GET  ?view=schedule                     -> consults: last 7 days through the next 30
  *   GET  ?view=settings                     -> consult hours, days off, follow-up texts, calendar feed link
@@ -22,6 +23,7 @@ const crypto = require("crypto");
 const sms = require("./_sms.js");
 const db = require("./_db.js");
 const ai = require("./_ai.js");
+const bots = require("./_bots.js");
 
 const COOKIE = "__Host-fig_inbox";
 const DAYS = 30;
@@ -335,6 +337,10 @@ module.exports = async function handler(req, res) {
         return send(res, 200, { weekStart: db.dateKey(ws), clients: cl, texting: sms.configured(), month, reviewLink: !!(await db.settings()).review.link,
           sessions: ses.map(s => ({ id: s.id, name: s.name, phone: s.phone, start: s.start, fixed: !!s.fixed, by: s.by || "", counted: !!s.counted })),
           consults: bks.filter(b => b.status !== "cancelled").map(b => ({ id: b.id, name: b.name, phone: b.phone, start: b.start, status: b.status, confirmed: !!b.confirmed })) });
+      }
+      if (q.get("view") === "bots") {
+        if (!db.configured()) return send(res, 503, { error: "not_configured", need: "DATABASE" });
+        return send(res, 200, await bots.week(Date.now()));
       }
       if (q.get("view") === "today") {                       // the home page: what needs Dan, today's schedule, what the assistant did
         if (!db.configured()) return send(res, 503, { error: "not_configured", need: "DATABASE" });

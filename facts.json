@@ -1,0 +1,386 @@
+{
+  "name": "Fig Performance",
+  "url": "https://www.figperformance.com/",
+  "page": "https://www.figperformance.com/facts",
+  "updated": "2026-12-22",
+  "count": 31,
+  "basis": {
+    "listing": "seen on an outside listing",
+    "coverage": "seen in outside coverage",
+    "business": "stated by Fig Performance about itself"
+  },
+  "facts": [
+    {
+      "id": "name",
+      "category": "business",
+      "label": "Name",
+      "fact": "Fig Performance, also written FIG PERFORMANCE.",
+      "source": {
+        "name": "Google Maps listing",
+        "url": "https://www.google.com/maps?cid=92804455796128457",
+        "basis": "listing"
+      },
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "legal_name",
+      "category": "business",
+      "label": "Legal name",
+      "fact": "Train With Dan Inc., doing business as Fig Performance.",
+      "source": {
+        "name": "Terms",
+        "url": "https://www.figperformance.com/terms",
+        "basis": "business"
+      },
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "former_name",
+      "category": "business",
+      "label": "Earlier name",
+      "fact": "Train With Dan, the coaching business Daniel Figueroa ran before the studio opened.",
+      "source": {
+        "name": "Coach Dan's bio",
+        "url": "https://www.figperformance.com/daniel-figueroa",
+        "basis": "business"
+      },
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "type",
+      "category": "business",
+      "label": "What it is",
+      "fact": "A private strength training studio for one-on-one and semi-private personal training. Most clients are over 40.",
+      "source": {
+        "name": "Home page",
+        "url": "https://www.figperformance.com/",
+        "basis": "business"
+      },
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "opened",
+      "category": "business",
+      "label": "Opened",
+      "fact": "The studio's grand opening was November 14, 2026.",
+      "source": {
+        "name": "Press page",
+        "url": "https://www.figperformance.com/press",
+        "basis": "business"
+      },
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "size",
+      "category": "business",
+      "label": "Size",
+      "fact": "About 1,500 square feet.",
+      "source": {
+        "name": "VoyageLA interview",
+        "url": "https://voyagela.com/interview/exploring-life-business-with-daniel-figueroa-of-fig-performance/",
+        "basis": "coverage"
+      },
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "not_offered",
+      "category": "business",
+      "label": "What it doesn't sell",
+      "fact": "There is no gym membership, open gym or drop-in session. Every plan is coached and booked by appointment.",
+      "source": {
+        "name": "Plain-text pricing",
+        "url": "https://www.figperformance.com/pricing.md",
+        "basis": "business"
+      },
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "address",
+      "category": "location",
+      "label": "Address",
+      "fact": "1284 E. Yorba Linda Blvd, Placentia, CA 92870.",
+      "source": {
+        "name": "Google Maps listing",
+        "url": "https://www.google.com/maps?cid=92804455796128457",
+        "basis": "listing"
+      },
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "hours",
+      "category": "location",
+      "label": "Hours",
+      "fact": "Monday to Friday 5 AM to 8:30 PM, Saturday 5 AM to 12 PM, closed Sunday.",
+      "source": {
+        "name": "Google Maps listing",
+        "url": "https://www.google.com/maps?cid=92804455796128457",
+        "basis": "listing"
+      },
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "phone",
+      "category": "location",
+      "label": "Phone",
+      "fact": "(714) 396-7178, call or text.",
+      "source": {
+        "name": "Google Maps listing",
+        "url": "https://www.google.com/maps?cid=92804455796128457",
+        "basis": "listing"
+      },
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "email",
+      "category": "location",
+      "label": "Email",
+      "fact": "trainat@figperformance.com",
+      "source": {
+        "name": "Press page",
+        "url": "https://www.figperformance.com/press",
+        "basis": "business"
+      },
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "area",
+      "category": "location",
+      "label": "Who comes in",
+      "fact": "The studio is in Placentia. Clients also come from Yorba Linda, Brea, Fullerton and Anaheim.",
+      "source": {
+        "name": "Home page",
+        "url": "https://www.figperformance.com/",
+        "basis": "business"
+      },
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "coach",
+      "category": "coach",
+      "label": "Owner and head coach",
+      "fact": "Daniel Figueroa, known as Coach Dan.",
+      "source": {
+        "name": "Coach Dan's bio",
+        "url": "https://www.figperformance.com/daniel-figueroa",
+        "basis": "business"
+      },
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "acsm",
+      "category": "coach",
+      "label": "Trainer certification",
+      "fact": "ACSM Certified Personal Trainer.",
+      "source": {
+        "name": "Coach Dan's bio",
+        "url": "https://www.figperformance.com/daniel-figueroa",
+        "basis": "business"
+      },
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "pn1",
+      "category": "coach",
+      "label": "Nutrition certification",
+      "fact": "Precision Nutrition Level 1. He is a nutrition coach and is not a registered dietitian.",
+      "source": {
+        "name": "Nutrition coaching page",
+        "url": "https://www.figperformance.com/nutrition-coaching-placentia",
+        "basis": "business"
+      },
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "cpr",
+      "category": "coach",
+      "label": "Safety training",
+      "fact": "Certified in CPR, AED and first aid.",
+      "source": {
+        "name": "Coach Dan's bio",
+        "url": "https://www.figperformance.com/daniel-figueroa",
+        "basis": "business"
+      },
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "since",
+      "category": "coach",
+      "label": "Coaching since",
+      "fact": "2020.",
+      "source": {
+        "name": "VoyageLA interview",
+        "url": "https://voyagela.com/interview/exploring-life-business-with-daniel-figueroa-of-fig-performance/",
+        "basis": "coverage"
+      },
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "competition",
+      "category": "coach",
+      "label": "Competition history",
+      "fact": "Four bodybuilding competitions, with first and second place finishes.",
+      "source": {
+        "name": "Coach Dan's bio",
+        "url": "https://www.figperformance.com/daniel-figueroa",
+        "basis": "business"
+      },
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "price_private",
+      "category": "training",
+      "label": "One-on-one training",
+      "fact": "$60 to $90 per 50-minute session. The exact rate is given in writing at the free consult.",
+      "source": {
+        "name": "Pricing page",
+        "url": "https://www.figperformance.com/pricing",
+        "basis": "business"
+      },
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "price_semi",
+      "category": "training",
+      "label": "Semi-private training",
+      "fact": "$180 a month for 1 session a week, $225 for 2, $279 for 3 and $345 for 4. Groups have 3 people at most and sessions are 50 minutes.",
+      "source": {
+        "name": "Pricing page",
+        "url": "https://www.figperformance.com/pricing",
+        "basis": "business"
+      },
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "price_home",
+      "category": "training",
+      "label": "In-home training",
+      "fact": "$150 a session, with mileage included.",
+      "source": {
+        "name": "In-home training page",
+        "url": "https://www.figperformance.com/in-home-personal-training",
+        "basis": "business"
+      },
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "price_online",
+      "category": "training",
+      "label": "Online coaching",
+      "fact": "$249 a month as a 3-month program.",
+      "source": {
+        "name": "Online coaching page",
+        "url": "https://www.figperformance.com/online-personal-trainer",
+        "basis": "business"
+      },
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "commitment",
+      "category": "training",
+      "label": "Commitment",
+      "fact": "Studio plans have a 3-month minimum and no initiation fee. Clients can pause with notice.",
+      "source": {
+        "name": "Pricing page",
+        "url": "https://www.figperformance.com/pricing",
+        "basis": "business"
+      },
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "included",
+      "category": "training",
+      "label": "Included in studio plans",
+      "fact": "A nutrition program, a training program in the app, a weekly body composition scan, red light therapy and vibration therapy.",
+      "source": {
+        "name": "Home page",
+        "url": "https://www.figperformance.com/",
+        "basis": "business"
+      },
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "consult",
+      "category": "training",
+      "label": "Free consult",
+      "fact": "45 minutes with Dan: a talk about goals, a body composition scan, a workout assessment and a game plan.",
+      "source": {
+        "name": "Pricing page",
+        "url": "https://www.figperformance.com/pricing",
+        "basis": "business"
+      },
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "guarantee",
+      "category": "training",
+      "label": "90-day guarantee",
+      "fact": "If a client attends the sessions they booked and follows the nutrition plan for 90 days, and the day-90 body scan hasn't moved, the studio refunds them. It covers one-on-one and semi-private training. The full terms are in the training agreement.",
+      "source": {
+        "name": "Guarantee terms",
+        "url": "https://www.figperformance.com/terms#guarantee",
+        "basis": "business"
+      },
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "insurance",
+      "category": "training",
+      "label": "Insurance, HSA and FSA",
+      "fact": "Fig Performance doesn't bill health insurance. HSA or FSA funds may work with a letter of medical necessity, and approval isn't guaranteed.",
+      "source": {
+        "name": "HSA and FSA page",
+        "url": "https://www.figperformance.com/hsa-fsa-personal-training-placentia",
+        "basis": "business"
+      },
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "google_reviews",
+      "category": "reputation",
+      "label": "Google rating",
+      "fact": "5.0 stars from 25 reviews.",
+      "source": {
+        "name": "Google Maps listing",
+        "url": "https://www.google.com/maps?cid=92804455796128457",
+        "basis": "listing"
+      },
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "yelp_reviews",
+      "category": "reputation",
+      "label": "Yelp reviews",
+      "fact": "39 reviews. Many were written when the business was called Train With Dan.",
+      "source": {
+        "name": "Yelp listing",
+        "url": "https://www.yelp.com/biz/fig-performance-placentia",
+        "basis": "listing"
+      },
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "voyagela",
+      "category": "reputation",
+      "label": "Interview",
+      "fact": "VoyageLA Magazine interviewed Daniel Figueroa on November 16, 2026.",
+      "source": {
+        "name": "VoyageLA interview",
+        "url": "https://voyagela.com/interview/exploring-life-business-with-daniel-figueroa-of-fig-performance/",
+        "basis": "coverage"
+      },
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "release",
+      "category": "reputation",
+      "label": "Press release",
+      "fact": "The studio announced its opening in a press release on November 30, 2026. It lists an 8 PM weekday closing time. The current closing time is 8:30 PM.",
+      "source": {
+        "name": "Press release, Nov 30, 2026",
+        "url": "https://www.abnewswire.com/pressreleases/fig-performance-opens-private-strength-training-studio-in-placentia-for-professionals-over-40_851529.html",
+        "basis": "business"
+      },
+      "checked": "2026-12-22"
+    }
+  ]
+}
