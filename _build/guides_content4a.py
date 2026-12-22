@@ -70,13 +70,13 @@ ARTICLES = [
         "table_before": "short",
         "table": {
             "caption": "The Smart Fit Method in Yorba Linda and Fig Performance in Placentia, from each business's website",
-            "head": ["", "The Smart Fit Method", "Fig Performance"],
+            "head": ["", "Fig Performance", "The Smart Fit Method"],
             "rows": [
-                ["Session", "About 20 minutes", "50 minutes"],
-                ["How you train", "Computer-controlled machines such as ARX and Vasper", "Free weights and machines with a coach, alone or in a group of up to 3"],
-                ["Published price", "$349 and $469 a month (checked December 17, 2026)", "$60 to $90 a session one-on-one; semi-private $180 to $345 a month"],
-                ["Location", "18220 Yorba Linda Blvd, Yorba Linda", "1284 E. Yorba Linda Blvd, Placentia"],
-                ["Open Sunday", "Yes", "No"],
+                ["Session", "50 minutes", "About 20 minutes"],
+                ["How you train", "Free weights and machines with a coach, alone or in a group of up to 3", "Computer-controlled machines such as ARX and Vasper"],
+                ["Published price", "$60 to $90 a session one-on-one; semi-private $180 to $345 a month", "$349 and $469 a month (checked December 17, 2026)"],
+                ["Location", "1284 E. Yorba Linda Blvd, Placentia", "18220 Yorba Linda Blvd, Yorba Linda"],
+                ["Open Sunday", "No", "Yes"],
             ],
         },
         "body": """
