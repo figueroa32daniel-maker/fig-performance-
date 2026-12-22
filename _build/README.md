@@ -7,6 +7,7 @@ These scripts generate the guide, service and city pages. `_build/` is excluded 
 - `build_post_*.py`: one file per article written from Coach Dan's answers
 - `build_cities.py`, `build_local.py`, `build_cost.py`, `build_vibration.py`, `build_redlight.py`, `build_nutrition.py`, `build_press.py`: service and local pages
 - `build_inbody.py`: /inbody-scan-placentia and its five guides, from the files in `inbody/` (needs Node)
+- `build_therapy_articles.py`: the red light, vibration and InBody scan articles, from the approved text in `therapy/`. Not linked from the home page (Dan, Dec 21, 2026)
 - `*.md`: Dan's raw answers and notes for the articles
 
 ## Publishing a new article

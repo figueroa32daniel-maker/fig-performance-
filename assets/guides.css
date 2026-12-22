@@ -21,3 +21,6 @@
 .guide-card-item p { margin: 0 0 10px; }
 .guide-read { font-family: var(--font-head); font-size: .8125rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--navy); }
 @media (min-width: 720px) { .guide-list { grid-template-columns: 1fr 1fr; } }
+/* Three-column article tables: fit normally, scroll sideways instead of clipping on the narrowest phones */
+.price-table-wrap.scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.price-table-wrap.scroll-x:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }

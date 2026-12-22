@@ -1,0 +1,176 @@
+"""Red light, vibration and InBody scan articles (first nine approved by Dan Dec 21, 2026).
+
+The text lives in therapy/<slug>.md exactly as Dan approved it, in his voice: first person,
+contractions, short lines, about one joke per section and none in safety or doctor lines.
+This script turns each file into a page. To add an article, add its .md file and an ARTICLES entry,
+and only after Dan approves it. Links from the three service pages are in redlight_body.html,
+vibration_body.html and inbody/inbody-scan-placentia.html. The home page does not link to these (Dan's rule).
+
+Run: python3 build_therapy_articles.py
+"""
+import html
+import re
+from pathlib import Path
+
+import build_pages
+from build_pages import CTA, SITE, page, pricing
+
+GUIDES_V = 2  # bump when assets/guides.css changes
+SRC = Path(__file__).parent / "therapy"
+LINKS = {
+    "red": [("/red-light-therapy-placentia", "red light therapy in Placentia"),
+            ("/red-light-vibration-therapy-research", "what the red light and vibration research says")],
+    "vibration": [("/vibration-therapy-placentia", "vibration therapy in Placentia"),
+                  ("/red-light-vibration-therapy-over-40", "red light and vibration therapy over 40")],
+    "inbody": [("/inbody-scan-placentia", "InBody scans in Placentia"),
+               ("/how-to-read-inbody-results", "how to read InBody results"),
+               ("/how-accurate-is-an-inbody-scan", "how accurate an InBody scan is")],
+}
+KICKER = {"red": "Red light therapy", "vibration": "Vibration therapy", "inbody": "InBody scans"}
+
+# slug: topic, published, one-line dek, link text used by the other articles, three takeaways from the article
+ARTICLES = {
+    "red-light-therapy-wavelengths": (
+        "red", "2026-12-21", "What the numbers on a panel mean, how deep the light goes, and whether more is better.",
+        "red light wavelengths explained",
+        ["Numbers in the 600s are red light you can see. The 800s and 900s are near-infrared, which you mostly can’t.",
+         "Longer wavelengths tend to reach a little deeper, but we’re talking millimeters.",
+         "Nobody has proven that more wavelengths work better."]),
+    "red-light-before-or-after-workout": (
+        "red", "2026-12-21", "What the trials did, how big the effect is, and why after isn’t a waste of time.",
+        "red light before or after a workout",
+        ["Before, if you want to copy the research. Most trials with good results went in that order.",
+         "The effects are small, and before has hardly been tested against after.",
+         "If after is the only time that works for you, you didn’t mess it up."]),
+    "red-light-vs-ice-bath": (
+        "red", "2026-12-21", "One is better for soreness. The other is the one I’d pick if you lift for muscle.",
+        "red light vs an ice bath",
+        ["For soreness alone, the ice bath has the stronger evidence.",
+         "Used often right after lifting, cold water may slow muscle growth.",
+         "Lifting to build or keep muscle? Skip the ice on lifting days."]),
+    "vibration-plate-bone-density": (
+        "vibration", "2026-12-21", "What the reviews found, what the longest trials found, and what works better.",
+        "vibration plates and bone density",
+        ["Maybe a little, in the spine, for some women after menopause.",
+         "Two longer, careful trials found no clear benefit.",
+         "Heavy lifting with a coach watching has stronger results."]),
+    "vibration-plate-weight-loss": (
+        "vibration", "2026-12-21", "What 20 trials found, and where I’d put your time instead.",
+        "vibration plates and weight loss",
+        ["Not by itself. Across 20 trials, vibration made no meaningful difference to weight or body fat.",
+         "Food and exercise do the driving.",
+         "Use the plate as an extra, not in place of strength training and walking."]),
+    "vibration-plate-balance-falls": (
+        "vibration", "2026-12-21", "What to do first, what a plate may add, and how to start safely.",
+        "vibration plates, balance and falls",
+        ["A vibration plate may help you fall less often, but the proof is thin.",
+         "Balance and strength work has far more research behind it, so start there.",
+         "Fallen in the past year? Tell your doctor, even if you weren’t hurt."]),
+    "how-often-inbody-scan": (
+        "inbody", "2026-12-21", "How often to scan, when to judge it, and how big a change has to be before it’s real.",
+        "how often to get an InBody scan",
+        ["Weekly scans are fine. Judge your progress every four to eight weeks.",
+         "Body fat percentage has to move about 2 to 3 points before you can trust the change.",
+         "Scan under the same conditions every time."]),
+    "inbody-scan-water-weight": (
+        "inbody", "2026-12-21", "Why the machine can call water fat, and easy rules for a scan you can trust.",
+        "what water does to your InBody results",
+        ["Drink a lot right before a scan and the machine can call it body fat.",
+         "In one study, fat mass read about 3 pounds higher within an hour.",
+         "Drink like normal the day before, and save the big bottle for after."]),
+    "inbody-scan-on-period": (
+        "inbody", "2026-12-21", "What the studies saw, which numbers may move, and how to compare scans fairly.",
+        "InBody scans and your period",
+        ["Yes, you can get an InBody scan on your period.",
+         "Weight may read about a pound higher, and the studies say that’s mostly water.",
+         "Compare scans from the same point in your cycle."]),
+}
+
+
+def inline(text):
+    text = html.escape(text, quote=False)
+    text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
+
+    def link(m):
+        ext = ' target="_blank" rel="noopener noreferrer"' if m[2].startswith("http") else ""
+        return f'<a href="{m[2]}"{ext}>{m[1]}</a>'
+    return re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", link, text)
+
+
+def table(lines):
+    rows = [[c.strip() for c in ln.strip().strip("|").split("|")] for ln in lines]
+    head = "".join(f'<th scope="col">{inline(c)}</th>' if c else "<td></td>" for c in rows[0])
+    body = "".join(
+        f'<tr><th scope="row">{inline(r[0])}</th>' + "".join(f"<td>{inline(c)}</td>" for c in r[1:]) + "</tr>"
+        for r in rows[2:])
+    # four columns need a scrolling box on phones; two and three fit
+    box = "guide-table" if len(rows[0]) > 3 else "price-table-wrap scroll-x"
+    return (f'<div class="{box}" tabindex="0" role="region" aria-label="Table"><table class="price-table compare-table">'
+            f"<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>")
+
+
+def block(chunk):
+    """One markdown block (paragraph, list or table) to HTML."""
+    lines = chunk.split("\n")
+    if lines[0].startswith("|"):
+        return table(lines)
+    if lines[0].startswith("- "):
+        return "<ul>" + "".join(f"<li>{inline(ln[2:])}</li>" for ln in lines) + "</ul>"
+    if re.match(r"1\. ", lines[0]):
+        return "<ol>" + "".join(f"<li>{inline(ln.split('. ', 1)[1])}</li>" for ln in lines) + "</ol>"
+    return f"<p>{inline(' '.join(lines))}</p>"
+
+
+def build(slug):
+    topic, published, dek, _, takeaways = ARTICLES[slug]
+    head, text = (SRC / f"{slug}.md").read_text().split("\n---\n", 1)
+    h1 = re.search(r"^# (.+)$", head, re.M)[1]
+    title = re.search(r"^Title: (.+)$", head, re.M)[1]
+    desc = re.search(r"^Description: (.+)$", head, re.M)[1]
+    intro, *sections = re.split(r"^## ", text.strip(), flags=re.M)
+
+    parts, toc, faqs, sources = [], [], [], ""
+    paras = [p for p in intro.strip().split("\n\n") if p]
+    parts.append(block(paras[0]).replace("<p>", '<p class="legal-intro">', 1))
+    parts += [block(p) for p in paras[1:]]
+    for section in sections:
+        name, rest = section.split("\n", 1)
+        chunks = [c for c in rest.strip().split("\n\n") if c]
+        if name == "Common questions":
+            for c in chunks:
+                q, a = re.match(r"\*\*(.+?)\*\* (.+)", c, re.S).groups()
+                faqs.append((q, inline(a)))
+            continue
+        sid = re.sub(r"[^a-z0-9]+", "-", name.lower().replace("’", "")).strip("-")
+        out = f'<h2 id="{sid}">{inline(name)}</h2>\n' + "\n".join(block(c) for c in chunks)
+        if name == "Sources":
+            sources = out
+        else:
+            parts.append(out)
+        toc.append((sid, inline(name)))
+    assert len(faqs) == 5 and sources, slug
+
+    related = [(f"/{s}", a[3]) for s, a in ARTICLES.items() if a[0] == topic and s != slug] + LINKS[topic]
+    anchors = [f'<a href="{u}">{t}</a>' for u, t in related]
+    parts.append(f'<p><strong>Keep reading:</strong> {", ".join(anchors[:-1])} and {anchors[-1]}.</p>')
+    parts.append(sources)
+    parts.append('<p><em>This article is general wellness information, not medical advice. '
+                 'See our <a href="/disclaimer#recovery-tech">health disclaimer</a>.</em></p>')
+    parts.append(CTA)
+
+    build_pages.TAKEAWAYS[slug] = takeaways
+    out = page(slug, title, desc, h1, KICKER[topic], h1, dek, toc, "\n\n".join(parts), faqs, h1,
+               kind="article", published=published)
+    # match the live pages: current stylesheets, InBody wording, 45-minute consult
+    for name in ("styles", "editorial"):
+        now = re.search(rf"/assets/{name}\.css\?v=\d+", pricing)[0]
+        out = re.sub(rf"/assets/{name}\.css\?v=\d+", now, out)
+    out = out.replace("</head>", f'  <link rel="stylesheet" href="/assets/guides.css?v={GUIDES_V}">\n</head>', 1)
+    out = out.replace(">body composition scans</a>", ">InBody scans</a>")
+    return out.replace("<p>About an hour with Coach Dan:", "<p>45 minutes with Coach Dan:")
+
+
+if __name__ == "__main__":
+    for slug in ARTICLES:
+        (SITE / f"{slug}.html").write_text(build(slug))
+        print("wrote", slug)
