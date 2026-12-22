@@ -100,7 +100,7 @@ void main(){
   P.y+=sin(T)*A*(kind>1.5&&kind<2.5?0.:sh);
   vec3 V=normalize(eye-P);float f=dot(N,V);
   if(kind<.5){float rim=pow(1.-max(f,0.),1.7);o=f<-.05?0.:.34+rim*.75;
-   C=mix(ink,sig,smoothstep(.2,.75,sh));C=mix(C,hot,smoothstep(.98,1.14,sh)*(1.-K));
+   vec3 oil=.55+.45*cos(6.2832*(P.y*.62-T*.03+vec3(0.,.33,.62)));oil=mix(oil,oil*sig*1.25,step(sig.r,.5));C=mix(ink,oil,smoothstep(.2,.75,sh));C=mix(C,hot,smoothstep(.98,1.14,sh)*(1.-K));
    sz=1.2;}
   else if(kind<1.5){C=sig;o=.85;sz=1.5;}
   else if(kind<2.5){C=ink;o=.6;sz=1.;}
@@ -117,10 +117,10 @@ void main(){
     const U = k => gl.getUniformLocation(prog, k), u = Object.fromEntries(["K", "A", "T", "F", "S", "eye", "M", "ink", "sig", "hot"].map(k => [k, U(k)]));
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); 
 
-    let W = 0, H = 0, shift = 0, K = 1, T = 1.2, last = 0, visible = true, mx = 0, my = 0, ax = 0, ay = 0;
+    let W = 0, H = 0, shift = 0, K = 1, T = 1.2, last = 0, visible = true;
     function size() { const d = Math.min(devicePixelRatio || 1, 2); W = canvas.clientWidth; H = canvas.clientHeight; canvas.width = W * d; canvas.height = H * d; gl.viewport(0, 0, canvas.width, canvas.height); shift = W > 1000 ? -.36 - Math.max(0, 1280 - W) / 256 * .12 : 0; draw(); }
     function draw() {
-      const phone = W <= 1000, yaw = 1.02 + ax * .28 + Math.sin(T * .02) * .1, dist = phone ? 4.3 : 4.5, h = 1.35 + ay * .25;
+      const phone = W <= 1000, yaw = 1.02 + Math.sin(T * .02) * .22, dist = phone ? 4.3 : 4.5, h = 1.35;
       const eye = [Math.sin(yaw - 1.57) * dist * -.62 + .1, h, Math.cos(yaw - 1.57) * dist], tgt = [.08, phone ? 1.02 : 1.0, 0];
       const f = unit([tgt[0] - eye[0], tgt[1] - eye[1], tgt[2] - eye[2]]), r = unit([-f[2], 0, f[0]]), v = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]];
       const dt = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], z = 2.85, a = W / H, row = [r.map(x => x * z / a), v.map(x => x * z), f];
@@ -128,21 +128,20 @@ void main(){
       for (let c = 0; c < 3; c++) M.push(row[0][c] + shift * f[c], row[1][c], f[c] * 1.002, f[c]);
       M.push(tr[0] + shift * tr[2], tr[1], tr[2] * 1.002 - .1, tr[2]);
       gl.uniformMatrix4fv(u.M, false, M); gl.uniform3fv(u.eye, eye);
-      const day = window.film && film.light; gl.clearColor(...(day ? [.961, .941, .91] : [.043, .055, .078]), 1);
-      gl.uniform3fv(u.ink, day ? [.06, .12, .24] : [.42, .5, .64]); gl.uniform3fv(u.sig, day ? [.72, .38, 0] : [1, .65, .17]); gl.uniform3fv(u.hot, day ? [.78, .12, .02] : [1, .27, .12]);
+      const day = window.film && film.light; gl.clearColor(...(day ? [.925, .93, .935] : [.024, .025, .028]), 1);
+      gl.uniform3fv(u.ink, day ? [.16, .17, .19] : [.52, .54, .58]); gl.uniform3fv(u.sig, day ? [.25, .2, .6] : [1, 1, 1]); gl.uniform3fv(u.hot, day ? [.78, .12, .02] : [1, .27, .12]);
       gl.uniform1f(u.K, K); gl.uniform1f(u.T, T); gl.uniform1f(u.F, rig.hz); gl.uniform1f(u.A, .02); gl.uniform1f(u.S, H * (canvas.width / W) / 88);
       gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.POINTS, 0, count);
     }
     function frame(t) {
       const d = Math.min(.05, (t - last) / 1000); last = t;
-      if (visible && !still.matches && !(window.film && film.paused)) { T += d * rig.hz * .4; K += ((rig.bent ? 1 : 0) - K) * Math.min(1, d * 6); ax += (mx - ax) * .05; ay += (my - ay) * .05; draw(); }
+      if (visible && !still.matches && !(window.film && film.paused)) { T += d * rig.hz * .4; K += ((rig.bent ? 1 : 0) - K) * Math.min(1, d * 6); draw(); }
       requestAnimationFrame(frame);
     }
     if (window.film) film.watchers.push(draw);
     rig.redraw = () => { if (still.matches || (window.film && film.paused)) { K = rig.bent ? 1 : 0; draw(); } };
     const seen = new IntersectionObserver(e => { visible = e[0].isIntersecting; }); seen.observe(canvas);
     const sized = new ResizeObserver(size); sized.observe(canvas);
-    addEventListener("pointermove", e => { if (e.pointerType === "mouse") { mx = e.clientX / innerWidth * 2 - 1; my = 1 - e.clientY / innerHeight * 2; } }, { passive: true });
     size(); requestAnimationFrame(frame);
   }
 }

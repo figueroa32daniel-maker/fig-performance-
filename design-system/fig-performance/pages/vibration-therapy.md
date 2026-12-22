@@ -1,12 +1,12 @@
-# /vibration-therapy-placentia
+# Vibration therapy page (/vibration-therapy-placentia)
 
-Overrides MASTER.md for this one page. On Dec 21, 2026 Dan turned down the first version (lime and blue) and asked for: cinematic, dark, engaging, more visuals and motion graphics, a dark and a light mode, credible YouTube videos next to the studies, and a photo gallery. It must not look like the red light page (glowing red) or the InBody page (aqua body scan).
+Overrides MASTER.md for this page only. Dan, Dec 21, 2026: this page does not have to match the website; it has its own cinematic look.
 
-- **Color:** the homepage's dark palette, near-black `#0b0e14` with one gold `#ffa62b`. Red-orange only for "too much shaking" and "no" answers. Light mode is cream and navy. Dark is this page's default; a visitor's saved choice wins.
-- **Type:** Archivo and Inter, as on the homepage.
-- **Idea:** sand on a shaking steel plate (Chladni patterns). The camera follows the scroll. Then the point figure, the 7,000-minute grains, the live wave over the settings sliders, and real studio footage.
-- **Motion:** "Pause motion" in the page bar stops all of it. Reduced motion shows still frames.
-- **Files:** `_build/vibration_body.html` (text), `_build/build_vibration.py` (FAQ, head, schema), `assets/vibration.css`, `assets/vibration-plate.js`, `assets/vibration-scene.js`, `assets/vibration.js`. All styles sit under `#main` with `vt-` class names. The site CSP blocks inline styles, inline scripts and embedded players, so videos are links to YouTube.
-- **Videos:** only sources that do not sell machines. No product or affiliate links (Dan).
-- **Left empty on purpose:** the machine's brand, model and settings.
-- **Photos:** real ones only. There is no real photo of the platform yet.
+- **Scrolling comes first.** Moving pictures are for watching. No taps, drags, mouse effects, pinned sections or scroll-driven scenes. Every canvas has `pointer-events: none`. Dan found the interactive version confusing on his phone.
+- **Look:** black, silver and liquid metal. Oil-slick color appears only where something shakes. Red-orange means too much, or no. Green means promising. No site gold inside `#main`. The shared header and footer keep the site look.
+- **Type:** Unbounded (light, wide) for headings and numbers, Hanken Grotesk for text. Both self-hosted.
+- **Modes:** dark by default, light mode is a white studio. Both must work.
+- **Motion, all self-playing:** liquid metal drop (`vibration-film.js`), figure switching between bent and locked knees (`vibration-scene.js`), sand plate (`vibration-plate.js`), three speed waves (`vibration.js`). One pause button stops them all; reduced motion shows stills.
+- Must stay different from the red light page (glowing red panel) and the InBody page (aqua and amber body of points).
+- Machine brand, model and settings stay empty until Dan gives them. Videos are links, never from sellers.
+- Edit `_build/vibration_body.html` and `_build/build_vibration.py`, then run the script. Bump `V` when an asset changes.
