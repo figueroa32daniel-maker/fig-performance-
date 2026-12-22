@@ -509,56 +509,6 @@ red_img = """<p><picture>
   <img src="/assets/gym/red-light-480.jpg" srcset="/assets/gym/red-light-480.jpg 480w, /assets/gym/red-light.jpg 900w" sizes="(min-width: 960px) 720px, 92vw" width="480" height="720" loading="lazy" decoding="async" alt="Red light therapy panel at Fig Performance in Placentia, lit up with rows of red LEDs">
 </picture></p>"""
 
-red_body = f"""<p class="legal-intro">At Fig Performance, red light therapy is part of how you recover between training sessions. It's included for every client, built into the routine alongside vibration therapy, and set up so you can use it without a crowd or a wait.</p>
-
-<h2 id="what">What red light therapy is</h2>
-<p>Red light therapy uses a panel of LEDs that give off red and near-infrared light. You stand or sit in front of the panel for a short session. It doesn't use UV light, it isn't a tanning bed, and it doesn't feel like much beyond gentle warmth.</p>
-{red_img}
-
-<h2 id="research">What the research says</h2>
-<p>Red light therapy is also called photobiomodulation. The evidence is not equally strong across everything it gets sold for, so here is the honest split.</p>
-<p><b>Strongest: skin.</b> This is where the research holds up. A randomised trial found red light at 660nm cut wrinkle volume around the eyes by about 31% after ten sessions over four weeks, and small studies have confirmed collagen increases on biopsy. The effect is real but modest. Light softens fine lines. It does not fill deep folds.</p>
-<p><b>Thinner: sleep and energy.</b> A 2026 meta-analysis of five small trials found a modest effect on perceived sleep quality, then warned the evidence is limited. For energy and athletic performance there is not much to stand on at all. We are not going to promise you either one.</p>
-<p><b>Worth knowing about "FDA cleared."</b> You will see that phrase on nearly every red light device sold. Clearance means the device is unlikely to hurt you. It does not mean the agency tested whether it works. "FDA approved" is the wrong term for these panels, and anyone using it about one is overselling.</p>
-<p>So we're straight with you: red light therapy is not a fat-loss tool and not a medical treatment. What changes your body after 40 is coached strength training, good nutrition and consistent recovery. Red light is one part of that recovery, not a replacement for it.</p>
-
-<h2 id="session">What a session is like</h2>
-<ul>
-  <li>Coach Dan shows you how to use the panel the first time.</li>
-  <li>You stand or sit in front of the panel for a few minutes.</li>
-  <li>Don't stare directly into the lights.</li>
-  <li>Many clients use it after training, on the same visit.</li>
-</ul>
-
-<h2 id="safety">Who should check with a doctor first</h2>
-<p>Talk to your physician before using red light therapy if you're pregnant, have a light-sensitive condition, take medication that makes you sensitive to light, or have an implanted medical device. Red light therapy is offered for general wellness. It doesn't diagnose, treat, cure or prevent any disease. See our <a href="/disclaimer#recovery-tech">health disclaimer</a> for more.</p>
-
-<h2 id="access">How to use it at Fig Performance</h2>
-<p>Red light therapy is included for every Fig Performance client, along with <a href="/vibration-therapy-placentia">vibration therapy</a>, whether you train one-on-one or in semi-private groups. See <a href="/pricing">plans and pricing</a>, or ask about it at your free consult.</p>
-<p>For a deeper look at how both tools work and why they matter more after 40, read <a href="/red-light-vibration-therapy-over-40">red light and vibration therapy for adults over 40</a>.</p>
-
-<h2 id="cost">How much does red light therapy cost?</h2>
-<p>Standalone red light sessions at wellness studios are usually sold per visit or as a monthly package. At Fig Performance, red light therapy comes with your training instead, so you get recovery, training space and coaching in one place. Semi-private is $180 to $345 a month. Ask about it at your <a href="/free-consult-placentia">free consult</a>.</p>
-
-<h2 id="visit">Red light therapy in Placentia</h2>
-<p>We're a private, coach-led strength gym on E. Yorba Linda Blvd in Placentia, a short drive from <a href="/personal-trainer-yorba-linda">Yorba Linda</a>, Fullerton, <a href="/personal-trainer-brea">Brea</a>, Anaheim Hills and Villa Park. Coming from Fullerton, we're a few minutes up Placentia Ave or the 57.</p>
-{CTA}"""
-
-red_faqs = [
-    ("Is red light therapy included with training at Fig Performance?",
-     "Yes. Red light therapy and vibration therapy are included for every client, in one-on-one training ($60 to $90 a session) and in semi-private training (from $180 a month)."),
-    ("Does red light therapy help with fat loss?",
-     "Don't count on it. The research on red light therapy for fat loss isn't strong. Fat loss after 40 comes from strength training, nutrition and consistency. We use red light as part of recovery."),
-    ("Does red light therapy help muscle recovery?",
-     "Some studies show it may help with muscle soreness and recovery, but the evidence is still developing and results vary. We treat it as one helpful part of a recovery routine, not a cure."),
-    ("Is red light therapy safe?",
-     "Red light therapy doesn't use UV light and is generally considered low risk. Don't stare into the panel, and check with your physician first if you're pregnant, sensitive to light, take light-sensitizing medication, or have an implanted medical device."),
-    ("How much does red light therapy cost in Placentia?",
-     "At Fig Performance, red light therapy is included for every client, along with vibration therapy. One-on-one is $60 to $90 a session and semi-private starts at $180 a month."),
-    ("Where can I find red light therapy near Fullerton, Yorba Linda or Brea?",
-     "Fig Performance is at 1284 E. Yorba Linda Blvd in Placentia, CA 92870, close to Yorba Linda, Fullerton, Brea, Anaheim Hills and Villa Park. We're open Monday through Friday, 5 AM to 8:30 PM, and Saturday, 5 AM to 12 PM."),
-]
-
 pages = {
     "inbody-scan-placentia.html": page(
         "inbody-scan-placentia",
@@ -571,16 +521,7 @@ pages = {
          ("accurate", "Is it accurate?"), ("prep", "How to prepare"), ("safety", "Who shouldn't use it"),
          ("fig", "How we use it"), ("visit", "Get your scan")],
         inbody_body, inbody_faqs, "InBody Scan", updated="2026-11-27"),
-    "red-light-therapy-placentia.html": page(
-        "red-light-therapy-placentia",
-        "Red Light Therapy in Placentia, CA | Fig Performance",
-        "Red light therapy in Placentia, near Fullerton and Yorba Linda. Included with Fig Performance semi-private training. Cost, safety and what to expect.",
-        "Red Light Therapy in Placentia | Fig Performance",
-        "Recovery", "Red Light Therapy in Placentia, CA",
-        "Part of the recovery routine at Fig Performance. Included for every client.",
-        [("what", "What it is"), ("research", "What the research says"), ("session", "What a session is like"),
-         ("safety", "Check with a doctor"), ("access", "How to use it"), ("cost", "Cost"), ("visit", "Visit us")],
-        red_body, red_faqs, "Red Light Therapy", updated="2026-11-24"),
+    # /red-light-therapy-placentia has its own builder: build_redlight.py
 }
 
 if __name__ == "__main__":

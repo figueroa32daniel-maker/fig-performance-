@@ -2,10 +2,10 @@
 
 These scripts generate the guide, service and city pages. `_build/` is excluded from the Vercel deploy (see `.vercelignore`). Run every script from this folder: `cd _build && python3 build_x.py`. Each script writes its page into the repo root and pulls the header and footer from `pricing.html`.
 
-- `build_pages.py`: `page()` template, InBody and red light pages, CSS version
+- `build_pages.py`: `page()` template, InBody page, CSS version
 - `build_articles.py`: fitness-after-40 hub and older articles
 - `build_post_*.py`: one file per article written from Coach Dan's answers
-- `build_cities.py`, `build_local.py`, `build_cost.py`, `build_vibration.py`, `build_nutrition.py`, `build_press.py`: service and local pages
+- `build_cities.py`, `build_local.py`, `build_cost.py`, `build_vibration.py`, `build_redlight.py`, `build_nutrition.py`, `build_press.py`: service and local pages
 - `*.md`: Dan's raw answers and notes for the articles
 
 ## Publishing a new article
