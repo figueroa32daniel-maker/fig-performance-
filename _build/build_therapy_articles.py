@@ -1,4 +1,4 @@
-"""Red light, vibration and InBody scan articles (first 18 approved by Dan Dec 21, 2026).
+"""Red light, vibration and InBody scan articles (first 24 approved by Dan Dec 21, 2026).
 
 The text lives in therapy/<slug>.md exactly as Dan approved it, in his voice: first person,
 contractions, short lines, about one joke per section and none in safety or doctor lines.
@@ -138,6 +138,42 @@ ARTICLES = {
         ["Trust the InBody more for muscle and fat, and use the scale for your weight trend.",
          "In a test of 15 devices, average body fat error ran from 3.5 points low to 11.7 points high.",
          "Compare the scale with the scale, and the InBody with the InBody."]),
+    "red-light-therapy-hair-growth": (
+        "red", "2026-12-21", "What sham-controlled trials found, how long it takes, and what a gym panel can’t promise.",
+        "red light therapy and hair growth",
+        ["Yes, for pattern hair loss. Light beat a fake device for hair density in pooled trials.",
+         "Most of that research used combs and helmets made for the scalp, not a gym panel.",
+         "Think months. The effect was larger in studies longer than 20 weeks."]),
+    "red-light-therapy-weight-loss": (
+        "red", "2026-12-21", "What 11 trials found on weight, waist and body fat, and what actually moves the needle.",
+        "red light therapy and weight loss",
+        ["Not by itself. In pooled trials, body fat percentage barely moved.",
+         "The best results came from people who also trained three times a week.",
+         "Food, protein, lifting, walking and sleep do the real work."]),
+    "red-light-therapy-eye-safety": (
+        "red", "2026-12-21", "What eye studies found, who should ask first, and simple habits that keep light out of your eyes.",
+        "red light therapy and your eyes",
+        ["Don’t stare into the panel. Close your eyes and wear goggles made for the device.",
+         "One study found eye changes in children who looked into a red light daily for a year or more.",
+         "If you have an eye condition, ask your eye doctor before your first session."]),
+    "vibration-plate-blood-pressure": (
+        "vibration", "2026-12-21", "What three reviews found, how it compares with other exercise, and who needs an okay first.",
+        "vibration plates and blood pressure",
+        ["Maybe by a few points. In 14 small trials the top number fell about 7 on average.",
+         "It’s not a swap for medicine. Don’t change a prescription without your doctor.",
+         "If you have high blood pressure, get cleared before you use a plate."]),
+    "vibration-plate-neuropathy": (
+        "vibration", "2026-12-21", "What small trials found for diabetes and chemo, what I’d do first, and how to stay safe.",
+        "vibration plates and neuropathy",
+        ["It might ease pain and help standing balance, but the studies are small.",
+         "Strength and balance training have better support, so start there.",
+         "Get your doctor’s okay first, and check your feet after every session."]),
+    "vibration-plate-itching": (
+        "vibration", "2026-12-21", "Why it happens, how to calm it down, and when hives mean stop.",
+        "why vibration plates make you itch",
+        ["It’s common. In one lab study, 16 of 20 healthy people itched on a plate.",
+         "It usually fades when the plate stops, and it isn’t a sign that it’s working.",
+         "Hives mean stop and see your doctor. Face swelling or trouble breathing means call 911."]),
 }
 
 
