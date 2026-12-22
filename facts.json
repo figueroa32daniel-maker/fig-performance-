@@ -3,7 +3,7 @@
   "url": "https://www.figperformance.com/",
   "page": "https://www.figperformance.com/facts",
   "updated": "2026-12-22",
-  "count": 31,
+  "count": 33,
   "basis": {
     "listing": "seen on an outside listing",
     "coverage": "seen in outside coverage",
@@ -43,6 +43,18 @@
         "name": "Coach Dan's bio",
         "url": "https://www.figperformance.com/daniel-figueroa",
         "basis": "business"
+      },
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "founded",
+      "category": "business",
+      "label": "Business started",
+      "fact": "Daniel Figueroa started the business in 2020 as Train With Dan.",
+      "source": {
+        "name": "Yelp listing",
+        "url": "https://www.yelp.com/biz/fig-performance-placentia",
+        "basis": "listing"
       },
       "checked": "2026-12-22"
     },
@@ -203,14 +215,14 @@
       "checked": "2026-12-22"
     },
     {
-      "id": "since",
+      "id": "experience",
       "category": "coach",
-      "label": "Coaching since",
-      "fact": "2020.",
+      "label": "Experience",
+      "fact": "More than 10 years of coaching.",
       "source": {
-        "name": "VoyageLA interview",
-        "url": "https://voyagela.com/interview/exploring-life-business-with-daniel-figueroa-of-fig-performance/",
-        "basis": "coverage"
+        "name": "Press release, Nov 30, 2026",
+        "url": "https://www.abnewswire.com/pressreleases/fig-performance-opens-private-strength-training-studio-in-placentia-for-professionals-over-40_851529.html",
+        "basis": "business"
       },
       "checked": "2026-12-22"
     },
@@ -294,6 +306,18 @@
       "source": {
         "name": "Home page",
         "url": "https://www.figperformance.com/",
+        "basis": "business"
+      },
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "scanner",
+      "category": "training",
+      "label": "Body scanner",
+      "fact": "The studio measures body composition with an InBody machine.",
+      "source": {
+        "name": "Press release, Nov 30, 2026",
+        "url": "https://www.abnewswire.com/pressreleases/fig-performance-opens-private-strength-training-studio-in-placentia-for-professionals-over-40_851529.html",
         "basis": "business"
       },
       "checked": "2026-12-22"

@@ -5,8 +5,8 @@ Only facts already on the site or on the linked source belong here. `basis` says
   "listing"  = seen on an outside listing (Google, Yelp)
   "coverage" = seen in outside coverage
   "business" = Fig Performance states it about itself
-Never add a fact whose sources disagree. The scanner's brand is left out on purpose (Dec 22, 2026): the site
-says both "InBody" and "not InBody".
+Never add a fact whose sources disagree. Dan confirmed Dec 22, 2026: the scanner is an InBody machine, he has
+coached for 10+ years, and he started the business in 2020.
 """
 import html, json, re, datetime
 from pathlib import Path
@@ -28,6 +28,7 @@ GROUPS = [
   ("name", "Name", "Fig Performance, also written FIG PERFORMANCE.", GOOGLE),
   ("legal_name", "Legal name", "Train With Dan Inc., doing business as Fig Performance.", TERMS),
   ("former_name", "Earlier name", "Train With Dan, the coaching business Daniel Figueroa ran before the studio opened.", BIO),
+  ("founded", "Business started", "Daniel Figueroa started the business in 2020 as Train With Dan.", YELP),
   ("type", "What it is", "A private strength training studio for one-on-one and semi-private personal training. Most clients are over 40.", HOME),
   ("opened", "Opened", "The studio's grand opening was November 14, 2026.", PRESS),
   ("size", "Size", "About 1,500 square feet.", VOYAGE),
@@ -45,7 +46,7 @@ GROUPS = [
   ("acsm", "Trainer certification", "ACSM Certified Personal Trainer.", BIO),
   ("pn1", "Nutrition certification", "Precision Nutrition Level 1. He is a nutrition coach and is not a registered dietitian.", site("Nutrition coaching page", "/nutrition-coaching-placentia")),
   ("cpr", "Safety training", "Certified in CPR, AED and first aid.", BIO),
-  ("since", "Coaching since", "2020.", VOYAGE),
+  ("experience", "Experience", "More than 10 years of coaching.", RELEASE),
   ("competition", "Competition history", "Four bodybuilding competitions, with first and second place finishes.", BIO),
  ]),
  ("training", "Training and prices", [
@@ -55,6 +56,7 @@ GROUPS = [
   ("price_online", "Online coaching", "$249 a month as a 3-month program.", site("Online coaching page", "/online-personal-trainer")),
   ("commitment", "Commitment", "Studio plans have a 3-month minimum and no initiation fee. Clients can pause with notice.", PRICING),
   ("included", "Included in studio plans", "A nutrition program, a training program in the app, a weekly body composition scan, red light therapy and vibration therapy.", HOME),
+  ("scanner", "Body scanner", "The studio measures body composition with an InBody machine.", RELEASE),
   ("consult", "Free consult", "45 minutes with Dan: a talk about goals, a body composition scan, a workout assessment and a game plan.", PRICING),
   ("guarantee", "90-day guarantee", "If a client attends the sessions they booked and follows the nutrition plan for 90 days, and the day-90 body scan hasn't moved, the studio refunds them. It covers one-on-one and semi-private training. The full terms are in the training agreement.", site("Guarantee terms", "/terms#guarantee")),
   ("insurance", "Insurance, HSA and FSA", "Fig Performance doesn't bill health insurance. HSA or FSA funds may work with a letter of medical necessity, and approval isn't guaranteed.", site("HSA and FSA page", "/hsa-fsa-personal-training-placentia")),

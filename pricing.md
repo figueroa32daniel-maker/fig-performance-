@@ -29,7 +29,7 @@ Last updated: December 15, 2026. Source of truth: https://www.figperformance.com
 ## In-home personal training
 - Coach Dan trains you one-on-one in your own home gym across North Orange County and nearby cities
 - Starts with a free phone call, then an assessment at your home
-- Price: $150 a session, mileage included
+- Price: quoted by location
 - Details: https://www.figperformance.com/in-home-personal-training
 
 ## Contact
