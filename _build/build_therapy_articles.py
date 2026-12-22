@@ -1,4 +1,4 @@
-"""Red light, vibration and InBody scan articles (first 24 approved by Dan Dec 21, 2026).
+"""Red light, vibration and InBody scan articles (first 36 approved by Dan Dec 21, 2026).
 
 The text lives in therapy/<slug>.md exactly as Dan approved it, in his voice: first person,
 contractions, short lines, about one joke per section and none in safety or doctor lines.
@@ -174,6 +174,78 @@ ARTICLES = {
         ["It’s common. In one lab study, 16 of 20 healthy people itched on a plate.",
          "It usually fades when the plate stops, and it isn’t a sign that it’s working.",
          "Hives mean stop and see your doctor. Face swelling or trouble breathing means call 911."]),
+    "red-light-therapy-skin-tightening": (
+        "red", "2026-12-21", "What five skin trials measured, why smoother isn’t the same as tighter, and what helps loose skin.",
+        "red light therapy and skin after 40",
+        ["It may soften fine lines a little. Tightening loose skin is a different claim.",
+         "In a 2023 trial, eye wrinkles shrank but the springiness of the skin didn’t improve.",
+         "Give it 8 to 16 weeks. The four-week mask trial mostly came up short."]),
+    "red-light-therapy-sleep": (
+        "red", "2026-12-21", "What the small trials found, why the famous basketball study isn’t about you, and what I’d try first.",
+        "red light therapy and sleep",
+        ["Early trials hint at slightly better sleep, but they’re small.",
+         "Some aimed the light at the head, which isn’t how you’d use a gym panel.",
+         "Exercise has far more research behind it for sleep after 40."]),
+    "who-should-not-do-red-light-therapy": (
+        "red", "2026-12-21", "The quick checklist, the medicines to ask about, and when to stop.",
+        "who should not do red light therapy",
+        ["Ask a doctor first if you take light-sensitizing medicine, are pregnant, or have cancer or eye disease.",
+         "A panel of 21 experts agreed it’s safe for adult patients in 2025.",
+         "Stop for blisters, new dark patches, or any eye symptom."]),
+    "how-long-to-use-vibration-plate": (
+        "vibration", "2026-12-21", "Set length, rest, weekly minutes, and a simple six-week start.",
+        "how long to use a vibration plate",
+        ["Start with 30 to 60 second sets and about five total minutes.",
+         "In one study of young men, 60-second sets beat 30, and 90 made jumps worse.",
+         "A few minutes a day is an add-on. It doesn’t replace lifting."]),
+    "vibration-plate-lymphatic-drainage": (
+        "vibration", "2026-12-21", "What’s been tested, what hasn’t, and when swelling needs a doctor.",
+        "vibration plates and lymphatic drainage",
+        ["I couldn’t find a trial showing that standing on a plate drains lymph.",
+         "The closest study used a therapy device along with hands-on massage.",
+         "One swollen, painful, warm or red leg needs urgent care the same day."]),
+    "who-should-not-use-vibration-plate": (
+        "vibration", "2026-12-21", "The full checklist, the injury reports I found, and when to stop.",
+        "who should not use a vibration plate",
+        ["Skip it until a doctor clears you if you’re pregnant or have a pacemaker, a clot, retina trouble or epilepsy.",
+         "A few injuries have been reported. They’re rare and can’t prove the cause.",
+         "Sudden flashes, floaters or vision loss means emergency eye care."]),
+    "body-fat-percentage-after-40": (
+        "inbody", "2026-12-21", "Why the charts disagree, what’s average, and which number to chase.",
+        "body fat percentage after 40",
+        ["One widely used chart says 23 to 34% for women and 11 to 22% for men from 40 to 59.",
+         "InBody’s own range is tighter and isn’t split by age.",
+         "Pick the next step, protect your muscle, and give it 8 to 12 weeks."]),
+    "inbody-skeletal-muscle-mass": (
+        "inbody", "2026-12-21", "The averages from an MRI study, how age changes them, and what to do if yours is low.",
+        "skeletal muscle mass",
+        ["Muscle averaged about 38% of body weight in men and 31% in women in one MRI study.",
+         "Those are averages, not goals. Your own trend matters more.",
+         "Lift, train your legs, eat protein, and rescan in four to eight weeks."]),
+    "inbody-scan-glp-1": (
+        "inbody", "2026-12-21", "How much of the weight lost is lean mass, how to read your scans, and what protects your muscle.",
+        "InBody scans on a GLP-1",
+        ["In trials, about 25% to 35% of the weight lost was lean mass.",
+         "Lean mass includes water and organs, so it isn’t all muscle.",
+         "Lifting helps you keep it. Medicine questions go to your prescriber."]),
+    "inbody-scan-menopause": (
+        "inbody", "2026-12-21", "Why the scale can miss it, what to watch on your sheet, and what helps.",
+        "InBody scans during menopause",
+        ["Around menopause, fat gain doubled in speed and lean mass fell in one long study.",
+         "Weight gain didn’t speed up, so the scale can miss it.",
+         "Exercise added muscle and cut body fat across 101 studies."]),
+    "inbody-ecw-ratio": (
+        "inbody", "2026-12-21", "What the number means, why it goes up, and when to call a doctor.",
+        "ECW ratio",
+        ["It’s the share of your body water that sits outside your cells.",
+         "InBody calls 0.36 to 0.39 healthy. Around 0.38 is typical.",
+         "If it stays above 0.39 on repeat scans, talk to your doctor."]),
+    "inbody-bmr-accuracy": (
+        "inbody", "2026-12-21", "What two studies found, what BMR means, and how to use it without eating too little.",
+        "InBody’s BMR number",
+        ["It’s a decent estimate. In one small study the average was about 25 calories off a lab test.",
+         "That’s a group average. Your own number can be off by more.",
+         "Treat BMR as a floor, not a calorie target."]),
 }
 
 
