@@ -71,6 +71,7 @@ def add_to_schema(text, faqs):
 def finish(path, text, faqs):
     text = add_to_schema(text, faqs)
     text = re.sub(r'(?:Updated )?<time datetime="[^"]*">[^<]*</time>', f'Updated <time datetime="{DATE}">{SHOWN}</time>', text, count=1)
+    text = re.sub(r'(article:modified_time" content=")[^"]*', rf"\g<1>{DATE}", text)
     text = re.sub(r"/assets/guides\.css\?v=\d+", f"/assets/guides.css?v={GUIDES_V}", text)
     path.write_text(text)
     print("updated", path.name)
