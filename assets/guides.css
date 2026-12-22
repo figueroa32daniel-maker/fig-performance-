@@ -24,3 +24,5 @@
 /* Three-column article tables: fit normally, scroll sideways instead of clipping on the narrowest phones */
 .price-table-wrap.scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .price-table-wrap.scroll-x:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+/* article tables: keep whole words in the first column on phones; the box scrolls if it has to */
+.legal-body .compare-table th a { overflow-wrap: normal; }

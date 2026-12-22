@@ -1,4 +1,4 @@
-"""Red light, vibration and InBody scan articles (first 36 approved by Dan Dec 21, 2026).
+"""Red light, vibration and InBody scan articles (all 84 approved by Dan, Dec 21 and 22, 2026).
 
 The text lives in therapy/<slug>.md exactly as Dan approved it, in his voice: first person,
 contractions, short lines, about one joke per section and none in safety or doctor lines.
@@ -15,7 +15,7 @@ from pathlib import Path
 import build_pages
 from build_pages import CTA, SITE, page, pricing
 
-GUIDES_V = 2  # bump when assets/guides.css changes
+GUIDES_V = 3  # bump when assets/guides.css changes
 SRC = Path(__file__).parent / "therapy"
 LINKS = {
     "red": [("/red-light-therapy-placentia", "red light therapy in Placentia"),
@@ -246,12 +246,301 @@ ARTICLES = {
         ["It’s a decent estimate. In one small study the average was about 25 calories off a lab test.",
          "That’s a group average. Your own number can be off by more.",
          "Treat BMR as a floor, not a calorie target."]),
+    "red-light-therapy-back-pain": (
+        "red", "2026-12-22", "Seven pooled trials said yes, a careful one said no, and what has better proof.",
+        "red light therapy and back pain",
+        ["Pooled trials found less back pain, but a careful trial of 148 people found no benefit over a fake.",
+         "Most of that research used a small laser on the sore spot, not a panel.",
+         "Exercise has far more proof, with 249 trials in one review."]),
+    "red-light-therapy-neck-pain": (
+        "red", "2026-12-22", "What the laser trials found, whether it applies to a panel, and what helps a desk-job neck.",
+        "red light therapy and neck pain",
+        ["In a 2009 review of 16 trials, laser treatment took about 20 points off neck pain on a 100-point scale.",
+         "Those trials used lasers on sore spots. Nobody really knows if a panel does the same.",
+         "For a desk-job neck, get your neck and shoulders stronger."]),
+    "red-light-therapy-through-clothes": (
+        "red", "2026-12-22", "What tests on 37 garments found, and what to wear to a session.",
+        "red light through clothes",
+        ["Some light gets through, but fabric cuts the dose.",
+         "Dark or thick clothes block more of it.",
+         "Uncover the area you care about. Don’t try to make up for a shirt with extra minutes."]),
+    "how-close-red-light-panel": (
+        "red", "2026-12-22", "Why distance changes your dose, and how to find your spot in a few minutes.",
+        "how close to stand to a red light panel",
+        ["Most panels are meant to be used from about 6 to 24 inches away.",
+         "Closer means a stronger dose, so you need less time.",
+         "Follow your panel’s manual. If it’s gone, about a foot is a sensible middle."]),
+    "how-often-red-light-therapy": (
+        "red", "2026-12-22", "What schedules the studies used, and a simple first month.",
+        "how often to do red light therapy",
+        ["Most studies land on two to five sessions a week, for at least four weeks.",
+         "In a trial of 95 women, three sessions a week didn’t beat two.",
+         "Start with two or three days you can keep up."]),
+    "how-to-read-red-light-study": (
+        "red", "2026-12-22", "Seven questions that size up almost any study in about five minutes.",
+        "how to read a red light study",
+        ["Check who was in it, whether there was a fake light, and what the dose was.",
+         "Small studies are fine for ideas. They’re not great for promises.",
+         "In one review of 27 skin studies, 10 were sponsored by the company that made the device."]),
+    "is-red-light-therapy-legit": (
+        "red", "2026-12-22", "What holds up, what doesn’t, and five signs of a bad pitch.",
+        "whether red light therapy is legit",
+        ["It’s legit for a few things and oversold for almost everything else.",
+         "Hair density and getting around with knee arthritis had some of the better evidence.",
+         "In one look at 132 social media posts, only 8.3% pointed to a published study."]),
+    "red-light-panel-mask-or-bed": (
+        "red", "2026-12-22", "What each one is good for, and which has better proof.",
+        "panel, mask or bed",
+        ["A mask covers your face, a panel covers what you point it at, and a bed covers everything.",
+         "I couldn’t find a study that raced all three.",
+         "The best one reaches the spot you care about and gets used."]),
+    "red-light-therapy-10-or-20-minutes": (
+        "red", "2026-12-22", "Why the clock alone doesn’t tell you much, and the easy math that does.",
+        "10 or 20 minutes of red light",
+        ["Ten minutes is a good place to start with most panels, and 20 is a common upper end.",
+         "Power times time equals dose, so a weaker light needs longer.",
+         "Read your light’s manual first, and don’t go past what it says."]),
+    "red-light-therapy-660-vs-850": (
+        "red", "2026-12-22", "How each one is used in studies, and why the dose matters at least as much.",
+        "660 nm vs 850 nm",
+        ["660 nm is red light you can see. 850 nm is near-infrared, which you can’t.",
+         "Red gets used most for skin, and near-infrared for muscles and joints.",
+         "I couldn’t find a good trial where one clearly beat the other."]),
+    "red-light-therapy-every-day": (
+        "red", "2026-12-22", "Whether daily use is safe, whether it works better, and when to back off.",
+        "red light therapy every day",
+        ["Most healthy adults can use it daily if they follow the manual.",
+         "Studies don’t show that every day works better than a few days a week.",
+         "Take a few days off if your skin gets irritated."]),
+    "red-light-therapy-fda-cleared": (
+        "red", "2026-12-22", "Registered, cleared and approved are three different things. Here’s how to check.",
+        "what FDA cleared means",
+        ["Cleared means the FDA agreed a device is similar to one already sold for a certain use.",
+         "It isn’t the same as approved, and registered means even less.",
+         "A clearance only covers the uses on its list."]),
+    "red-light-therapy-medications": (
+        "red", "2026-12-22", "Which medicines can react to light, and what to ask your pharmacist.",
+        "red light therapy and medications",
+        ["If your label says to stay out of the sun, ask your pharmacist before red light.",
+         "Most of these reactions come from UV, but a few drugs react to visible light too.",
+         "Had photodynamic therapy recently? Don’t use red light until your doctor clears you."]),
+    "red-light-therapy-orange-county": (
+        "red", "2026-12-22", "Eight questions to ask any gym, spa or studio, and the answers you want to hear.",
+        "red light therapy in Orange County",
+        ["Ask what wavelengths it uses, how long a session is, and whether there’s any UV.",
+         "Walk away from promises to cure something or take off weight.",
+         "Somebody should ask about your medicines, your eyes and your skin."]),
+    "red-light-therapy-vs-infrared-sauna": (
+        "red", "2026-12-22", "How they compare on soreness, sweat and time, and which one fits your goal.",
+        "red light vs an infrared sauna",
+        ["A sauna heats you until you sweat. Red light doesn’t.",
+         "I couldn’t find a good trial that put them head to head for soreness.",
+         "Pick red light for skin or a quick session, and the sauna to unwind."]),
+    "red-light-therapy-vs-tanning-bed": (
+        "red", "2026-12-22", "One uses UV and one doesn’t. How to tell which one you’re booking.",
+        "red light vs a tanning bed",
+        ["Tanning beds use UV light, which is tied to a higher risk of skin cancer.",
+         "Real red light therapy uses no UV and won’t tan you.",
+         "Some beds mix red and UV bulbs. That’s still a tanning bed, so ask."]),
+    "vibration-at-work-vs-gym": (
+        "vibration", "2026-12-22", "Why truck drivers get back pain, and why a few minutes on a plate is a different dose.",
+        "vibration at work vs in the gym",
+        ["Vibration on the job is tied to about twice the odds of lower back pain.",
+         "A plate is usually a few minutes on bent knees, not hours in a seat.",
+         "That doesn’t make every plate program safe. Keep it short."]),
+    "vibration-plate-knee-arthritis": (
+        "vibration", "2026-12-22", "What it added to exercise in pooled trials, what it didn’t, and how to start.",
+        "vibration plates and knee arthritis",
+        ["Added to exercise, vibration eased pain a little and built stronger legs.",
+         "It didn’t clearly change balance.",
+         "Exercise is the main thing. The plate is an extra."]),
+    "vibration-plate-vs-strength-training": (
+        "vibration", "2026-12-22", "What happened head to head, and why I’d still pick lifting.",
+        "vibration plates vs strength training",
+        ["Pick strength training. It has far more research behind it.",
+         "In a year-long trial of men over 60, both built muscle and leg strength.",
+         "If you can’t lift yet, a plate can be a decent way in."]),
+    "do-vibration-plates-work": (
+        "vibration", "2026-12-22", "What’s real, what’s an ad, and whether to buy one.",
+        "whether vibration plates work",
+        ["They work for a few small things, like warming up and leg strength when you train on them.",
+         "They don’t melt fat while you stand there.",
+         "Try one somewhere for a month before you buy."]),
+    "how-often-vibration-plate": (
+        "vibration", "2026-12-22", "What each study schedule did, and a simple first month.",
+        "how often to use a vibration plate",
+        ["Two or three times a week is where most studies land.",
+         "Do something on it. Squats and holds beat just standing there.",
+         "Still sore when the next session comes around? Drop a day."]),
+    "how-to-stand-on-vibration-plate": (
+        "vibration", "2026-12-22", "The stance step by step, the common mistakes, and how it should feel.",
+        "how to stand on a vibration plate",
+        ["Never lock your knees. Bend them a little the whole time.",
+         "Feet about hip width, weight in the middle of your feet, jaw loose.",
+         "Your legs should feel busy and your head should feel quiet."]),
+    "is-vibration-plate-cardio": (
+        "vibration", "2026-12-22", "What it does to your heart rate, and what counts as cardio.",
+        "whether a vibration plate is cardio",
+        ["Just standing on a plate hardly counts as cardio.",
+         "Squats on a plate can get your heart rate near a brisk walk, and it’s mostly the squats.",
+         "A review of 18 trials in athletes found no clear change in endurance."]),
+    "side-to-side-vs-up-and-down-vibration-plate": (
+        "vibration", "2026-12-22", "How each kind feels, what studies found, and how to tell which one you’re on.",
+        "side-to-side vs up-and-down plates",
+        ["Side-to-side rocks like a seesaw. Up-and-down moves both feet together.",
+         "Side-to-side worked leg muscles more in a study of 18 people.",
+         "For bone, the reviews don’t agree on which is better."]),
+    "vibration-plate-10-minutes": (
+        "vibration", "2026-12-22", "Where the “equals an hour at the gym” claim falls apart, and how to make 10 minutes count.",
+        "whether 10 minutes on a vibration plate is a workout",
+        ["Standing on it for 10 minutes isn’t a workout. Squats and holds make it a light one.",
+         "I couldn’t find a study showing 10 minutes matches an hour of training.",
+         "The CDC says 150 minutes of moderate activity a week, plus two days of strength work."]),
+    "vibration-plate-before-or-after-workout": (
+        "vibration", "2026-12-22", "What the trials found for warm-ups and for soreness, and which one fits your goal.",
+        "vibration plate before or after a workout",
+        ["Before is the better pick for most people. A minute or two works as a warm-up.",
+         "A few trials found less soreness later when vibration came first.",
+         "After can take the edge off, but strength didn’t come back any faster."]),
+    "vibration-plate-beginner-moves": (
+        "vibration", "2026-12-22", "How to do each one, how long to go, and how to make it easier.",
+        "5 beginner moves for a vibration plate",
+        ["Squat hold, slow squat, calf raise, plank and split stance.",
+         "Do 30 seconds on and 30 seconds off, once or twice around.",
+         "Use the lowest setting and have something to hold."]),
+    "vibration-plate-every-day": (
+        "vibration", "2026-12-22", "What a year of daily use did, how much is okay, and signs you need a break.",
+        "using a vibration plate every day",
+        ["Short, gentle daily sessions are okay for most healthy adults.",
+         "Daily use for a year didn’t help bone.",
+         "Two or three days plus real strength work looks like a better deal."]),
+    "vibration-plate-headache-vertigo": (
+        "vibration", "2026-12-22", "Why it happens, what to change, and when to stop and get help.",
+        "vibration plates, headaches and vertigo",
+        ["Yes, it can happen, usually when the shaking reaches your head.",
+         "Bending your knees helps keep it out of your head.",
+         "If you get a headache or feel dizzy, get off. Don’t push through it."]),
+    "vibration-plate-joint-replacement": (
+        "vibration", "2026-12-22", "What three small knee trials found, and exactly what to ask your surgeon.",
+        "vibration plates after a joint replacement",
+        ["Ask your surgeon before you step on one.",
+         "The knee replacement trials were small, and medical people ran every one.",
+         "I found no trials at all for hip replacement."]),
+    "vibration-plate-osteoporosis": (
+        "vibration", "2026-12-22", "What the research says about bone, and eight questions to bring with you.",
+        "vibration plates and osteoporosis",
+        ["Talk to your doctor before you use a plate if you have osteoporosis.",
+         "A 2024 look at 15 reviews doesn’t recommend vibration for improving bone density.",
+         "Coached strength training has better support."]),
+    "vibration-plate-vs-foam-roller": (
+        "vibration", "2026-12-22", "How they compare on cost, soreness and proof, and which to get first.",
+        "vibration plate vs foam roller",
+        ["Get the foam roller first. It’s cheaper and good for one tight spot.",
+         "A plate is better for waking up your legs and practicing balance.",
+         "I couldn’t find a study that put them head to head."]),
+    "vibration-therapy-orange-county": (
+        "vibration", "2026-12-22", "Seven questions for any gym or studio, and what a good answer sounds like.",
+        "vibration therapy in Orange County",
+        ["Ask who shouldn’t use it, who will show you how, and what they say it does.",
+         "Expect small things, mostly when you move on it.",
+         "It isn’t worth a drive across the county for the plate alone."]),
+    "inbody-lost-muscle": (
+        "inbody", "2026-12-22", "What can knock the number down in a day, and how big a drop has to be before it’s real.",
+        "lost muscle on your InBody scan",
+        ["A small drop between two scans is often water, not muscle.",
+         "It takes about 3.5 to 5 pounds before you can trust the change.",
+         "Rescan in two to four weeks under the same conditions, and check your lifts."]),
+    "inbody-phase-angle": (
+        "inbody", "2026-12-22", "What the number means, the averages by age, and what it can’t diagnose.",
+        "phase angle",
+        ["It hints at how healthy and full your cells are, and it tends to drop with age.",
+         "It can’t diagnose anything or tell you your “real age.”",
+         "Not every scan sheet prints it, and you’re not missing much if yours doesn’t."]),
+    "inbody-vs-bod-pod": (
+        "inbody", "2026-12-22", "How each one works, how far apart they can be, and which to pick.",
+        "InBody vs the Bod Pod",
+        ["Group averages are close, but your own body fat can read 6 or 7 points apart.",
+         "Pick one machine and stick with it.",
+         "For most people the InBody is easier to repeat."]),
+    "first-90-days-after-inbody-scan": (
+        "inbody", "2026-12-22", "What to do in week 1, week 4, week 8 and week 12, and when to change the plan.",
+        "the 90 days after your first scan",
+        ["Pick one goal, lift two or three days a week, and eat enough protein.",
+         "Scan again at weeks 4, 8 and 12.",
+         "Fell off for a few days? Do the next workout. The 90 days don’t reset."]),
+    "inbody-scan-after-60": (
+        "inbody", "2026-12-22", "What a scan gets right for older adults, where it’s off, and what to track with it.",
+        "InBody scans after 60",
+        ["After 60, watch skeletal muscle mass more than your weight.",
+         "In 1,617 older adults, InBody read limb muscle about 9% lower than a DXA scan, so use the trend.",
+         "Track chair stands, balance and stairs too."]),
+    "inbody-scan-cost": (
+        "inbody", "2026-12-22", "What places charge, what you’re paying for, and how many scans you need.",
+        "what an InBody scan costs",
+        ["I found single scans from about $20 to $60 in December 2026.",
+         "The YMCA of Orange County lists $19 to $39 for one, depending on the branch.",
+         "Mine is free with the 45-minute consult."]),
+    "inbody-scan-gym-clinic-studio": (
+        "inbody", "2026-12-22", "How they differ, and which one fits what you need.",
+        "where to get an InBody scan",
+        ["Go to a clinic if you have a medical question.",
+         "A big gym is fine if you just want the sheet.",
+         "A studio makes sense if you want a coach to turn it into a plan."]),
+    "inbody-scan-morning-or-evening": (
+        "inbody", "2026-12-22", "Why morning is best, why evening is fine, and why mixing them isn’t.",
+        "morning vs evening InBody scans",
+        ["Morning is best, before you eat or train.",
+         "Evening works too, if you scan at the same time every visit.",
+         "Don’t compare a morning scan with an evening one."]),
+    "inbody-score": (
+        "inbody", "2026-12-22", "How it’s worked out, and why it’s not the number to chase.",
+        "the InBody score",
+        ["Above 80 is good, by InBody’s own guide. Everybody starts at 80.",
+         "It squishes muscle and fat into one number, so it can hide what changed.",
+         "It doesn’t adjust for age. Your own trend matters more."]),
+    "inbody-segmental-analysis": (
+        "inbody", "2026-12-22", "How to read the bars, and when a gap is worth worrying about.",
+        "segmental results, left vs right",
+        ["A small difference between left and right is normal.",
+         "Arm and leg numbers are less accurate than whole-body numbers.",
+         "Look closer if the gap is big, growing, or on a side that’s been hurt or swollen."]),
+    "inbody-vs-skinfold-calipers": (
+        "inbody", "2026-12-22", "How accurate each one is, and when calipers are the better choice.",
+        "InBody vs skinfold calipers",
+        ["Both are estimates. For most people, InBody is easier to repeat.",
+         "Calipers depend on who’s pinching, and they work less well after 60.",
+         "Have a pacemaker? Calipers are the better choice."]),
+    "inbody-vs-tape-measure-photos": (
+        "inbody", "2026-12-22", "What each one shows, and how to measure your waist the right way.",
+        "InBody vs a tape measure and photos",
+        ["Use all three if you can. Each one shows something the others miss.",
+         "Only want one, and want it free? Take the tape measure.",
+         "A tape can’t tell you if your arm grew from muscle or fat."]),
+    "scale-up-body-fat-down": (
+        "inbody", "2026-12-22", "How both can happen at once, and how to tell muscle from water.",
+        "when the scale goes up and body fat goes down",
+        ["It means you gained lean mass, which is muscle, water or both.",
+         "You can build muscle and lose fat at the same time, especially if you’re new to lifting.",
+         "Don’t cut your food in half. Keep lifting and wait for the next scan."]),
+    "what-to-wear-inbody-scan": (
+        "inbody", "2026-12-22", "Shoes, jewelry, tights and lotion, and why your hoodie counts as you.",
+        "what to wear for an InBody scan",
+        ["Wear light workout clothes and empty your pockets.",
+         "Shoes and socks come off. Your bare feet need to touch the metal.",
+         "Skip lotion on your hands and feet that morning."]),
+    "who-should-not-get-inbody-scan": (
+        "inbody", "2026-12-22", "Who should skip it, who should wait, and what to do about metal implants.",
+        "who should not get an InBody scan",
+        ["Skip it with a pacemaker, a defibrillator or another electronic implant, unless your doctor clears it.",
+         "InBody doesn’t recommend it if you’re pregnant.",
+         "Metal implants aren’t the same as electronic ones, but tell whoever runs the scan."]),
 }
 
 
 def inline(text):
     text = html.escape(text, quote=False)
     text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
+    text = re.sub(r"\*([^*\s][^*]*)\*", r"<em>\1</em>", text)
 
     def link(m):
         ext = ' target="_blank" rel="noopener noreferrer"' if m[2].startswith("http") else ""
@@ -312,7 +601,10 @@ def build(slug):
         toc.append((sid, inline(name)))
     assert len(faqs) == 5 and sources, slug
 
-    related = [(f"/{s}", a[3]) for s, a in ARTICLES.items() if a[0] == topic and s != slug] + LINKS[topic]
+    # the next six articles on the topic, wrapping around, so every article is linked from six others
+    peers = [s for s in ARTICLES if ARTICLES[s][0] == topic]
+    at = peers.index(slug)
+    related = [(f"/{s}", ARTICLES[s][3]) for s in (peers[at + 1:] + peers[:at])[:6]] + LINKS[topic]
     anchors = [f'<a href="{u}">{t}</a>' for u, t in related]
     parts.append(f'<p><strong>Keep reading:</strong> {", ".join(anchors[:-1])} and {anchors[-1]}.</p>')
     parts.append(sources)

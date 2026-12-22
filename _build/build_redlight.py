@@ -10,7 +10,7 @@ from pathlib import Path
 from build_pages import page, pricing, BASE, SITE
 
 SLUG = "red-light-therapy-placentia"
-UPDATED = "2026-12-21"
+UPDATED = "2026-12-22"
 V = 1
 TITLE = "Red Light Therapy in Placentia, CA | Fig Performance"
 H1 = "Red light therapy in Placentia, with the evidence left in"

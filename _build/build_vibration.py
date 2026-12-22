@@ -11,7 +11,7 @@ from pathlib import Path
 from build_pages import page, pricing, BASE, SITE
 
 SLUG = "vibration-therapy-placentia"
-UPDATED = "2026-12-21"
+UPDATED = "2026-12-22"
 V = 4
 TITLE = "Vibration Therapy in Placentia: Does It Work? | Fig Performance"
 H1 = "Vibration therapy in Placentia: what it does, and what it doesn’t"

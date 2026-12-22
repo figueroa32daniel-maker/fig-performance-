@@ -12,7 +12,9 @@ from pathlib import Path
 from build_pages import page, pricing, BASE, SITE
 
 HERE = Path(__file__).parent / "inbody"
-UPDATED = "2026-12-21"
+PUBLISHED = "2026-12-21"
+UPDATED = {"inbody-scan-placentia": "2026-12-22", "how-accurate-is-an-inbody-scan": "2026-12-22",
+           "how-to-prepare-for-an-inbody-scan": "2026-12-22"}  # the rest: PUBLISHED
 V = 2
 HOME = "inbody-scan-placentia"
 PAGES = {  # slug: (title, description, breadcrumb)
@@ -36,20 +38,21 @@ plain = lambda s: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", s))).
 
 def build(slug):
     title, desc, crumb = PAGES[slug]
+    updated = UPDATED.get(slug, PUBLISHED)
     home = slug == HOME
     body = (HERE / f"{slug}.html").read_text()
     h1 = plain(re.search(r"<h1>(.*?)</h1>", body, re.S)[1])
     faqs = [(plain(q), a.strip()) for q, a in re.findall(r"<details[^>]*><summary>(.*?)</summary><p>(.*?)</p></details>", body, re.S)]
-    out = page(slug, title, desc, h1, "", h1, "", [], "", faqs, crumb, updated=UPDATED,
+    out = page(slug, title, desc, h1, "", h1, "", [], "", faqs, crumb, updated=updated,
                **({"service_desc": "InBody body composition scan, free with the first consult at Fig Performance."} if home
-                  else {"kind": "article", "published": UPDATED}))
+                  else {"kind": "article", "published": PUBLISHED}))
     out = out.replace(">body composition scans</a>", ">InBody scans</a>")
     out = re.sub(r"/assets/styles\.css\?v=\d+", styles, out)
     ld = ""
     if home:
         terms = [{"@type": "DefinedTerm", "name": plain(t), "description": plain(d)}
                  for t, d in re.findall(r"<dt>(.*?)</dt><dd>(.*?)</dd></div>", body[body.index('class="gloss"'):body.index('class="ask')], re.S)]
-        for x in ({"@type": "WebPage", "name": h1, "url": f"{BASE}/{slug}", "description": desc, "dateModified": UPDATED, "citation": STUDIES,
+        for x in ({"@type": "WebPage", "name": h1, "url": f"{BASE}/{slug}", "description": desc, "dateModified": updated, "citation": STUDIES,
                    "author": {"@type": "Person", "name": "Daniel Figueroa", "jobTitle": "ACSM Certified Personal Trainer", "url": f"{BASE}/#coach"},
                    "publisher": {"@id": f"{BASE}/#gym"}},
                   {"@type": "DefinedTermSet", "name": "InBody terms in plain language", "url": f"{BASE}/{slug}#glossary", "hasDefinedTerm": terms}):

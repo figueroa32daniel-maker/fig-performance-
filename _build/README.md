@@ -8,6 +8,7 @@ These scripts generate the guide, service and city pages. `_build/` is excluded 
 - `build_cities.py`, `build_local.py`, `build_cost.py`, `build_vibration.py`, `build_redlight.py`, `build_nutrition.py`, `build_press.py`: service and local pages
 - `build_inbody.py`: /inbody-scan-placentia and its five guides, from the files in `inbody/` (needs Node)
 - `build_therapy_articles.py`: the red light, vibration and InBody scan articles, from the approved text in `therapy/`. Not linked from the home page (Dan, Dec 21, 2026)
+- `apply_therapy_updates.py`: six sections Dan approved Dec 22, 2026, from `therapy/updates/`, added to five pages that were already live. Three of those pages are newer than their old builders, so do not re-run `build_guides.py`, `build_new_guides4.py` or `build_post_redlight_vibration.py` for them. Run `build_inbody.py` after it
 - `*.md`: Dan's raw answers and notes for the articles
 
 ## Publishing a new article
