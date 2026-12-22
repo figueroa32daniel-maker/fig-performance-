@@ -48,6 +48,14 @@ function signedIn(req) {
   const a = Buffer.from(sign(exp)), b = Buffer.from(parts.join("."));
   return a.length === b.length && crypto.timingSafeEqual(a, b);
 }
+/* Claude's weekly check (Dan, Dec 22 2026) reads the AI bot counts with a key instead of Dan's password. The key opens
+   ?view=bots and nothing else. Only its fingerprint is kept here. To shut it off, empty BOT_KEY_HASH. */
+const BOT_KEY_HASH = "e6f37615bed88955df4db3bd2aa4234bed6999b5a60b203c64dc3a3155ce488e";
+function botKey(req) {
+  const m = /^Bearer ([A-Za-z0-9_-]{40,60})$/.exec(String(req.headers.authorization || ""));
+  if (!m || BOT_KEY_HASH.length !== 64) return false;
+  return crypto.timingSafeEqual(crypto.createHash("sha256").update(m[1]).digest(), Buffer.from(BOT_KEY_HASH, "hex"));
+}
 function sameSite(req) {                       // block other websites from posting here with Dan's cookie
   const o = req.headers.origin;
   if (!o) return true;
@@ -324,8 +332,8 @@ module.exports = async function handler(req, res) {
     }
 
     if (req.method === "GET") {
-      if (!signedIn(req)) return send(res, 401, { error: "sign_in" });
       const q = new URL(req.url, "http://x").searchParams;
+      if (!signedIn(req) && !(q.get("view") === "bots" && botKey(req))) return send(res, 401, { error: "sign_in" });
       if (q.get("view") === "week") {
         if (!db.configured()) return send(res, 503, { error: "not_configured", need: "DATABASE" });
         const want = /^\d{4}-\d{2}-\d{2}$/.test(q.get("start") || "") ? new Date(q.get("start") + "T20:00:00Z") : new Date();
