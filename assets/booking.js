@@ -32,7 +32,7 @@
   try {
     var q = new URLSearchParams(location.search);
     var sourceCity = q.get("consult_source");
-    if (sourceCity === "fullerton" || sourceCity === "yorba-linda") {
+    if (["fullerton", "yorba-linda", "brea", "anaheim-hills"].indexOf(sourceCity) !== -1) {
       consultSourcePage = "/personal-trainer-" + sourceCity;
     }
     UTM_KEYS.forEach(function (k) { if (q.get(k)) utm[k] = q.get(k).slice(0, 100); });
@@ -138,7 +138,7 @@
       '<div class="bk-fields">' +
         '<label class="bk-field"><span>Name</span><input name="name" autocomplete="name" maxlength="80" placeholder="First and last" value="' + esc(saved.name || "") + '" required></label>' +
         '<label class="bk-field"><span>Mobile phone</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(714) 555-0123" value="' + esc(saved.phone || "") + '" required>' +
-          '<small class="bk-note">So we can reach you about your booking. Texts only if you tick the box below.</small></label>' +
+          '<small class="bk-note">Required for your booking. Appointment texts are optional.</small></label>' +
         (request ? '<label class="bk-field bk-wide"><span>Best day and time for you</span><input name="when" maxlength="120" placeholder="e.g. Tuesday after 5 PM" required></label>' : "") +
         '<div class="bk-wide bk-extras">' +
           '<button type="button" class="bk-more" data-more="goal" aria-expanded="false">+ Add your goal <i>(optional)</i></button>' +
@@ -149,10 +149,12 @@
         '<input name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">' +
       "</div>" +
       '<label class="bk-check"><input type="checkbox" name="smsAppt" value="yes"><span>Text me about my appointment: my confirmation, reminders and replies to my questions from Fig Performance. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Optional: you can book without it.</span></label>' +
+      '<details class="bk-communication"><summary class="bk-note">Optional marketing texts' + (aiCallbackAvailable ? ' or AI callback' : '') + '</summary>' +
       '<label class="bk-check"><input type="checkbox" name="marketing" value="yes"><span>Optional: also text me training tips and offers from Fig Performance, up to 4 messages a month. Msg &amp; data rates may apply. Reply STOP to opt out. Not required to book or buy anything.</span></label>' +
       (aiCallbackAvailable ?
         '<label class="bk-check"><input type="checkbox" name="aiCallback" value="yes"><span>Optional: I agree that Fig Performance (Train With Dan Inc.) may call the number I entered using an automated, AI-generated voice to follow up about its personal training services and help me book a free consultation. Consent is not required to book or buy anything. I can withdraw consent by telling the assistant to stop or contacting Fig Performance.</span></label>' +
         '<button class="btn btn-block" type="button" data-ai-callback disabled>Request an AI callback instead</button>' : "") +
+      "</details>" +
       '<p class="consent">By booking, you agree to our <a href="/privacy">Privacy Policy</a> and <a href="/terms#sms">Terms, including the text message terms</a>. We never sell or share your number or text opt-in with anyone for their marketing.</p>' +
       '<p class="form-status" role="alert" tabindex="-1"></p>' +
       '<button class="btn btn-gold btn-lg btn-block" type="submit">' + (request ? "Request my free consult" : "Confirm my free consultation") + "</button>" +
@@ -178,10 +180,12 @@
       var f = root.querySelector('.bk-page:not([disabled])'); if (f) f.focus();
     } else if (b.hasAttribute("data-day")) {
       st.day = b.getAttribute("data-day"); st.time = null;
+      measure("consult_day_selected");
       render();
       var t = root.querySelector(".bk-time"); if (t) t.focus({ preventScroll: true });
     } else if (b.hasAttribute("data-time")) {
       st.time = b.getAttribute("data-time");
+      measure("consult_time_selected");
       render();
       var form = root.querySelector(".bk-form");
       if (form) {
@@ -191,6 +195,8 @@
       }
     }
   });
+
+  function measure(name) { if (typeof window.figAnalyticsCapture === "function") window.figAnalyticsCapture(name); }
 
   /* Each error sits under its own field and is read out with it (aria-describedby). */
   function clearFieldErrors(form) {
@@ -266,10 +272,11 @@
     else if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err = "Please check your email, or leave it blank."; bad = "email"; }
     else if (st.mode === "request" && when.length < 2) { err = "Tell us a day and time that suits you."; bad = "when"; }
     clearFieldErrors(form);
-    if (err) { fieldError(form, bad, err); return; }
+    if (err) { measure("consult_validation_failed"); fieldError(form, bad, err); return; }
     if (v("website")) return;                                    // bot
     if (Date.now() - loadedAt < 2500) { status.className = "form-status err"; status.textContent = "Please check your details, then tap the button again."; loadedAt = 0; return; }
 
+    measure("consult_form_submitted");
     btn.disabled = true; var label = btn.textContent; btn.textContent = st.mode === "request" ? "Sending…" : "Booking…";
     status.className = "form-status"; status.textContent = "";
 
@@ -389,7 +396,7 @@
       "UID:" + f(s) + "-" + Math.random().toString(36).slice(2) + "@figperformance.com", "DTSTAMP:" + f(new Date()),
       "DTSTART:" + f(s), "DTEND:" + f(e), "SUMMARY:Free consultation at Fig Performance",
       "LOCATION:Fig Performance\\, 1284 E. Yorba Linda Blvd\\, Placentia\\, CA 92870",
-      "DESCRIPTION:InBody scan\\, assessment and game plan. Wear workout clothes. Questions: " + PHONE,
+      "DESCRIPTION:body composition scan\\, assessment and game plan. Wear workout clothes. Questions: " + PHONE,
       "END:VEVENT", "END:VCALENDAR"].join("\r\n");
     try { return URL.createObjectURL(new Blob([body], { type: "text/calendar" })); } catch (e) { return null; }
   }
@@ -414,7 +421,7 @@
         '<div class="done-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div>' +
         (booked
           ? '<h3 class="q-title" tabindex="-1">You\'re booked, ' + first + ".</h3><p><strong>" + when + "</strong> (Pacific)<br>Fig Performance &middot; 1284 E. Yorba Linda Blvd, Placentia</p>" +
-            '<ul class="done-steps"><li>' + (result && result.texting ? "We\'re texting you a confirmation now, plus a reminder before your visit." : "Your time is held. Save this page or add it to your calendar below.") + "</li>" + '<li>Wear workout clothes. We\'ll start with your InBody scan.</li><li>Your consult is free.</li></ul>' +
+            '<ul class="done-steps"><li>' + (result && result.texting ? "We\'re texting you a confirmation now, plus a reminder before your visit." : "Your time is held. Save this page or add it to your calendar below.") + "</li>" + '<li>Wear workout clothes. We\'ll start with your body composition scan.</li><li>Your consult is free.</li></ul>' +
             (function () {
               var id = result && /^\/manage\?t=[A-Za-z0-9_-]{20,40}$/.test(result.manage_url || "") ? result.manage_url.split("=")[1] : null;
               var h = id ? "/api/cal?b=" + id : icsHref();

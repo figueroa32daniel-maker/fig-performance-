@@ -289,5 +289,5 @@ var CONFIG = {
   if(window.__figAnalyticsScript) return;
   window.__figAnalyticsScript=true;
   var css=document.createElement("link");css.rel="stylesheet";css.href="/assets/fig-analytics.css?v=1";document.head.appendChild(css);
-  var js=document.createElement("script");js.src="/assets/fig-analytics.js?v=2";js.async=true;document.head.appendChild(js);
+  var js=document.createElement("script");js.src="/assets/fig-analytics.js?v=3";js.async=true;document.head.appendChild(js);
 })();

@@ -14,7 +14,7 @@
   try { preference = localStorage.getItem(key) || ""; } catch (e) {}
   var blocked = navigator.globalPrivacyControl === true || navigator.doNotTrack === "1" || window.doNotTrack === "1";
   var started = false, panel, controls, preferenceText;
-  var names = ["$pageview","$pageleave","consultation_cta_clicked","phone_clicked","sms_clicked","email_clicked","pricing_link_clicked","consult_booked","consult_request_attempted"];
+  var names = ["$pageview","$pageleave","consultation_cta_clicked","phone_clicked","sms_clicked","email_clicked","pricing_link_clicked","consult_booked","consult_request_attempted","consult_day_selected","consult_time_selected","consult_validation_failed","consult_form_submitted"];
   var pending = [];
   function capture(name) {
     if (!eligible || blocked || preference !== "allow" || names.indexOf(name) < 2) return;
@@ -47,6 +47,8 @@
     return {source:source,medium:medium};
   }
   var attribution = safeAttribution();
+  var citySource = new URLSearchParams(location.search).get("consult_source");
+  var consultSource = ["yorba-linda","fullerton","brea","anaheim-hills"].indexOf(citySource) >= 0 ? "/personal-trainer-" + citySource : "";
   var ref = safeRef(document.referrer);
   function filter(event) {
     if (!event || blocked || preference !== "allow" || names.indexOf(event.event)<0) return null;
@@ -67,6 +69,7 @@
     clean.$geoip_disable=true;
     if(attribution.source) clean.utm_source=attribution.source;
     if(attribution.medium) clean.utm_medium=attribution.medium;
+    if (consultSource && event.event.indexOf("consult_")===0) clean.consult_source_page=consultSource;
     event.properties=clean;
     return event;
   }
@@ -138,7 +141,7 @@
       var u=new URL(href,location.origin);
       if(u.origin!==location.origin) return;
       if(u.hash==="#consult" || u.pathname==="/free-consult-placentia") capture("consultation_cta_clicked");
-      else if(u.pathname==="/pricing" || u.pathname==="/personal-training-cost-placentia") capture("pricing_link_clicked");
+      else if(u.hash==="#pricing" || u.pathname==="/pricing" || u.pathname==="/personal-training-cost-placentia") capture("pricing_link_clicked");
     } catch(e){}
   });
 })();
