@@ -8,7 +8,7 @@ var CONFIG = {
   PHONE: "(714) 396-7178",            // display format; links use +1 digits
   EMAIL: "trainat@figperformance.com",
   FORM_ENDPOINT: "https://formsubmit.co/ajax/figueroa32daniel@gmail.com",
-  POLICY_VERSION: "2026-11-27.1"         // bump when privacy/terms/consent text changes
+  POLICY_VERSION: "2026-12-24.1"         // bump when privacy/terms/consent text changes
 };
 
 (function () {
@@ -231,8 +231,9 @@ var CONFIG = {
 
 /* Keep the visitor's campaign or external referrer across same-site page navigation.
    Only non-personal campaign fields are retained for this browser session. */
-(function () {
+window.addEventListener("fig:attribution",function () {
   "use strict";
+  if(!window.figAnalyticsAllowed || !window.figAnalyticsAllowed())return;
   try {
     var keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
     var q = new URLSearchParams(location.search);
@@ -256,38 +257,11 @@ var CONFIG = {
       sessionStorage.setItem("fig-utm", JSON.stringify(Object.assign({}, saved, { utm_source: host, utm_medium: "referral" })));
     }
   } catch (e) { /* Storage, malformed referrers or privacy settings must never block booking. */ }
-})();
+});
 
-/* FIG Performance GA4 tracking — G-BTJWNH2G73 */
 (function () {
-  "use strict";
-  if (window.__figGA4Loaded) return;
-  window.__figGA4Loaded = true;
-  var measurementId = "G-BTJWNH2G73";
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
-  window.gtag("js", new Date());
-  /* Measurement only. Google Signals and ad personalisation are off, so visits are not
-     used to build advertising profiles. Keeps this out of CPRA "sharing" territory. */
-  window.gtag("config", measurementId, { allow_google_signals: false, allow_ad_personalization_signals: false });
-  var tag = document.createElement("script");
-  tag.async = true;
-  tag.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(measurementId);
-  document.head.appendChild(tag);
-
-  document.addEventListener("click", function (event) {
-    var link = event.target && event.target.closest && event.target.closest("a[href]");
-    if (!link) return;
-    var href = link.getAttribute("href") || "";
-    if (/^tel:/i.test(href)) window.gtag("event", "phone_click");
-    if (/^sms:/i.test(href)) window.gtag("event", "sms_click");
-  });
-})();
-
-/* Consent-based FIG website analytics; independent of Google Analytics and booking. */
-(function(){
   if(window.__figAnalyticsScript) return;
   window.__figAnalyticsScript=true;
-  var css=document.createElement("link");css.rel="stylesheet";css.href="/assets/fig-analytics.css?v=1";document.head.appendChild(css);
-  var js=document.createElement("script");js.src="/assets/fig-analytics.js?v=3";js.async=true;document.head.appendChild(js);
+  var css=document.createElement("link");css.rel="stylesheet";css.href="/assets/fig-analytics.css?v=1129794edb";document.head.appendChild(css);
+  var js=document.createElement("script");js.src="/assets/fig-analytics.js?v=f31e1ff7da";js.async=true;document.head.appendChild(js);
 })();

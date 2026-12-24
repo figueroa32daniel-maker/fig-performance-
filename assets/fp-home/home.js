@@ -23,7 +23,29 @@ function scrollRail(d){rail.scrollBy({left:d*($(".case",rail).offsetWidth+20),be
 const lightbox=$('#client-lightbox');['21','20','17','23','22','18'].forEach(n=>{let b=document.createElement('button');b.setAttribute('aria-label','Enlarge client before-and-after photo '+n);let im=document.createElement('img');im.src='/assets/results/result-'+n+'-480.webp';im.alt='Fig Performance client before and after';im.loading='lazy';b.append(im);b.onclick=()=>{$('img',lightbox).src=im.src;lightbox.showModal()};$('#more-results').append(b)});
 const pathButtons=$$('.path-button'),pathPanels=$$('.path-panel'),pathImgs=['coach-dan-incline-press-still.webp','power-rack-480.webp','cable-station-480.webp'];pathButtons.forEach((b,i)=>b.addEventListener('click',()=>{pathButtons.forEach((x,k)=>{x.classList.toggle('current',k===i);x.setAttribute('aria-pressed',k===i)});pathPanels.forEach((x,k)=>x.hidden=k!==i);$('.path-content').style.setProperty('--path-bg','url(/assets/gym/'+pathImgs[i]+')')}));
 const expData=[['It’s 5:30 on a Tuesday morning.','You park right in front. Most of the time it’s just you and your coach.','5:30 AM'],['Today’s plan is already written.','Last week’s lifts are on record. Your coach is with you for all 50 minutes.','50 MIN'],['You’re at your desk by seven.','And it’s done.','7:00 AM']];let expIndex=-1,expOverride=0;const expTabs=$$('.exp-tab'),expBgs=$$('.exp-bg');function expShow(i){if(i===expIndex)return;expIndex=i;$('#exp-title').textContent=expData[i][0];$('#exp-copy').textContent=expData[i][1];$('#exp-time').textContent=expData[i][2];expBgs.forEach((x,k)=>x.classList.toggle('active',i===k));expTabs.forEach((x,k)=>{x.classList.toggle('active',i===k);x.setAttribute('aria-pressed',i===k)})}expTabs.forEach((b,i)=>b.onclick=()=>{expOverride=Date.now()+6500;expShow(i)});expShow(0);
-const stepData=[["You see the studio first. It’s a private facility, and you can get a feel for it before we talk about training.", "studio-tour-poster.webp", "Inside the Fig Performance studio", "center 45%"], ["You sit down with the owner and tell us what you want and what has stopped you, whether that’s work travel, an old injury or progress that stalled. Everything we recommend comes back to this conversation.", "visit-coach-dan.webp", "Coach Dan Figueroa in the Fig Performance studio", "center 28%"], ["An InBody scan estimates your muscle and body fat, and we go through the numbers together. That baseline is useful wherever you decide to train.", "visit-body-composition.webp", "The body composition scanner at Fig Performance", "center 46%"], ["We watch how you move and point out anything that should shape your training. If you’ve finished physical therapy, bring your discharge instructions.", "visit-coaching.webp", "A coach checking a client’s position as he leans forward", "center 44%"], ["You’ll hear what to work on first, how often to train and what it costs at Fig Performance. Then you can go home and decide.", "visit-client.webp", "A client smiling between sets at Fig Performance", "center 32%"]];let stepIndex=0;const stepButtons=$$('.step-button');function stepShow(i){stepIndex=Math.max(0,Math.min(4,i));const [,photo,description,focus]=stepData[stepIndex],stepImage=$('#step-image');stepImage.alt=description;stepImage.style.objectPosition=focus;stepImage.src=(stepIndex===0?'/assets/':'/assets/fp-home/')+photo;$('#step-copy').textContent=stepData[stepIndex][0];$('#step-label').textContent='Step '+(stepIndex+1)+' of 5';$('#step-prev').disabled=stepIndex===0;$('#step-next').disabled=stepIndex===4;stepButtons.forEach((x,k)=>{x.classList.toggle('active',stepIndex===k);x.setAttribute('aria-pressed',stepIndex===k)})}stepButtons.forEach((b,i)=>b.onclick=()=>stepShow(i));$('#step-prev').onclick=()=>stepShow(stepIndex-1);$('#step-next').onclick=()=>stepShow(stepIndex+1);
+const stepData=[["You see the studio first. It’s a private facility, and you can get a feel for it before we talk about training.", "studio-tour-poster.webp", "Inside the Fig Performance studio", "center 45%"], ["You sit down with a coach and talk through what you want and what’s been getting in the way, whether that’s work travel, an old injury or progress that stalled. Everything we recommend comes back to this conversation.", "visit-coach-dan.webp", "Coach Dan Figueroa in the Fig Performance studio", "center 28%"], ["An InBody scan estimates your muscle and body fat, and we go through the numbers together. That baseline is useful wherever you decide to train.", "visit-body-composition.webp", "The body composition scanner at Fig Performance", "center 46%"], ["We watch how you move and point out anything that should shape your training. If you’ve finished physical therapy, bring your discharge instructions.", "visit-coaching.webp", "A coach checking a client’s position as he leans forward", "center 44%"], ["You’ll hear what to work on first, how often to train and what it costs at Fig Performance. Then you can go home and decide.", "visit-client.webp", "A client smiling between sets at Fig Performance", "center 32%"]];let stepIndex=0;const stepButtons=$$('.step-button'),pictures=$$('.visit-photos picture');
+function preparePhotos(){
+ pictures.forEach(pic=>{
+  const img=pic.querySelector('img');
+  if(img.decode)img.decode().catch(()=>{});
+ });
+}
+if ('IntersectionObserver' in window) {
+ const warmPhotos=new IntersectionObserver(entries=>{
+  if(entries.some(e=>e.isIntersecting)){warmPhotos.disconnect();preparePhotos();}
+ },{rootMargin:'1750px 0px'});
+ warmPhotos.observe($('#visit'));
+}else preparePhotos();
+function selectPhoto(i){
+ const next=pictures[i],img=next.querySelector('img');
+ const reveal=()=>{
+  if(stepIndex!==i||!img.naturalWidth)return;
+  pictures.forEach((pic,k)=>{pic.classList.toggle('current',i===k);pic.setAttribute('aria-hidden',String(i!==k))});
+ };
+ if(img.complete&&img.naturalWidth)reveal();
+ else {img.fetchPriority='high';img.addEventListener('load',reveal,{once:true});}
+}
+function stepShow(i){stepIndex=Math.max(0,Math.min(4,i));selectPhoto(stepIndex);$('#step-copy').textContent=stepData[stepIndex][0];$('#step-label').textContent='Step '+(stepIndex+1)+' of 5';$('#step-prev').disabled=stepIndex===0;$('#step-next').disabled=stepIndex===4;stepButtons.forEach((x,k)=>{x.classList.toggle('active',stepIndex===k);x.setAttribute('aria-pressed',stepIndex===k)})}stepButtons.forEach((b,i)=>b.onclick=()=>stepShow(i));$('#step-prev').onclick=()=>stepShow(stepIndex-1);$('#step-next').onclick=()=>stepShow(stepIndex+1);
 $$('.call-request').forEach(b=>b.onclick=()=>$('#call-dialog').showModal());$$('dialog').forEach(d=>{$('.close',d).onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}})});
 if('IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('shown');io.unobserve(e.target)}}),{threshold:.11});$$('.reveal').forEach(e=>io.observe(e))}else $$('.reveal').forEach(e=>e.classList.add('shown'));
 let queued=false;function scrollDraw(){queued=false;const y=scrollY,doc=document.documentElement;doc.style.setProperty('--page',Math.min(100,y/Math.max(1,doc.scrollHeight-innerHeight)*100)+'%');nav.classList.toggle('scrolled',y>50);if(!reduced&&Date.now()>expOverride){const r=$('.experience').getBoundingClientRect(),span=r.height-innerHeight;if(span>10&&r.top<=0&&r.bottom>0)expShow(Math.max(0,Math.min(2,Math.floor((-r.top/span)*3))))}const navAs=$$('.navlinks a');navAs.forEach(a=>{const s=$(a.getAttribute('href'));a.classList.toggle('active',s.getBoundingClientRect().top<=innerHeight*.35&&s.getBoundingClientRect().bottom>innerHeight*.15)})}addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(scrollDraw)}},{passive:true});scrollDraw();
@@ -38,10 +60,23 @@ function showTherapy(scene) {
  host.dataset.started='true';
  const mod=document.createElement('script');
  mod.src=host.dataset.module;
- mod.onerror=()=>{delete host.dataset.started};
+ mod.onerror=()=>{delete host.dataset.started;host.classList.add('load-error')};
  document.head.append(mod);
 }
 const techTabs=$$('.tech-tab'),techPanels=$$('.tech-panel'),techScenes=$$('.tech-scene');
+// Prepare the two modules and their styles before a click. They paint only while visible.
+const prepareViews=()=>techScenes.forEach(showTherapy);
+const recovery=document.getElementById('recovery');
+const preloadControls=document.querySelectorAll('a[href="#recovery"],.tech-tab');
+preloadControls.forEach(el=>['focus','pointerenter','pointerdown'].forEach(type=>el.addEventListener(type,prepareViews,{once:true,passive:true})));
+if ('IntersectionObserver' in window) {
+ const ahead=new IntersectionObserver(entries=>{
+   if(entries.some(e=>e.isIntersecting)){ahead.disconnect();prepareViews();}
+ },{rootMargin:'2400px 0px'});
+ ahead.observe(recovery);
+}
+if ('requestIdleCallback' in window) requestIdleCallback(prepareViews,{timeout:1000});
+else setTimeout(prepareViews,250);
 techTabs.forEach(b=>b.onclick=()=>{
  const key=b.dataset.tech;
  $('.tech-visual').classList.toggle('scan-mode',key==='scan');

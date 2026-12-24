@@ -21,6 +21,7 @@ const pause=scene.querySelector('#scan-pause');function sync(){pause.textContent
 select(0,false);if('IntersectionObserver'in window){const first=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting&&e.intersectionRatio>=.4)){first.disconnect();if(index===0&&!paused){number(0,true);trend.classList.remove('show');requestAnimationFrame(()=>requestAnimationFrame(()=>trend.classList.add('show')))}}},{threshold:.4});first.observe(film)}new ResizeObserver(chart).observe(canvas);window.addEventListener('resize',queue);document.querySelectorAll('.tech-tab').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.tech==='scan')requestAnimationFrame(queue)}));
 function add(src){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=src;s.onload=resolve;s.onerror=reject;document.head.append(s)})}
 const load=()=>{if(loaded)return;loaded=true;add('/assets/inbody-figures.js').then(()=>add('/assets/fp-home/inbody-scan.js?v=f5e817047f')).then(()=>{let n=0;const timer=setInterval(()=>{if(window.scanSeek||++n>40){clearInterval(timer);if(window.scanSeek){window.dispatchEvent(new CustomEvent('scan:layer',{detail:entries[index].layer}));sync();queue()}}},150)}).catch(()=>{});};
-if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();load();queue()}},{rootMargin:'300px'});io.observe(film)}else load();
+if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();load();queue()}},{rootMargin:'2200px'});io.observe(film)}else load();
+document.querySelectorAll('a[href="#recovery"]').forEach(a=>a.addEventListener('click',load,{once:true}));
 queue();
 })();

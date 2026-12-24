@@ -1,20 +1,14 @@
-(() => {
-  const measurementId = "G-BTJWNH2G73";
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
-  window.gtag("js", new Date());
-  window.gtag("config", measurementId, {
-    allow_google_signals: false,
-    allow_ad_personalization_signals: false
-  });
 
-  const tag = document.createElement("script");
-  tag.async = true;
-  tag.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(measurementId);
-  document.head.appendChild(tag);
-
+(function () {
+  if(window.__figAnalyticsScript) return;
+  window.__figAnalyticsScript=true;
+  var css=document.createElement("link");css.rel="stylesheet";css.href="/assets/fig-analytics.css?v=1129794edb";document.head.appendChild(css);
+  var js=document.createElement("script");js.src="/assets/fig-analytics.js?v=f31e1ff7da";js.async=true;document.head.appendChild(js);
+})();
+window.addEventListener('fig:analytics-ready',()=>{
+  function enabled(){return window.figAnalyticsAllowed && window.figAnalyticsAllowed()}
   function track(name, params) {
-    window.gtag("event", name, { ...params, transport_type: "beacon" });
+    if(enabled())window.gtag("event", name, { ...params, transport_type: "beacon" });
   }
 
   const body = document.body;
@@ -47,10 +41,10 @@
     const form = event.target instanceof HTMLFormElement ? event.target : null;
     if (!form?.action.includes("formsubmit.co")) return;
     const guideName = form.querySelector('[name="guide"]')?.value;
-    if (!guideName) return;
+    if (!guideName || !enabled()) return;
     try {
       window.sessionStorage.setItem("fig_guide_pending", guideName);
     } catch (_) {}
     track("guide_form_submit_attempt", { guide_name: guideName });
   });
-})();
+},{once:true});

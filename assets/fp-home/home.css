@@ -304,3 +304,25 @@ dialog{color:var(--paper);background:var(--navy);border:1px solid var(--line);pa
  #booking .bk-times{grid-template-columns:repeat(auto-fit,minmax(92px,1fr))}
  #booking .bk-day{min-height:70px}
 }
+
+.visit-photos picture:nth-child(1) img{object-position:center 45%}
+.visit-photos picture:nth-child(2) img{object-position:center 28%}
+.visit-photos picture:nth-child(3) img{object-position:center 46%}
+.visit-photos picture:nth-child(4) img{object-position:center 44%}
+.visit-photos picture:nth-child(5) img{object-position:center 32%}
+.visit-photos{display:grid;isolation:isolate;overflow:hidden;background:#0b0e14}
+.visit-photos picture{grid-area:1/1;min-width:0;opacity:0;transition:opacity .14s linear}
+.visit-photos picture.current{opacity:1;z-index:1}
+.visit-photos .step-image{display:block}
+@media(prefers-reduced-motion:reduce){.visit-photos picture{transition:none}}
+
+.native-demo:not(.load-error)>a{display:none}
+.native-demo.load-error a{display:block;padding:24px}
+#tech-vibration .native-demo,#tech-red .native-demo{background:#080c13}
+#tech-vibration .native-demo:not(.load-error),#tech-red .native-demo:not(.load-error){min-height:455px}
+@media(max-width:700px){#tech-vibration .native-demo:not(.load-error),#tech-red .native-demo:not(.load-error){min-height:550px}}
+.press-award .rank{font:650 clamp(3.6rem,6.5vw,6rem)/.95 Archivo,sans-serif;color:var(--amber);letter-spacing:-.065em}
+.press-award .byline{margin:0 0 10px;font-size:.92rem;line-height:1.4;font-weight:650;color:var(--paper)}
+.press-award .source{font-size:.875rem}
+.cookie-link{font:inherit;border:none;background:none;color:inherit;padding:0;cursor:pointer;text-decoration:underline}
+#booking .bk-notice{margin:12px 0 18px;color:#cbd0db;font-size:.925rem;line-height:1.5}

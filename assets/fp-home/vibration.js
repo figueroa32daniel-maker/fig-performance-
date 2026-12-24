@@ -9,13 +9,42 @@
  const content=document.createElement("template");
  content.innerHTML="<div class=\"motion-lab\"><div class=\"visual vibe-bg\"><div class=\"fallback\" id=\"vibe-fallback\" hidden><p>Interactive animation is unavailable on this device. <a href=\"https://www.figperformance.com/vibration-therapy-placentia\" target=\"_blank\" rel=\"noopener\">Explore the vibration therapy experience</a>.</p></div><canvas id=\"drop\" aria-label=\"Cinematic illustration of vibrating liquid metal\"></canvas><canvas id=\"scene\" aria-label=\"Illustrative figure on a vibration platform\"></canvas><div class=\"frequency-hud\" id=\"frequency-hud\" aria-hidden=\"true\"><strong>30 <small>Hz</small></strong><small>Medium-spaced waves</small></div><span class=\"caption\">Vibration · Motion visualization</span></div>\n<aside class=\"readout\"><p class=\"lab-kicker\">Mechanical motion</p><h2>See frequency in motion.</h2><span class=\"demo-label\">Illustrative frequency</span><div class=\"choice-row\" aria-label=\"Example vibration frequency\"><button data-hz=\"20\" aria-pressed=\"false\">20 Hz</button><button data-hz=\"30\" aria-pressed=\"true\">30 Hz</button><button data-hz=\"40\" aria-pressed=\"false\">40 Hz</button></div><span class=\"number\" id=\"frequency\">30 <small>Hz</small></span><p id=\"cycle-desc\">30 oscillations per second. The motion visualization is deliberately slowed down.</p><div class=\"trend\"><canvas id=\"frequency-chart\" role=\"img\" aria-label=\"Illustrative oscillation waveform\"></canvas><div class=\"trend-label\"><span>Relative frequency</span><span>Illustration</span></div></div><div class=\"context-node\"><span>Body model</span><b id=\"stance-readout\">Knees bent</b></div><p class=\"data-note\">Visualization only; not a device readout or suggested treatment setting.</p></aside></div><div class=\"bottom\"><div class=\"controls\"><button data-vibe=\"body\" aria-pressed=\"true\">Body model</button><button data-vibe=\"drop\" aria-pressed=\"false\">Motion study</button><button id=\"pose\" aria-pressed=\"false\">Change stance</button><button id=\"pause\" aria-pressed=\"false\">Pause motion</button></div><p class=\"note\">Illustrative movement, slowed and exaggerated; not an exercise recommendation.</p></div>";
  root.append(content.content);
- /* Opening film on /vibration-therapy-placentia: a drop of liquid metal shuddering over a black pool.
-   It plays by itself and takes no taps, drags or scroll, so the page always scrolls.
-   window.film = { paused, light, redraw() } is shared by all the vibration scripts. */
-{
+ // One clock drives the selected canvas. The panel can initialize while hidden.
+ const still = matchMedia("(prefers-reduced-motion: reduce)");
+ const panel = host.closest(".tech-scene");
+ const visual = root.querySelector(".vibe-bg");
+ const renderers = Object.create(null);
+ let intersecting = false, task = 0, lastTime = 0;
+ const film = window.film = {paused: still.matches, light: false, hz:30, redraw: schedule};
+ function visiblePanel() {
+   return intersecting && !document.hidden && !panel?.hidden;
+ }
+ function tick(now) {
+   task = 0;
+   const render = renderers[mode];
+   if (!visiblePanel() || !render) { lastTime = 0; return; }
+   const gap = !lastTime || film.paused ? 0 : now - lastTime;
+   lastTime = now;
+   const painted = render(Math.min(.05, gap / 1000), gap);
+   if (painted && !film.paused) { if (!task) task = requestAnimationFrame(tick); }
+   else lastTime = 0;
+ }
+ function schedule() {
+   if (visiblePanel()) {
+     if (!task) task = requestAnimationFrame(tick);
+   } else {
+     if (task) cancelAnimationFrame(task);
+     task = lastTime = 0;
+   }
+ }
+ new IntersectionObserver(entries => {
+   intersecting = entries[entries.length - 1].isIntersecting;
+   schedule();
+ }).observe(visual);
+ document.addEventListener('visibilitychange', schedule);
+ if (panel) new MutationObserver(schedule).observe(panel, {attributes: true, attributeFilter: ['hidden']});
+ {
   const canvas = root.getElementById("drop");
-  const still = matchMedia("(prefers-reduced-motion: reduce)");
-  const film = window.film = { paused: false, light: false, hz:30, watchers: [], redraw() { this.watchers.forEach(f => f()); } };
   const gl = canvas.getContext("webgl", { alpha: false, antialias: false, powerPreference: "high-performance" });
   if (gl) {
     const vs = "attribute vec2 v;void main(){gl_Position=vec4(v,0.,1.);}";
@@ -67,8 +96,17 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-res)/res.y-off;
     gl.enableVertexAttribArray(0); gl.bindAttribLocation(p, 0, "v"); gl.vertexAttribPointer(gl.getAttribLocation(p, "v"), 2, gl.FLOAT, false, 0, 0);
     const u = Object.fromEntries(["res", "off", "T", "E", "day", "zoom", "mode","F"].map(k => [k, gl.getUniformLocation(p, k)]));
     // Resolution follows the device: sharp where it is fast, softer where it is not
-    let T = 7.2, last = 0, seen = true, W = 0, H = 0, scale = 1, slow = 0, fast = 0;
-    function size() { W = canvas.clientWidth; H = canvas.clientHeight; const d = Math.min(devicePixelRatio || 1, 2), cap = Math.min(1, Math.sqrt(1.1e6 / (W * H * d * d || 1))); canvas.width = Math.max(1, W * d * cap * scale); canvas.height = Math.max(1, H * d * cap * scale); gl.viewport(0, 0, canvas.width, canvas.height); draw(); }
+    let T = 7.2, W = 0, H = 0, scale = 1, slow = 0;
+    function size() {
+      W=canvas.clientWidth; H=canvas.clientHeight;
+      if (!W || !H) return;
+      const d=Math.min(devicePixelRatio||1,2);
+      const cap=Math.min(1, Math.sqrt(1.1e6 / (W * H * d * d)));
+      canvas.width=Math.max(1, W*d*cap*scale);
+      canvas.height=Math.max(1, H*d*cap*scale);
+      gl.viewport(0,0,canvas.width,canvas.height);
+      schedule();
+    }
     function draw() {
       const wide = W > 1000, beat = T / 9, i = Math.floor(beat), f = beat - i, hz=film.hz||30, lobes=hz===20?3:hz===40?7:5;
       gl.uniform2f(u.res, canvas.width, canvas.height); gl.uniform2f(u.off, wide ? Math.min(.62, W / H * .4) : 0, wide ? -.02 : -.02);
@@ -76,17 +114,16 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-res)/res.y-off;
       gl.uniform1f(u.E, .68 + .28 * Math.pow(Math.sin(Math.PI * f), 2)); gl.uniform3f(u.mode, lobes, lobes+1, .35+.35*Math.sin(T*.7));
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
-    function frame(now) {
-      const gap = now - last; last = now;
-      if (seen && !film.paused && !still.matches && !document.hidden) {
-        T += Math.min(.05, gap / 1000)*(film.hz||30)/30; if(canvas.classList.contains("visible"))draw();
-        if (gap > 30 && gap < 250) slow++; else slow = Math.max(0, slow - .5);
-        if (slow > 20 && scale > .45) { scale *= .8; slow = 0; size(); }
-      }
-      requestAnimationFrame(frame);
-    }
-    new IntersectionObserver(e => { seen = e[0].isIntersecting; }).observe(canvas);
-    new ResizeObserver(size).observe(canvas); film.watchers.push(draw); size(); requestAnimationFrame(frame);
+    renderers.drop = (dt, gap) => {
+      if (!W || !H) return false;
+      T += dt * film.hz / 30;
+      if (gap > 30 && gap < 250) slow++; else slow = Math.max(0, slow - .5);
+      if (slow > 20 && scale > .45) { scale *= .8; slow = 0; size(); }
+      draw();
+      return true;
+    };
+    new ResizeObserver(size).observe(canvas);
+    size();
   }
 }
 
@@ -96,8 +133,7 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-res)/res.y-off;
 {
   const canvas = root.getElementById("scene");
   const gl = canvas.getContext("webgl", { alpha: false, antialias: false, powerPreference: "low-power" });
-  const still = matchMedia("(prefers-reduced-motion: reduce)");
-  window.rig = { hz: 30, bent: true, redraw() {} };
+  const rig = window.rig = { hz: 30, bent: true, redraw: schedule };
   if (gl) {
     // ---- Skeleton: every joint as [bent pose, locked pose, share of shaking bent, share locked]
     const J = {
@@ -209,8 +245,16 @@ void main(){
     const U = k => gl.getUniformLocation(prog, k), u = Object.fromEntries(["K", "A", "T", "F", "S", "eye", "M", "ink", "sig", "hot"].map(k => [k, U(k)]));
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); 
 
-    let W = 0, H = 0, shift = 0, K = 1, T = 1.2, last = 0, visible = true;
-    function size() { const d = Math.min(devicePixelRatio || 1, 2); W = canvas.clientWidth; H = canvas.clientHeight; canvas.width = W * d; canvas.height = H * d; gl.viewport(0, 0, canvas.width, canvas.height); shift = W > 1000 ? -.36 - Math.max(0, 1280 - W) / 256 * .12 : 0; draw(); }
+    let W = 0, H = 0, shift = 0, K = 1, T = 1.2;
+    function size() {
+      W = canvas.clientWidth; H = canvas.clientHeight;
+      if (!W || !H) return;
+      const d = Math.min(devicePixelRatio || 1, 2);
+      canvas.width = W*d; canvas.height = H*d;
+      gl.viewport(0,0,canvas.width,canvas.height);
+      shift = W > 1000 ? -.36 - Math.max(0, 1280 - W) / 256 * .12 : 0;
+      schedule();
+    }
     function draw() {
       const phone = W <= 1000, yaw = 1.02 + Math.sin(T * .06) * .18, dist = phone ? 4.3 : 4.5, h = 1.35;
       const eye = [Math.sin(yaw - 1.57) * dist * -.62 + .1, h, Math.cos(yaw - 1.57) * dist], tgt = [.08, phone ? 1.02 : 1.0, 0];
@@ -225,20 +269,19 @@ void main(){
       gl.uniform1f(u.K, K); gl.uniform1f(u.T, T); gl.uniform1f(u.F, rig.hz); gl.uniform1f(u.A, .02); gl.uniform1f(u.S, H * (canvas.width / W) / 88);
       gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.POINTS, 0, count);
     }
-    function frame(t) {
-      const d = Math.min(.05, (t - last) / 1000); last = t;
-      if (visible && !still.matches && !(window.film && film.paused)) { T += d * rig.hz * .4; K += ((rig.bent ? 1 : 0) - K) * Math.min(1, d * 6); draw(); }
-      requestAnimationFrame(frame);
-    }
-    if (window.film) film.watchers.push(draw);
-    rig.redraw = () => { if (still.matches || (window.film && film.paused)) { K = rig.bent ? 1 : 0; draw(); } };
-    const seen = new IntersectionObserver(e => { visible = e[0].isIntersecting; }); seen.observe(canvas);
-    const sized = new ResizeObserver(size); sized.observe(canvas);
-    size(); requestAnimationFrame(frame);
+    renderers.body = dt => {
+      if (!W || !H) return false;
+      T += dt * rig.hz * .4;
+      K += ((rig.bent ? 1 : 0) - K) * (film.paused ? 1 : Math.min(1, dt * 6));
+      draw();
+      return true;
+    };
+    new ResizeObserver(size).observe(canvas);
+    size();
   }
 }
 
-let filmState=window.film,scene=root.getElementById('scene'),drop=root.getElementById('drop'),pose=root.getElementById('pose'),pause=root.getElementById('pause'),mode='body';if(!scene.getContext('webgl'))root.getElementById('vibe-fallback').hidden=false;const tabs=[...root.querySelectorAll('[data-vibe]')];tabs.forEach(b=>b.onclick=()=>{mode=b.dataset.vibe;tabs.forEach(x=>x.setAttribute('aria-pressed',x===b));scene.classList.toggle('hidden',mode!=='body');drop.classList.toggle('visible',mode==='drop');pose.hidden=mode!=='body';root.getElementById('frequency-hud').hidden=false;root.querySelector('.vibe-bg .caption').textContent=mode==='body'?'Vibration · Motion visualization':'Vibration · Liquid motion study';filmState.redraw()});pose.onclick=()=>{window.rig.bent=!window.rig.bent;pose.setAttribute('aria-pressed',!window.rig.bent);window.rig.redraw()};filmState.paused=matchMedia('(prefers-reduced-motion:reduce)').matches;function sync(){pause.textContent=filmState.paused?'Play motion':'Pause motion';pause.setAttribute('aria-pressed',filmState.paused)}pause.onclick=()=>{filmState.paused=!filmState.paused;sync();filmState.redraw()};sync();const hzButtons=[...root.querySelectorAll('[data-hz]')],freqChart=root.getElementById('frequency-chart');function drawFreq(){motionChart(freqChart,Array.from({length:100},(_,i)=>Math.sin(i/99*Math.PI*2*rig.hz/10)),{wave:true,color:rig.hz===20?'#75c8dd':rig.hz===40?'#ff6d4f':'#ffad41'})};hzButtons.forEach(b=>b.onclick=()=>{rig.hz=+b.dataset.hz;const hud=root.getElementById('frequency-hud');hud.style.setProperty('--frequency-color',rig.hz===20?'#75c8dd':rig.hz===40?'#ff6d4f':'#ffad41');hud.innerHTML='<strong>'+rig.hz+' <small>Hz</small></strong><small>'+(rig.hz===20?'Wider-spaced waves':rig.hz===40?'Tighter-spaced waves':'Medium-spaced waves')+'</small>';filmState.hz=rig.hz;filmState.redraw();hzButtons.forEach(x=>x.setAttribute('aria-pressed',x===b));root.getElementById('frequency').innerHTML=rig.hz+' <small>Hz</small>';root.getElementById('cycle-desc').textContent=rig.hz+' oscillations per second. The motion visualization is deliberately slowed down.';rig.redraw();drawFreq()});pose.addEventListener('click',()=>root.getElementById('stance-readout').textContent=rig.bent?'Knees bent':'Straight legs');new ResizeObserver(drawFreq).observe(freqChart);
+const rig=window.rig;let filmState=film,scene=root.getElementById('scene'),drop=root.getElementById('drop'),pose=root.getElementById('pose'),pause=root.getElementById('pause'),mode='body';const fallback=root.getElementById('vibe-fallback');fallback.hidden=!!renderers.body;const tabs=[...root.querySelectorAll('[data-vibe]')];tabs.forEach(b=>b.onclick=()=>{mode=b.dataset.vibe;fallback.hidden=!!renderers[mode];lastTime=0;tabs.forEach(x=>x.setAttribute('aria-pressed',x===b));scene.classList.toggle('hidden',mode!=='body');drop.classList.toggle('visible',mode==='drop');pose.hidden=mode!=='body';root.getElementById('frequency-hud').hidden=false;root.querySelector('.vibe-bg .caption').textContent=mode==='body'?'Vibration · Motion visualization':'Vibration · Liquid motion study';filmState.redraw()});pose.onclick=()=>{window.rig.bent=!window.rig.bent;pose.setAttribute('aria-pressed',!window.rig.bent);window.rig.redraw()};still.addEventListener('change',()=>{filmState.paused=still.matches;sync();schedule()});function sync(){pause.textContent=filmState.paused?'Play motion':'Pause motion';pause.setAttribute('aria-pressed',filmState.paused)}pause.onclick=()=>{filmState.paused=!filmState.paused;sync();filmState.redraw()};sync();const hzButtons=[...root.querySelectorAll('[data-hz]')],freqChart=root.getElementById('frequency-chart');function drawFreq(){motionChart(freqChart,Array.from({length:100},(_,i)=>Math.sin(i/99*Math.PI*2*rig.hz/10)),{wave:true,color:rig.hz===20?'#75c8dd':rig.hz===40?'#ff6d4f':'#ffad41'})};hzButtons.forEach(b=>b.onclick=()=>{rig.hz=+b.dataset.hz;const hud=root.getElementById('frequency-hud');hud.style.setProperty('--frequency-color',rig.hz===20?'#75c8dd':rig.hz===40?'#ff6d4f':'#ffad41');hud.innerHTML='<strong>'+rig.hz+' <small>Hz</small></strong><small>'+(rig.hz===20?'Wider-spaced waves':rig.hz===40?'Tighter-spaced waves':'Medium-spaced waves')+'</small>';filmState.hz=rig.hz;filmState.redraw();hzButtons.forEach(x=>x.setAttribute('aria-pressed',x===b));root.getElementById('frequency').innerHTML=rig.hz+' <small>Hz</small>';root.getElementById('cycle-desc').textContent=rig.hz+' oscillations per second. The motion visualization is deliberately slowed down.';rig.redraw();drawFreq()});pose.addEventListener('click',()=>root.getElementById('stance-readout').textContent=rig.bent?'Knees bent':'Straight legs');new ResizeObserver(drawFreq).observe(freqChart);
  };
  css.onerror=function(){root.append(host.querySelector("a").cloneNode(true))};
  root.append(css);

@@ -19,32 +19,37 @@
 
   var st = { mode: "loading", slots: {}, day: null, time: null, page: 0, loaded: {} };
 
-  /* Returning visitors: their details are filled in for them (this browser only). */
-  var SAVED = "fig-booker";
-  var saved = {};
-  try { saved = JSON.parse(localStorage.getItem(SAVED) || "{}") || {}; } catch (e) { saved = {}; }
-  function remember(d) { try { localStorage.setItem(SAVED, JSON.stringify(d)); } catch (e) {} }
-
-  /* Where the visitor came from (ad, Google, Instagram), kept for this visit. */
-  var UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
-  var utm = {};
-  var consultSourcePage = "";
-  try {
-    var q = new URLSearchParams(location.search);
-    var sourceCity = q.get("consult_source");
-    if (["fullerton", "yorba-linda", "brea", "anaheim-hills"].indexOf(sourceCity) !== -1) {
-      consultSourcePage = "/personal-trainer-" + sourceCity;
-    }
-    UTM_KEYS.forEach(function (k) { if (q.get(k)) utm[k] = q.get(k).slice(0, 100); });
-    if (q.get("gclid")) { utm.utm_source = utm.utm_source || "google-ads"; utm.utm_medium = utm.utm_medium || "cpc"; }
-    if (q.get("fbclid")) utm.utm_source = utm.utm_source || "facebook";
-    if (Object.keys(utm).length) sessionStorage.setItem("fig-utm", JSON.stringify(utm));
-    else utm = JSON.parse(sessionStorage.getItem("fig-utm") || "{}") || {};
-  } catch (e) {}
-  if (!utm.utm_source && document.referrer && document.referrer.indexOf(location.host) < 0) {
-    try { utm.utm_source = new URL(document.referrer).hostname.replace(/^www\./, ""); utm.utm_medium = "referral"; } catch (e) {}
+  /* Only use campaign data with permission. Check again after asynchronous bookings. */
+  function analyticsAllowed() {
+    try { return typeof window.figAnalyticsAllowed === "function" && window.figAnalyticsAllowed() === true; }
+    catch (e) { return false; }
   }
-  function source() { return UTM_KEYS.filter(function (k) { return utm[k]; }).map(function (k) { return k.replace("utm_", "") + ": " + utm[k]; }).join(", ") || "direct / unknown"; }
+  var UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+  function attribution() {
+    if (!analyticsAllowed()) return null;
+    var utm = {};
+    var consultSourcePage = "";
+    try {
+      var q = new URLSearchParams(location.search);
+      var sourceCity = q.get("consult_source");
+      if (["fullerton", "yorba-linda", "brea", "anaheim-hills"].indexOf(sourceCity) !== -1) {
+        consultSourcePage = "/personal-trainer-" + sourceCity;
+      }
+      UTM_KEYS.forEach(function (k) { if (q.get(k)) utm[k] = q.get(k).slice(0, 100); });
+      if (q.get("gclid")) { utm.utm_source = utm.utm_source || "google-ads"; utm.utm_medium = utm.utm_medium || "cpc"; }
+      if (q.get("fbclid")) utm.utm_source = utm.utm_source || "facebook";
+      if (Object.keys(utm).length) sessionStorage.setItem("fig-utm", JSON.stringify(utm));
+      else {
+        var prior = JSON.parse(sessionStorage.getItem("fig-utm") || "{}") || {};
+        UTM_KEYS.forEach(function (k) { if (typeof prior[k] === "string") utm[k] = prior[k].slice(0, 100); });
+      }
+    } catch (e) {}
+    if (!utm.utm_source && document.referrer && document.referrer.indexOf(location.host) < 0) {
+      try { utm.utm_source = new URL(document.referrer).hostname.replace(/^www\./, ""); utm.utm_medium = "referral"; } catch (e) {}
+    }
+    return { utm: utm, page: consultSourcePage };
+  }
+  function source(utm) { return UTM_KEYS.filter(function (k) { return utm[k]; }).map(function (k) { return k.replace("utm_", "") + ": " + utm[k]; }).join(", ") || "direct / unknown"; }
 
   var fmtDay = new Intl.DateTimeFormat("en-US", { timeZone: TZ, weekday: "short" });
   var fmtNum = new Intl.DateTimeFormat("en-US", { timeZone: TZ, day: "numeric" });
@@ -68,7 +73,7 @@
   /* ---------- Data ---------- */
   function loadWeek(fromKey) {
     if (st.loaded[fromKey]) return st.loaded[fromKey];
-    var p = fetch("/api/booking?from=" + fromKey, { headers: { Accept: "application/json" }, credentials: "same-origin" })
+    var p = fetch("/api/booking?from=" + fromKey, { headers: { Accept: "application/json" }, credentials: "same-origin", referrerPolicy: "strict-origin" })
       .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
       .then(function (j) {
         aiCallbackAvailable = j.aiCallbackAvailable === true;
@@ -129,23 +134,24 @@
 
     var request = st.mode === "request";
     if (request) {
-      html += '<p class="bk-down" role="status">Online booking is taking a break. Leave your details and the time that suits you, and we\'ll text you to confirm, usually within a few hours. Or call/text <a href="' + telHref() + '">' + esc(PHONE) + "</a>.</p>";
+      html += '<p class="bk-down" role="status">Online booking is taking a break. Request a time below. We’ll call to confirm or text if you choose appointment texts. Or call/text <a href="' + telHref() + '">' + esc(PHONE) + "</a>.</p>";
     }
     var ready = request || st.time;
     html += '<form class="bk-form" novalidate' + (ready ? "" : " hidden") + ">";
     if (!request) html += '<p class="bk-label"><span>3</span> Your details</p><p class="bk-summary">' + (st.time ? esc(fmtLong.format(new Date(st.time))) + " at " + esc(fmtTime.format(new Date(st.time))) + " (Pacific) &middot; Fig Performance, Placentia" : "") + "</p>";
     html +=
+      '<p class="bk-note">We use the details you submit to arrange your consultation. Texts are optional. Please leave medical details out of this form. <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a></p>' +
       '<div class="bk-fields">' +
-        '<label class="bk-field"><span>Name</span><input name="name" autocomplete="name" maxlength="80" placeholder="First and last" value="' + esc(saved.name || "") + '" required></label>' +
-        '<label class="bk-field"><span>Mobile phone</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(714) 555-0123" value="' + esc(saved.phone || "") + '" required>' +
+        '<label class="bk-field"><span>Name</span><input name="name" autocomplete="name" maxlength="80" placeholder="First and last" required></label>' +
+        '<label class="bk-field"><span>Mobile phone</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(714) 555-0123" required>' +
           '<small class="bk-note">Required for your booking. Appointment texts are optional.</small></label>' +
         (request ? '<label class="bk-field bk-wide"><span>Best day and time for you</span><input name="when" maxlength="120" placeholder="e.g. Tuesday after 5 PM" required></label>' : "") +
         '<div class="bk-wide bk-extras">' +
           '<button type="button" class="bk-more" data-more="goal" aria-expanded="false">+ Add your goal <i>(optional)</i></button>' +
-          '<button type="button" class="bk-more" data-more="email" aria-expanded="' + (saved.email ? "true" : "false") + '"' + (saved.email ? " hidden" : "") + '>+ Add email for a calendar invite <i>(optional)</i></button>' +
+          '<button type="button" class="bk-more" data-more="email" aria-expanded="false">+ Add email for a calendar invite <i>(optional)</i></button>' +
         "</div>" +
-        '<label class="bk-field bk-wide" data-extra="goal" hidden><span>Your goal</span><textarea name="goal" rows="2" maxlength="500" placeholder="e.g. lose 20 lb, rebuild after an injury, get strong for a trip"></textarea></label>' +
-        '<label class="bk-field bk-wide" data-extra="email"' + (saved.email ? "" : " hidden") + '><span>Email</span><input name="email" type="email" autocomplete="email" maxlength="254" value="' + esc(saved.email || "") + '"></label>' +
+        '<label class="bk-field bk-wide" data-extra="goal" hidden><span>Your goal</span><textarea name="goal" rows="2" maxlength="500" placeholder="e.g. get stronger for a hiking trip"></textarea></label>' +
+        '<label class="bk-field bk-wide" data-extra="email" hidden><span>Email</span><input name="email" type="email" autocomplete="email" maxlength="254"></label>' +
         '<input name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">' +
       "</div>" +
       '<label class="bk-check"><input type="checkbox" name="smsAppt" value="yes"><span>Text me about my appointment: my confirmation, reminders and replies to my questions from Fig Performance. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Optional: you can book without it.</span></label>' +
@@ -196,7 +202,10 @@
     }
   });
 
-  function measure(name) { if (typeof window.figAnalyticsCapture === "function") window.figAnalyticsCapture(name); }
+  function measure(name) {
+    try { if (analyticsAllowed() && typeof window.figAnalyticsCapture === "function") window.figAnalyticsCapture(name); }
+    catch (e) {} // A measurement failure must not prevent a booking.
+  }
 
   /* Each error sits under its own field and is read out with it (aria-describedby). */
   function clearFieldErrors(form) {
@@ -240,13 +249,12 @@
     button.disabled = true;
     try {
       var response = await fetch("/api/booking", {
-        method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin",
+        method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin", referrerPolicy: "strict-origin",
         body: JSON.stringify({ action: "ai_callback", name: name, phone: phone, aiCallback: true, page: location.pathname })
       });
       if (!response.ok) throw new Error("callback");
       status.className = "form-status";
       status.textContent = "We received your request. You can still book online and skip the callback.";
-      partialSent = true;
       form.elements.aiCallback.disabled = true;
     } catch (err) {
       status.className = "form-status err";
@@ -283,41 +291,44 @@
     var marketing = !!(form.elements.marketing && form.elements.marketing.checked);
     var smsAppt = !!(form.elements.smsAppt && form.elements.smsAppt.checked);
     var lead = {
-      "Name": name, "Mobile": phone, "Email": email || "(not given)", "Goal": goal || "(not given)", "Came from": source(),
+      "Name": name, "Mobile": phone, "Email": email || "(not given)", "Goal": goal || "(not given)",
       "Consent": "Appointment texts: " + (smsAppt ? "YES (ticked the box)" : "no (call or email only)") + ". Marketing texts: " + (marketing ? "YES (ticked the optional box)" : "no") + ". Policy version " + POLICY,
       "Submitted from": "figperformance.com booking",
       _template: "table", _captcha: "false", _cc: "trainat@figperformance.com"
     };
-    if (consultSourcePage) lead["Consult source page"] = consultSourcePage;
     if (email) lead._replyto = email;
-    partialSent = true;                                         // a real submit replaces the "unfinished" alert
 
     var done = function (booked, result) {
-      lead["Status"] = booked ? "Booked through FIG PERFORMANCE website" : "Needs a time: text them to confirm";
+      var tracking = attribution();
+      if (tracking) {
+        lead["Came from"] = source(tracking.utm);
+        if (tracking.page) lead["Consult source page"] = tracking.page;
+      }
+      lead["Status"] = booked ? "Booked through Fig Performance website" :
+        (smsAppt ? "Needs a time. Call or text to confirm." : "Needs a time. Call to confirm. No appointment texts.");
       lead["Appointment"] = booked ? fmtLong.format(new Date(st.time)) + " at " + fmtTime.format(new Date(st.time)) + " (Pacific)" : (when || "(see note)");
       lead._subject = (booked ? "New consult booked: " : "Consult request: ") + name + " · " + lead["Appointment"];
       sendLead(lead);
-      remember({ name: name, phone: phone, email: email });
-      if (typeof window.gtag === "function") {
-        var eventName = booked ? "consult_booked" : "consult_requested";
-        if (consultSourcePage) window.gtag("event", eventName, { consult_source_page: consultSourcePage });
-        else window.gtag("event", eventName);
-      }
-      // Only the successful booking response counts as a confirmed consultation.
-      // The fallback is an attempted request, not proof of email delivery.
-      if (typeof window.figAnalyticsCapture === "function") {
-        window.figAnalyticsCapture(booked ? "consult_booked" : "consult_request_attempted");
-      }
-      showDone(name, booked, result);
+      try {
+        if (analyticsAllowed() && typeof window.gtag === "function") {
+          var eventName = booked ? "consult_booked" : "consult_requested";
+          if (tracking && tracking.page) window.gtag("event", eventName, { consult_source_page: tracking.page });
+          else window.gtag("event", eventName);
+        }
+      } catch (e) {}
+      // An attempted fallback request does not establish a confirmed booking.
+      measure(booked ? "consult_booked" : "consult_request_attempted");
+      showDone(name, booked, result, smsAppt);
     };
 
     if (st.mode === "request") return done(false);
 
+    var tracking = attribution();
     fetch("/api/booking", {
-      method: "POST", credentials: "same-origin",
+      method: "POST", credentials: "same-origin", referrerPolicy: "strict-origin",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify(Object.assign({ name: name, phone: phone, email: email, goal: goal, start: st.time, website: v("website"),
-        consent: true, smsAppt: smsAppt, marketing: marketing, page: consultSourcePage || location.pathname }, utm))
+        consent: true, smsAppt: smsAppt, marketing: marketing, page: (tracking && tracking.page) || location.pathname }, tracking ? tracking.utm : {}))
     })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, j: j }; }); })
       .then(function (r) {
@@ -358,36 +369,6 @@
       });
   });
 
-  /* Unfinished bookings: if someone types a name and a valid mobile, then leaves without
-     confirming, Dan still gets their details. They did NOT agree to texts, so the email says
-     call only. Sent once per set of details. */
-  var partialSent = false, partialSig = "", idleTimer = null;
-  function reportUnfinished(reason) {
-    if (partialSent || st.mode === "done") return;
-    var form = root.querySelector(".bk-form"); if (!form) return;
-    var name = (form.elements.name || {}).value || "", phone = (form.elements.phone || {}).value || "";
-    if (name.trim().length < 2 || digits(phone).length !== 10 || (form.elements.website && form.elements.website.value)) return;
-    var sig = name.trim() + "|" + digits(phone); if (sig === partialSig) return; partialSig = sig;
-    var fd = new FormData();
-    fd.append("Status", "UNFINISHED: typed their details but did not book. CALL ONLY (no text consent).");
-    fd.append("Name", name.trim()); fd.append("Mobile", phone.trim());
-    fd.append("Email", ((form.elements.email || {}).value || "").trim() || "(not given)");
-    fd.append("Goal", ((form.elements.goal || {}).value || "").trim() || "(not given)");
-    fd.append("Time they were looking at", st.time ? fmtLong.format(new Date(st.time)) + " at " + fmtTime.format(new Date(st.time)) : "(none picked)");
-    fd.append("Came from", source()); fd.append("Why sent", reason);
-    fd.append("_subject", "Unfinished booking: " + name.trim() + " (call, don't text)");
-    fd.append("_template", "table"); fd.append("_captcha", "false"); fd.append("_cc", "trainat@figperformance.com");
-    var sent = false;
-    try { if (navigator.sendBeacon) sent = navigator.sendBeacon(LEAD_ENDPOINT, fd); } catch (e) {}
-    if (!sent) { try { fetch(LEAD_ENDPOINT, { method: "POST", mode: "no-cors", keepalive: true, body: fd }); } catch (e) {} }
-  }
-  root.addEventListener("input", function () {
-    clearTimeout(idleTimer);
-    idleTimer = setTimeout(function () { reportUnfinished("stopped typing for 2 minutes"); }, 120000);
-  });
-  window.addEventListener("pagehide", function () { reportUnfinished("left the page"); });
-  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") reportUnfinished("switched away from the page"); });
-
   /* After booking: an "Add to my calendar" file, made in the browser. */
   function icsHref() {
     var s = new Date(st.time), e = new Date(s.getTime() + 60 * 60000);
@@ -404,14 +385,14 @@
   function sendLead(data) {
     try {
       fetch(LEAD_ENDPOINT, {
-        method: "POST", mode: "cors", credentials: "omit", keepalive: true,
+        method: "POST", mode: "cors", credentials: "omit", referrerPolicy: "strict-origin", keepalive: true,
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(data)
       }).catch(function () {});
     } catch (e) {}
   }
 
-  function showDone(name, booked, result) {
+  function showDone(name, booked, result, smsAppt) {
     st.mode = "done";
     var first = esc(name.split(" ")[0]);
     var when = booked ? esc(fmtLong.format(new Date(st.time))) + " at " + esc(fmtTime.format(new Date(st.time))) : "";
@@ -421,7 +402,7 @@
         '<div class="done-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div>' +
         (booked
           ? '<h3 class="q-title" tabindex="-1">You\'re booked, ' + first + ".</h3><p><strong>" + when + "</strong> (Pacific)<br>Fig Performance &middot; 1284 E. Yorba Linda Blvd, Placentia</p>" +
-            '<ul class="done-steps"><li>' + (result && result.texting ? "We\'re texting you a confirmation now, plus a reminder before your visit." : "Your time is held. Save this page or add it to your calendar below.") + "</li>" + '<li>Wear workout clothes. We\'ll start with your body composition scan.</li><li>Your consult is free.</li></ul>' +
+            '<ul class="done-steps"><li>' + (smsAppt && result && result.texting ? "We\'re texting you a confirmation now, plus a reminder before your visit." : "Your time is held. Save this page or add it to your calendar below.") + "</li>" + '<li>Wear workout clothes. We\'ll start with your body composition scan.</li><li>Your consult is free.</li></ul>' +
             (function () {
               var id = result && /^\/manage\?t=[A-Za-z0-9_-]{20,40}$/.test(result.manage_url || "") ? result.manage_url.split("=")[1] : null;
               var h = id ? "/api/cal?b=" + id : icsHref();

@@ -12,17 +12,58 @@
  {
 const still=matchMedia('(prefers-reduced-motion:reduce)');let paused=still.matches,mode='panel';
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)};
-const seen=(el,fn,o)=>new IntersectionObserver(e=>fn(e[e.length-1].isIntersecting),o).observe(el);
-// Each picture runs its own loop, and only while it is on screen
-const film=(el,draw)=>{let on=false,raf=0;const tick=t=>{raf=0;draw(t/1000);if(on&&!still.matches&&!paused)raf=requestAnimationFrame(tick)};
- const go=()=>{if(!raf)raf=requestAnimationFrame(tick)};seen(el,v=>{on=v;if(v)go()},{rootMargin:'80px'});still.addEventListener('change',go);redraw.push(go);return go};
-const redraw=[];
-const size=(c,go)=>{const o={w:0,h:0,x:c.getContext('2d')};new ResizeObserver(()=>{const d=Math.min(devicePixelRatio||1,2);o.w=c.clientWidth;o.h=c.clientHeight;c.width=o.w*d;c.height=o.h*d;o.x.setTransform(d,0,0,d,0,0);go()}).observe(c);return o};
-
-
+// Keep the selected optical overlay and panel on the same clock.
+const panel=host.closest('.tech-scene'), visual=root.querySelector('.rl-stage');
+let visible=false, frame=0, lastTick=0, clock=0;
+const paintLayers=[],redraw=[schedule];
+function active(){return visible&&!document.hidden&&!panel?.hidden}
+function update(t){
+ frame=0;
+ if(!active()){lastTick=0;return}
+ if(lastTick&&!paused)clock+=Math.min(100,t-lastTick)*.001;
+ lastTick=t;
+ let moving=false;
+ for(const layer of paintLayers) {
+   if(layer.key && mode!==layer.key)continue;
+   if(layer.draw(clock)!==false)moving=true;
+ }
+ if(moving&&!paused)frame=requestAnimationFrame(update);
+ else lastTick=0;
+}
+function schedule(){
+ if(active()){
+   if(!frame)frame=requestAnimationFrame(update);
+ }else{
+   if(frame)cancelAnimationFrame(frame);
+   frame=lastTick=0;
+ }
+}
+new IntersectionObserver(entries=>{
+ visible=entries[entries.length-1].isIntersecting;
+ schedule();
+}).observe(visual);
+document.addEventListener('visibilitychange',schedule);
+if(panel)new MutationObserver(schedule).observe(panel,{attributes:true,attributeFilter:['hidden']});
+still.addEventListener('change',()=>{paused=still.matches;sync();schedule()});
+const film=(el,draw)=>{
+ const key=el.id==='waves'?'waves':el.id==='radiance-field'?'radiance':null;
+ paintLayers.push({key,draw});
+ return schedule;
+};
+const size=(c,go)=>{
+ const o={w:0,h:0,x:c.getContext('2d')};
+ new ResizeObserver(()=>{
+   const d=Math.min(devicePixelRatio||1,2);
+   o.w=c.clientWidth;o.h=c.clientHeight;
+   if(!o.w||!o.h)return;
+   c.width=o.w*d;c.height=o.h*d;
+   o.x.setTransform(d,0,0,d,0,0);go();
+ }).observe(c);
+ return o;
+};
 for(const stage of root.querySelectorAll('.rl-stage')){
 const count=false,cv=stage.querySelector('canvas'),pic=stage.querySelector('img'),head=stage.querySelector('h1,h2');
-let P=0,rad=0,play=false,room=0,lit=0,dpr=1,W=1,H=1,t0=0,top=0,paint=null,last=0;
+let P=0,rad=0,play=false,room=0,lit=0,dpr=1,W=0,H=0,t0=null,paint=null,last=0,shown=false;
 const gl=cv.getContext('webgl',{antialias:false,preserveDrawingBuffer:true});
 if(gl){
  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.log(gl.getShaderInfoLog(o));return o},p=gl.createProgram();
@@ -98,7 +139,7 @@ if(gl){
   const b=document.createElement('canvas'),x=b.getContext('2d');b.width=64;b.height=64;x.fillStyle='#000';x.fillRect(0,0,64,64);
   let tiny=document.createElement('canvas');tiny.width=6;tiny.height=8;tiny.getContext('2d').drawImage(im,200,60,600,1290,0,0,6,8);
   x.imageSmoothingQuality='high';x.filter='blur(5px)';x.drawImage(tiny,17,12,30,40);x.filter='none';tex(1,b);
-  gl.uniform1i(U.s,0);gl.uniform1i(U.g,1);cv.style.opacity=1;if(pic)pic.style.visibility='hidden';
+  gl.uniform1i(U.s,0);gl.uniform1i(U.g,1);
   paint=T=>{
    const wide=true,z=ss(0,.47,P),S0=Math.min(W*1.35,H*1.12)*(1.04+.055*Math.sin(T*.65)+rad*.06),S1=H*7,S=S0*Math.pow(S1/S0,z);
    const A0=[W*(.65-.27*rad),H*.51],C=[W*.5,H*.48];
@@ -113,31 +154,38 @@ if(gl){
 }else cv.style.display='none';
 // Plays by the clock. Scrolling and touch never drive it.
 const go=film(stage,T=>{
+ if(!W||!H||!paint)return false;
  const dt=Math.min(.1,T-last);last=T;
- if(still.matches||paused){P=mode==='waves'?1:0;rad=mode==='radiance'?1:0;lit=1;room=0}
- else{if(!t0)t0=T;lit=clamp((T-t0+.32)/1.15);P+=clamp((mode==='waves'?1:0)-P,-dt*.7,dt*.7);rad+=( (mode==='radiance'?1:0)-rad)*Math.min(1,dt*4.2);room=0}
- if(paint)paint(still.matches?6:T-t0);
+ if(paused){P=mode==='waves'?1:0;rad=mode==='radiance'?1:0;lit=1;room=0}
+ else{if(t0===null)t0=T;lit=clamp((T-t0+.32)/1.15);P+=clamp((mode==='waves'?1:0)-P,-dt*.7,dt*.7);rad+=( (mode==='radiance'?1:0)-rad)*Math.min(1,dt*4.2);room=0}
+ paint(paused?6:T-t0);
+ if(!shown){shown=true;cv.style.opacity=1;if(pic)pic.style.visibility='hidden'}
 });
 
-new ResizeObserver(()=>{dpr=Math.min(devicePixelRatio||1,1.5);W=stage.clientWidth;H=stage.clientHeight;top=head.getBoundingClientRect().top-stage.getBoundingClientRect().top;cv.width=W*dpr;cv.height=H*dpr;go()}).observe(stage);
-document.fonts.ready.then(()=>{top=head.getBoundingClientRect().top-stage.getBoundingClientRect().top;go()});
+new ResizeObserver(()=>{
+ W=stage.clientWidth;H=stage.clientHeight;
+ if(!W||!H)return;
+ dpr=Math.min(devicePixelRatio||1,1.5);
+ cv.width=W*dpr;cv.height=H*dpr;
+ go();
+}).observe(stage);
 }
 
 
 // Eight waves adapted from the existing Fig Performance red-light experience.
 const wcv=root.getElementById('waves');let waveSize,waveTime=0;const waveGo=film(wcv,T=>{
- if(!waveSize||!waveSize.w||mode!=='waves')return;const {x,w,h}=waveSize;if(!paused)waveTime=T;
+ if(!waveSize||!waveSize.w||!waveSize.h)return false;const {x,w,h}=waveSize;if(!paused)waveTime=T;
  x.clearRect(0,0,w,h);const gap=h/8,cs=['#6499ff','#a47bff','#ff64b7','#ff9b63','#ff6550','#ff3c45','#c92d37','#b6aabc'];
  for(let i=0;i<8;i++){const Y=gap*(i+.5),L=Math.max(22,w*.068)*Math.pow(1.34,i),A=gap*.27;
  x.lineCap='round';x.strokeStyle='#ffffff0d';x.lineWidth=1;x.setLineDash([2,5]);x.beginPath();x.moveTo(0,Y);x.lineTo(w,Y);x.stroke();
  x.strokeStyle=cs[i];x.shadowColor=cs[i];x.shadowBlur=i===7?0:13;x.lineWidth=i===7?1.8:2.2;x.setLineDash(i===7?[3,8]:[]);x.beginPath();
- for(let X=0;X<=w;X+=2){const y=Y+A*Math.sin(X/L*Math.PI*2-(still.matches?0:waveTime*1.9));X?x.lineTo(X,y):x.moveTo(X,y)}x.stroke();x.shadowBlur=0;
+ for(let X=0;X<=w;X+=2){const y=Y+A*Math.sin(X/L*Math.PI*2-(waveTime*1.9));X?x.lineTo(X,y):x.moveTo(X,y)}x.stroke();x.shadowBlur=0;
  }x.setLineDash([]);
 });waveSize=size(wcv,waveGo);
 const rc=root.getElementById('radiance-field');let rs,rt=0,phaseStart=0;
 const optical=film(rc,T=>{
- if(!rs||!rs.w||mode!=='radiance')return;const {x,w,h}=rs;
- if(!paused&&!still.matches)rt=T;const t=still.matches?2:rt;const cx=w*.38,cy=h*.52,wide=w/h>1.15,scale=Math.min(w,h);
+ if(!rs||!rs.w||!rs.h)return false;const {x,w,h}=rs;
+ if(!paused)rt=T;const t=paused&&!rt?2:rt;const cx=w*.38,cy=h*.52,wide=w/h>1.15,scale=Math.min(w,h);
  x.clearRect(0,0,w,h);x.save();x.globalCompositeOperation='screen';
  // A luminous cone from the panel toward the camera. Subtle, depth-graded.
  const fill=x.createLinearGradient(cx,cy,w,cy);fill.addColorStop(0,'rgba(255,30,15,.10)');fill.addColorStop(.33,'rgba(255,28,19,.12)');fill.addColorStop(1,'rgba(255,32,16,0)');
