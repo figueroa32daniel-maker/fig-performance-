@@ -4,64 +4,10 @@ Fig facts only from the live site, MEMORY.md and _build/README.md. Built with bu
 
 CTA = '<p><a class="btn btn-primary" href="/#consult">Book a free consultation</a> or call or text <a href="tel:+17143967178">(714) 396-7178</a>.</p>'
 
+from local_choices import regional
+
 ARTICLES = [
-    {
-        "slug": "best-personal-trainers-placentia-yorba-linda-brea",
-        "meta_title": "Best Personal Trainers in Placentia, Yorba Linda & Brea",
-        "meta_desc": "An honest comparison of eight personal training options near Placentia, Yorba Linda and Brea: format, published prices and who each one fits.",
-        "h1": "Best Personal Trainers in Placentia, Yorba Linda and Brea: An Honest Comparison",
-        "kicker": "Local comparison",
-        "summary": "Eight personal training options near Placentia, Yorba Linda and Brea compared by format, published price and who each one fits.",
-        "capsule": "There is no single best personal trainer in North Orange County. The right one depends on how much coaching you want, how long you want to train and what you can spend. I own Fig Performance in Placentia, so I'm biased. To keep this fair I only used what each business publishes on its own website.",
-        "toc": [("how", "How I compared them"), ("table", "The comparison"), ("fig", "Fig Performance"), ("nolimit", "No Limit Personal Training"), ("grit", "American Grit"), ("smartfit", "The Smart Fit Method"), ("tribe", "Tribe Fitness"), ("others", "Z FIT, Lifting Standards and Train With Dave"), ("pick", "How to pick")],
-        "table_before": "fig",
-        "table": {
-            "caption": "Personal training options near Placentia, Yorba Linda and Brea (checked December 21, 2026 unless noted)",
-            "head": ["", "City", "Format", "Published price"],
-            "rows": [
-                ["Fig Performance", "Placentia", "One-on-one, or semi-private with up to 3 people, 50 minutes", "$60 to $90 a session one-on-one; semi-private $180 to $345 a month"],
-                ["No Limit Personal Training", "Placentia", "Semi-private, up to 4 clients per coach", "From $300 every 4 weeks for one session a week on a 12-month plan"],
-                ["American Grit Training Facility", "Placentia", "One-on-one, 60 minutes; group classes of up to 8", "$85 single session; $320 a month for one session a week"],
-                ["The Smart Fit Method", "Yorba Linda", "Technology-assisted 20-minute workouts", "$349 and $469 a month (checked December 17, 2026)"],
-                ["Z FIT", "Brea", "One-on-one and semi-private or group", "Not listed on the homepage"],
-                ["Lifting Standards", "Placentia", "Private strength and boxing coaching", "Not listed; website being rebuilt"],
-                ["Train With Dave", "Orange", "Private training", "$60 to $80 a session (checked December 5, 2026)"],
-                ["Tribe Fitness", "Anaheim Hills", "Classes of 6 to 8, one-on-one, online coaching, 24-hour member access", "Not listed on their website"],
-            ],
-        },
-        "body": """
-<h2 id="how">How did I compare them?</h2>
-<p>I used three things you can check yourself: the training format, the session length and the price each business posts on its own site. I left out star ratings because they change weekly, and I left out results claims because I can't verify anyone else's. Prices change too, so confirm them before you sign anything. If a gym won't tell you the price until you're sitting in the office, that tells you something as well.</p>
-
-<h2 id="fig">Who is Fig Performance for?</h2>
-<p>This is my studio, at 1284 E. Yorba Linda Blvd in Placentia. I coach adults over 40 who want to get stronger and change their body composition without sharing a floor with 60 people. You can train <a href="/personal-training-placentia">one-on-one</a> or in a <a href="/semi-private-personal-training">semi-private group</a> of no more than three. Sessions are 50 minutes. Semi-private includes a weekly body composition scan, red light therapy and whole-body vibration. There's a 3-month minimum, no membership and no open gym. If you want to lift alone at 10 PM, I'm the wrong pick.</p>
-
-<h2 id="nolimit">Who is No Limit Personal Training for?</h2>
-<p>No Limit is also in Placentia and runs semi-private sessions with up to four clients per coach. Their published plans start at $300 every four weeks for one session a week on a 12-month commitment, and the 6-month version starts at $320. They've been around a long time and their site says paid-in-full yearly clients get open gym access. If you want a longer commitment and gym access between sessions, they're worth a visit.</p>
-
-<h2 id="grit">Who is American Grit Training Facility for?</h2>
-<p>American Grit in Placentia posts its full price list, which I respect. One-on-one sessions run 60 minutes: $85 for a single session or $320 a month for one a week. They also run group classes of up to eight people starting at $100 a month for one class a week. If you like a class atmosphere, or you want to pay per session with no plan, look here.</p>
-
-<h2 id="smartfit">Who is The Smart Fit Method for?</h2>
-<p>Smart Fit in Yorba Linda is a different model. Their workouts are about 20 minutes on computer-controlled machines, with a longevity focus. Their published monthly prices were $349 and $469 when I checked on December 17, 2026. They're open Sundays, which I'm not. If time is your biggest limit and you like data-driven equipment, try their free workout. I wrote a longer <a href="/guides/20-minute-workouts-vs-50-minute-strength-training">comparison of 20-minute and 50-minute training</a>.</p>
-
-<h2 id="tribe">Who is Tribe Fitness for?</h2>
-<p>Tribe is at 5741 E La Palma Ave in Anaheim Hills. Their site lists classes capped at 6 to 8 people, one-on-one coaching, online programs and 24-hour access for members, and they advertise your first two classes free. I didn't find prices on their site, so ask before you go. If you want group energy and a gym you can get into at odd hours, try them. I can't offer you a 2 AM deadlift, and I'm fine with that.</p>
-
-<h2 id="others">What about Z FIT, Lifting Standards and Train With Dave?</h2>
-<p>Z FIT is at 2800 E Imperial Hwy in Brea and offers one-on-one and semi-private or group training. I didn't find prices on their homepage, so ask. Lifting Standards is a private strength and boxing studio at 780 S Van Buren St in Placentia. Their website is being rebuilt, so call them. If boxing is what gets you in the door, they're the only one on this list teaching it. Train With Dave has several Orange County studios, and the closest to us is in Orange. Their Orange studio advertised private training at $60 to $80 a session when I checked on December 5, 2026.</p>
-
-<h2 id="pick">How do you pick?</h2>
-<p>Visit two of them. Ask the same questions at each: who writes my program, how many people share my coach, what happens if I need to pause, and what's the total cost for three months. Then pick the one you'll actually show up to. A perfect program you skip loses to a decent one you attend. My <a href="/gym-tour-questions-yorba-linda">gym tour checklist</a> has the full list of questions, and <a href="/pricing">our pricing</a> is posted if you want to compare before you call.</p>
-""" + CTA,
-        "faqs": [
-            ("Who is the best personal trainer in Placentia?", "It depends on the format you want. Fig Performance offers one-on-one and semi-private training with up to three people for adults over 40. No Limit Personal Training runs semi-private sessions with up to four clients per coach. American Grit offers 60-minute one-on-one sessions and group classes. Visit more than one and compare the total cost for three months."),
-            ("How much does a personal trainer cost near Yorba Linda and Brea?", "Published prices checked in December 2026 ranged from $60 to $90 a session for one-on-one training. Semi-private plans ranged from $180 a month at Fig Performance to $300 or more every four weeks elsewhere. The Smart Fit Method listed $349 and $469 a month. Always confirm current prices with the business."),
-            ("What is semi-private personal training?", "A coach trains a small group at once, and each person follows their own program. Group size varies by studio. At Fig Performance the limit is three people per session."),
-            ("Does Fig Performance have a location in Yorba Linda or Brea?", "No. The only Fig Performance studio is at 1284 E. Yorba Linda Blvd in Placentia. Clients drive in from Yorba Linda, Brea, Fullerton, Anaheim Hills and Villa Park."),
-            ("Should I try a free session before choosing a trainer?", "Yes. Most studios on this list offer a free consultation or intro session. Fig Performance offers a free 45-minute consultation that includes a body composition scan."),
-        ],
-    },
+    regional,
     {
         "slug": "20-minute-workouts-vs-50-minute-strength-training",
         "meta_title": "20-Minute Workouts vs 50-Minute Strength Training Over 40",

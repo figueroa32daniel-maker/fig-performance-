@@ -10,6 +10,7 @@ pricing = (SITE / "pricing.html").read_text()
 body_start = pricing.index('<a class="skip-link"')
 header = pricing[body_start: pricing.index("</header>") + len("</header>")]
 header = header.replace(' aria-current="page"', "").replace('          <li><a href="/#results">Results</a></li>\n', "")
+header = header.replace('/#services"', '/#get"').replace('/#coach"', '/daniel-figueroa"').replace('/#contact"', '/#consult"')
 footer = pricing[pricing.index("  <!-- ============ FOOTER ============ -->"):]
 
 TAKEAWAYS = {
