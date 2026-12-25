@@ -400,3 +400,5 @@ Read this at the start of every session, together with `_build/README.md` (how t
 
 - 2026-12-24: Dan clarified that training is coach-led. InBody tracks body composition. Added Smart Fit comparison and longevity guide with approved milestones for Jonathan, Teresa and Sam. Run _build/build_coaching_choice.py after city page rebuilds.
 - 2026-12-24: Updated existing Placentia/Yorba Linda/Brea regional guide without changing URL. Added Precision, No Limit and Train With Dave comparisons. Run python3 _build/local_choices.py for these four guides. Verify Precision listing name and rates before quoting. Coach-led training; scans measure progress.
+
+- 2026-12-24: Updated live Yorba Linda HTML with appointment details, three-month cost example, homepage gym and offer data and links from pricing and three guides. These pages are ahead of the original builders. Preserve the HTML changes when rebuilding.
