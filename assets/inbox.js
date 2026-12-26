@@ -447,11 +447,30 @@
       addP.addEventListener("click", function () { var n = Math.round(+num.value); if (n > 0) saveCount(counted ? { add: n } : { credits: n }); });
       cr.appendChild(num); cr.appendChild(addP);
       if (counted) { var stop = el("button", "ib-link", "Stop counting"); stop.type = "button"; stop.addEventListener("click", function () { saveCount({ credits: null }); }); cr.appendChild(stop); }
-      if (hasReviewLink && texting) {
+      var reviewed = el("button", "ib-link", c.reviewCompleted ? "Undo review completed" : "Mark review completed");
+      reviewed.type = "button";
+      reviewed.setAttribute("aria-label", (c.reviewCompleted ? "Undo review completed for " : "Mark review completed for ") + c.name);
+      if (c.reviewCompleted) {
+        cr.appendChild(el("span", "ib-tag", "Review completed"));
+        reviewed.title = "Recorded " + c.reviewCompleted.slice(0, 10);
+      }
+      reviewed.addEventListener("click", function () {
+        if (c.reviewCompleted && reviewed.getAttribute("data-sure") !== "1") {
+          reviewed.setAttribute("data-sure", "1"); reviewed.textContent = "Tap again to undo"; return;
+        }
+        reviewed.disabled = true;
+        api("POST", { action: "review_complete", phone: c.phone, completed: !c.reviewCompleted }).then(function (r) {
+          if (!handle(r)) return;
+          if (r.j.ok) renderClients(r.j.clients, texting);
+          else { reviewed.disabled = false; reviewed.textContent = "Could not save review status"; }
+        });
+      });
+      cr.appendChild(reviewed);
+      if (hasReviewLink && texting && !c.reviewCompleted) {
         var rv = el("button", "ib-link", c.reviewAsked ? "Review asked" : "Ask for a Google review"); rv.type = "button"; rv.disabled = !!c.reviewAsked;
         rv.addEventListener("click", function () {
           if (rv.getAttribute("data-sure") !== "1") { rv.setAttribute("data-sure", "1"); rv.textContent = "Tap again to send the review text"; return; }
-          rv.disabled = true; api("POST", { action: "review", phone: c.phone }).then(function (r) { if (r.j.ok) renderClients(r.j.clients, texting); else rv.textContent = r.j.error === "opted_out" ? "They replied STOP" : "Could not send"; });
+          rv.disabled = true; api("POST", { action: "review", phone: c.phone }).then(function (r) { if (r.j.ok) renderClients(r.j.clients, texting); else rv.textContent = r.j.error === "opted_out" ? "They replied STOP" : r.j.error === "review_completed" ? "Review completed" : "Could not send"; });
         });
         cr.appendChild(rv);
       }

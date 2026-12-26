@@ -402,3 +402,5 @@ Read this at the start of every session, together with `_build/README.md` (how t
 - 2026-12-24: Updated existing Placentia/Yorba Linda/Brea regional guide without changing URL. Added Precision, No Limit and Train With Dave comparisons. Run python3 _build/local_choices.py for these four guides. Verify Precision listing name and rates before quoting. Coach-led training; scans measure progress.
 
 - 2026-12-24: Updated live Yorba Linda HTML with appointment details, three-month cost example, homepage gym and offer data and links from pricing and three guides. These pages are ahead of the original builders. Preserve the HTML changes when rebuilding.
+
+- 2026-12-26: Added a permanent review-completed status in staff inbox Clients, independent of the request history. Completed clients cannot receive the configured Google review link through the inbox or the review request button; staff can correct an erroneous completion.

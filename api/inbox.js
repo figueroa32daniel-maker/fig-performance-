@@ -61,6 +61,14 @@ function sameSite(req) {                       // block other websites from post
   if (!o) return true;
   try { return new URL(o).host === (req.headers["x-forwarded-host"] || req.headers.host); } catch (e) { return false; }
 }
+// Completion is independent of request history and client schedule edits.
+const reviewKey = phone => "review:completed:" + phone;
+async function clientsWithReviews() {
+  const clients = await db.clients();
+  if (!clients.length) return clients;
+  const dates = await db.cmd("MGET", ...clients.map(c => reviewKey(c.phone)));
+  return clients.map((c, i) => ({ ...c, reviewCompleted: dates[i] || null }));
+}
 async function body(req) {
   if (req.body && typeof req.body === "object") return req.body;
   const chunks = []; let size = 0;
@@ -240,7 +248,12 @@ module.exports = async function handler(req, res) {
         const to = sms.usPhone(b.to), text = String(b.body || "").trim();
         if (!to) return send(res, 400, { error: "phone" });
         if (!text || text.length > 1200) return send(res, 400, { error: "body" });
-        if (db.configured()) { const l = await db.getLead(to); if (l && l.optedOut) return send(res, 409, { error: "opted_out" }); }
+        if (db.configured()) {
+          const l = await db.getLead(to);
+          if (l && l.optedOut) return send(res, 409, { error: "opted_out" });
+          const reviewLink = (await db.settings()).review.link;
+          if (reviewLink && text.includes(reviewLink) && await db.cmd("GET", reviewKey(to))) return send(res, 409, { error: "review_completed" });
+        }
         const m = await sms.sendText(to, text);
         if (m && db.configured()) await ai.note(to, "d", text);          // the assistant stays quiet while Dan is in the conversation
         return m ? send(res, 200, { ok: true }) : send(res, 502, { error: "send_failed" });
@@ -277,7 +290,7 @@ module.exports = async function handler(req, res) {
         }
         await db.saveClients(list);
         if (!b.remove) await db.ensureFixed(3);
-        return send(res, 200, { ok: true, clients: await db.clients() });
+        return send(res, 200, { ok: true, clients: await clientsWithReviews() });
       }
       if (b.action === "session") {
         const phone = sms.usPhone(b.phone), c = (await db.clients()).find(x => x.phone === phone);
@@ -289,17 +302,26 @@ module.exports = async function handler(req, res) {
         return rec ? send(res, 200, { ok: true, session: rec }) : send(res, 409, { error: "taken" });
       }
       if (b.action === "session_remove") return send(res, 200, { ok: await db.removeSession(b.id, b.charge === true) });
+      if (b.action === "review_complete") {
+        const phone = sms.usPhone(b.phone);
+        if (!phone || !(await db.clients()).some(c => c.phone === phone)) return send(res, 400, { error: "client" });
+        if (b.completed === true) await db.cmd("SET", reviewKey(phone), new Date().toISOString(), "NX");
+        else if (b.completed === false) await db.cmd("DEL", reviewKey(phone));
+        else return send(res, 400, { error: "completed" });
+        return send(res, 200, { ok: true, clients: await clientsWithReviews() });
+      }
       if (b.action === "review") {                         // one Google review request, only when Dan presses the button
         if (!sms.configured()) return send(res, 503, { error: "not_configured", need: "TWILIO" });
         const phone = sms.usPhone(b.phone), list = await db.clients(), c = list.find(x => x.phone === phone), s = await db.settings();
         if (!c) return send(res, 400, { error: "client" });
+        if (await db.cmd("GET", reviewKey(phone))) return send(res, 409, { error: "review_completed" });
         if (!s.review.link) return send(res, 400, { error: "no_link" });
         const l = await db.getLead(phone); if (l && l.optedOut) return send(res, 409, { error: "opted_out" });
         if (c.reviewAsked && Date.now() - Date.parse(c.reviewAsked) < 180 * 864e5) return send(res, 409, { error: "already_asked" });
         const m = await sms.sendText(phone, s.review.text.replace(/\{first\}/g, sms.first(c.name)).replace(/\{link\}/g, s.review.link));
         if (!m) return send(res, 502, { error: "send_failed" });
         c.reviewAsked = new Date().toISOString(); await db.saveClients(list);
-        return send(res, 200, { ok: true, clients: await db.clients() });
+        return send(res, 200, { ok: true, clients: await clientsWithReviews() });
       }
       if (b.action === "need_done") return send(res, 200, { ok: await db.resolveNeed(String(b.id || "")) });
       if (b.action === "assistant_try") {                  // Settings tab: see what the assistant would say. Nothing is booked or sent.
@@ -338,7 +360,7 @@ module.exports = async function handler(req, res) {
         if (!db.configured()) return send(res, 503, { error: "not_configured", need: "DATABASE" });
         const want = /^\d{4}-\d{2}-\d{2}$/.test(q.get("start") || "") ? new Date(q.get("start") + "T20:00:00Z") : new Date();
         const ws = db.weekStart(want), from = ws.getTime(), to = from + 7 * 864e5 - 1;
-        const [ses, bks, cl] = await Promise.all([db.sessionsBetween(from, to), db.bookingsBetween(from, to), db.clients()]);
+        const [ses, bks, cl] = await Promise.all([db.sessionsBetween(from, to), db.bookingsBetween(from, to), clientsWithReviews()]);
         // How many sessions each client has on the calendar this month (done and still to come).
         const ym = db.dateKey(new Date()).slice(0, 7), m0 = db.zonedToUtc(ym + "-01", "00:00").getTime(), month = {};
         (await db.sessionsBetween(m0, m0 + 32 * 864e5)).forEach(x => { if (db.dateKey(new Date(x.start)).slice(0, 7) === ym) month[x.phone] = (month[x.phone] || 0) + 1; });
