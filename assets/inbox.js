@@ -55,6 +55,29 @@
     return true;
   }
 
+  function addAttendanceControl(row, session, reload) {
+    if (session.completedAt) {
+      row.appendChild(el("span", "ib-tag", "Training completed"));
+      return;
+    }
+    if (Date.parse(session.start) + 60 * 60000 > Date.now()) return;
+    var done = el("button", "ib-link", "Mark training completed");
+    done.type = "button";
+    done.setAttribute("aria-label", "Mark training completed for " + session.name + " at " + pacTime.format(new Date(session.start)));
+    done.addEventListener("click", function () {
+      if (done.getAttribute("data-sure") !== "1") {
+        done.setAttribute("data-sure", "1"); done.textContent = "Confirm attended"; return;
+      }
+      done.disabled = true;
+      api("POST", { action: "session_complete", id: session.id }).then(function (r) {
+        if (!handle(r)) return;
+        if (r.j.ok) reload();
+        else { done.disabled = false; done.textContent = "Could not mark completed"; }
+      });
+    });
+    row.appendChild(done);
+  }
+
   /* ----- Today: what needs Dan, today's schedule, what the assistant did ----- */
   var pacTime = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", hour: "numeric", minute: "2-digit" });
   var pacDay = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", weekday: "short", month: "short", day: "numeric" });
@@ -110,6 +133,7 @@
         li.appendChild(tag);
         if (x.kind === "consult") li.appendChild(el("span", "td-conf" + (x.confirmed ? " ok" : ""), x.confirmed ? "Confirmed" : "Not confirmed yet"));
         else if (x.by === "assistant") li.appendChild(el("span", "td-conf ok", "Booked by assistant"));
+        if (x.kind === "session") addAttendanceControl(li, x, loadToday);
         li.appendChild(textBtn(x.phone, "Text"));
         return li;
       }
@@ -349,7 +373,7 @@
       for (var i = 0; i < 7; i++) { var k = addDays(weekOf, i), od = el("option", "", dayLabel(k, true)); od.value = k; if (k === keep) od.selected = true; ds.appendChild(od); }
       var hs = $("ib-ses-hour"); if (!hs.options.length) for (var h = 4; h <= 21; h++) { var oh = el("option", "", hourLabel(h)); oh.value = h; hs.appendChild(oh); }
       var box = $("ib-wk-days"); box.textContent = "";
-      var items = r.j.sessions.map(function (s) { return { kind: "session", id: s.id, name: s.name, phone: s.phone, start: s.start, fixed: s.fixed, by: s.by }; })
+      var items = r.j.sessions.map(function (s) { return { kind: "session", id: s.id, name: s.name, phone: s.phone, start: s.start, fixed: s.fixed, by: s.by, counted: s.counted, completedAt: s.completedAt }; })
         .concat(r.j.consults.map(function (c) { return { kind: "consult", name: c.name, phone: c.phone, start: c.start, confirmed: c.confirmed, status: c.status }; }));
       for (var d = 0; d < 7; d++) {
         var key = addDays(weekOf, d), todays = items.filter(function (x) { return pacKey.format(new Date(x.start)) === key; }).sort(function (a, b) { return Date.parse(a.start) - Date.parse(b.start); });
@@ -363,6 +387,7 @@
           if (x.kind === "session" && x.by === "assistant") row.appendChild(el("span", "ib-tag", "Booked by assistant"));
           if (x.kind === "consult") row.appendChild(el("span", "ib-tag", x.status === "booked" ? (x.confirmed ? "Confirmed" : "Not confirmed yet") : (STATUS[x.status] || x.status)));
           else {
+            addAttendanceControl(row, x, loadWeek);
             var rm = el("button", "ib-link", "Remove"); rm.type = "button";
             rm.addEventListener("click", function () { rm.disabled = true; api("POST", { action: "session_remove", id: x.id }).then(loadWeek); });
             row.appendChild(rm);

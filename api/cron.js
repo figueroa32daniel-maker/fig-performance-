@@ -14,6 +14,7 @@ const ai = require("./_ai.js");
 const health = require("./health.js");
 const bland = require("./_bland.js");
 const vera = require("./_vera.js");
+const reviews = require("./_review.js");
 
 function done(res, code, body) { res.statusCode = code; res.setHeader("Content-Type", "application/json"); res.setHeader("Cache-Control", "no-store"); res.end(JSON.stringify(body)); }
 function eligible(lead) {
@@ -69,6 +70,7 @@ module.exports = async function handler(req, res) {
     if (!sms.configured()) return done(res, 200, { ok: true, skipped: "texting not set up" });
     if (sms.quietHours()) return done(res, 200, { ok: true, skipped: "quiet hours" });
     const s = await db.settings(), now = Date.now();
+    try { await reviews.run(s, now); } catch (e) { console.error("first-session review processing failed", e && e.message); }
     let sent = 0;
     for (const phone of await db.dueFollowups(now)) {
       // Claim it first (remove from the due list) so a second run can never send the same text twice.

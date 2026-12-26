@@ -24,6 +24,7 @@ const sms = require("./_sms.js");
 const db = require("./_db.js");
 const ai = require("./_ai.js");
 const bots = require("./_bots.js");
+const reviews = require("./_review.js");
 
 const COOKIE = "__Host-fig_inbox";
 const DAYS = 30;
@@ -62,12 +63,13 @@ function sameSite(req) {                       // block other websites from post
   try { return new URL(o).host === (req.headers["x-forwarded-host"] || req.headers.host); } catch (e) { return false; }
 }
 // Completion is independent of request history and client schedule edits.
-const reviewKey = phone => "review:completed:" + phone;
+const reviewKey = reviews.completedKey;
 async function clientsWithReviews() {
   const clients = await db.clients();
   if (!clients.length) return clients;
   const dates = await db.cmd("MGET", ...clients.map(c => reviewKey(c.phone)));
-  return clients.map((c, i) => ({ ...c, reviewCompleted: dates[i] || null }));
+  const asks = await db.cmd("MGET", ...clients.map(c => reviews.requestedKey(c.phone)));
+  return clients.map((c, i) => ({ ...c, reviewCompleted: dates[i] || null, reviewAsked: c.reviewAsked || asks[i] || null }));
 }
 async function body(req) {
   if (req.body && typeof req.body === "object") return req.body;
@@ -255,7 +257,11 @@ module.exports = async function handler(req, res) {
           if (reviewLink && text.includes(reviewLink) && await db.cmd("GET", reviewKey(to))) return send(res, 409, { error: "review_completed" });
         }
         const m = await sms.sendText(to, text);
-        if (m && db.configured()) await ai.note(to, "d", text);          // the assistant stays quiet while Dan is in the conversation
+        if (m && db.configured()) {
+          const link = (await db.settings()).review.link;
+          if (link && text.includes(link)) await db.cmd("SET", reviews.requestedKey(to), new Date().toISOString(), "NX");
+          await ai.note(to, "d", text);
+        }          // the assistant stays quiet while Dan is in the conversation
         return m ? send(res, 200, { ok: true }) : send(res, 502, { error: "send_failed" });
       }
       if (b.action === "cancel") {
@@ -282,6 +288,7 @@ module.exports = async function handler(req, res) {
             .map(f => ({ dow: f.dow, hour: +f.hour })).slice(0, 14);
           const old = (await db.clients()).find(c => c.phone === phone) || {};
           const next = Object.assign({}, old, { phone, name, note: String(b.note || "").replace(/[<>]/g, "").trim().slice(0, 200), fixed });
+          if (!old.phone) next.joinedAt = new Date().toISOString();
           // Sessions left: a number starts or corrects the count, "" or null stops counting, add: N tops it up.
           if (b.credits === null || b.credits === "") delete next.credits;
           else if (b.credits !== undefined && Number.isFinite(+b.credits)) next.credits = Math.max(-50, Math.min(500, Math.round(+b.credits)));
@@ -301,6 +308,13 @@ module.exports = async function handler(req, res) {
         const rec = await db.addSession(c, at.toISOString().replace(".000Z", "Z"));
         return rec ? send(res, 200, { ok: true, session: rec }) : send(res, 409, { error: "taken" });
       }
+      if (b.action === "session_complete") {
+        const client = await reviews.markSession(b.id);
+        if (!client) return send(res, 400, { error: "session_not_finished" });
+        try { await reviews.sendFirst(client, await db.settings()); }
+        catch (e) { console.error("first-session review request failed", e && e.message); }
+        return send(res, 200, { ok: true });
+      }
       if (b.action === "session_remove") return send(res, 200, { ok: await db.removeSession(b.id, b.charge === true) });
       if (b.action === "review_complete") {
         const phone = sms.usPhone(b.phone);
@@ -317,7 +331,8 @@ module.exports = async function handler(req, res) {
         if (await db.cmd("GET", reviewKey(phone))) return send(res, 409, { error: "review_completed" });
         if (!s.review.link) return send(res, 400, { error: "no_link" });
         const l = await db.getLead(phone); if (l && l.optedOut) return send(res, 409, { error: "opted_out" });
-        if (c.reviewAsked && Date.now() - Date.parse(c.reviewAsked) < 180 * 864e5) return send(res, 409, { error: "already_asked" });
+        const previousRequest = await db.cmd("GET", reviews.requestedKey(phone));
+        if (previousRequest === "first-session-pending" || (previousRequest && Date.now() - Date.parse(previousRequest) < 180 * 864e5) || (c.reviewAsked && Date.now() - Date.parse(c.reviewAsked) < 180 * 864e5)) return send(res, 409, { error: "already_asked" });
         const m = await sms.sendText(phone, s.review.text.replace(/\{first\}/g, sms.first(c.name)).replace(/\{link\}/g, s.review.link));
         if (!m) return send(res, 502, { error: "send_failed" });
         c.reviewAsked = new Date().toISOString(); await db.saveClients(list);
@@ -360,12 +375,12 @@ module.exports = async function handler(req, res) {
         if (!db.configured()) return send(res, 503, { error: "not_configured", need: "DATABASE" });
         const want = /^\d{4}-\d{2}-\d{2}$/.test(q.get("start") || "") ? new Date(q.get("start") + "T20:00:00Z") : new Date();
         const ws = db.weekStart(want), from = ws.getTime(), to = from + 7 * 864e5 - 1;
-        const [ses, bks, cl] = await Promise.all([db.sessionsBetween(from, to), db.bookingsBetween(from, to), clientsWithReviews()]);
+        const [ses, bks, cl] = await Promise.all([db.sessionsBetween(from, to).then(reviews.attendance), db.bookingsBetween(from, to), clientsWithReviews()]);
         // How many sessions each client has on the calendar this month (done and still to come).
         const ym = db.dateKey(new Date()).slice(0, 7), m0 = db.zonedToUtc(ym + "-01", "00:00").getTime(), month = {};
         (await db.sessionsBetween(m0, m0 + 32 * 864e5)).forEach(x => { if (db.dateKey(new Date(x.start)).slice(0, 7) === ym) month[x.phone] = (month[x.phone] || 0) + 1; });
         return send(res, 200, { weekStart: db.dateKey(ws), clients: cl, texting: sms.configured(), month, reviewLink: !!(await db.settings()).review.link,
-          sessions: ses.map(s => ({ id: s.id, name: s.name, phone: s.phone, start: s.start, fixed: !!s.fixed, by: s.by || "", counted: !!s.counted })),
+          sessions: ses.map(s => ({ id: s.id, name: s.name, phone: s.phone, start: s.start, fixed: !!s.fixed, by: s.by || "", counted: !!s.counted, completedAt: s.completedAt })),
           consults: bks.filter(b => b.status !== "cancelled").map(b => ({ id: b.id, name: b.name, phone: b.phone, start: b.start, status: b.status, confirmed: !!b.confirmed })) });
       }
       if (q.get("view") === "bots") {
@@ -376,9 +391,9 @@ module.exports = async function handler(req, res) {
         if (!db.configured()) return send(res, 503, { error: "not_configured", need: "DATABASE" });
         const now = Date.now(), today = db.dateKey(new Date(now)), d0 = db.zonedToUtc(today, "00:00").getTime();
         let carrier = "unknown"; try { carrier = await db.carrierWatch(); } catch (e) { /* shown as unknown */ }
-        const [ses, bks, nd, act, st] = await Promise.all([db.sessionsBetween(d0, d0 + 864e5 - 1), db.bookingsBetween(d0, d0 + 2 * 864e5 - 1), db.needs(), db.activity(), db.settings()]);
+        const [ses, bks, nd, act, st] = await Promise.all([db.sessionsBetween(d0, d0 + 864e5 - 1).then(reviews.attendance), db.bookingsBetween(d0, d0 + 2 * 864e5 - 1), db.needs(), db.activity(), db.settings()]);
         const tomorrowStart = d0 + 864e5;
-        const items = ses.map(x => ({ kind: "session", id: x.id, name: x.name, phone: x.phone, start: x.start, by: x.by || "" }))
+        const items = ses.map(x => ({ kind: "session", id: x.id, name: x.name, phone: x.phone, start: x.start, by: x.by || "", completedAt: x.completedAt }))
           .concat(bks.filter(b => b.status !== "cancelled" && Date.parse(b.start) < tomorrowStart).map(b => ({ kind: "consult", id: b.id, name: b.name, phone: b.phone, start: b.start, status: b.status, confirmed: !!b.confirmed })))
           .sort((a, b) => Date.parse(a.start) - Date.parse(b.start));
         const upcomingConsults = bks.filter(b => b.status === "booked" && Date.parse(b.start) >= tomorrowStart).map(b => ({ name: b.name, phone: b.phone, start: b.start, confirmed: !!b.confirmed }));
