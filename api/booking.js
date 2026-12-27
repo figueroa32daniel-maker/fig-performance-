@@ -132,7 +132,7 @@ async function manage(req, res, b) {
   if (b.action === "cancel") {
     const oldStart = rec.start;
     await db.cancelBooking(rec, "client");
-    if (sms.configured() && canText(lead)) { try { await sms.cancelScheduled(rec.phone); await sms.sendText(rec.phone, sms.cancelledText(rec.name, oldStart)); } catch (e) { /* booking is cancelled either way */ } }
+    if (sms.configured() && canText(lead)) { try { await sms.cancelScheduled(rec.phone); await sms.sendText(rec.phone, sms.consultRescheduleText(rec.name, oldStart)); } catch (e) { /* booking is cancelled either way */ } }
     await danHeadsUp(rec);
     await tellDanIf("Cancelled by client: " + rec.name + ", " + was.day + " " + was.time + ", " + sms.prettyPhone(rec.phone), oldStart);
     return send(res, 200, { ok: true, booking: pub(rec) });

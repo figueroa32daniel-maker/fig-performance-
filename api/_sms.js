@@ -145,6 +145,14 @@ function cancelledText(name, startIso) {
   return "Hi " + first(name) + ", your free consult at Fig Performance on " + w.day + " at " + w.time +
     " is cancelled. To pick a new time: figperformance.com/#consult or reply here. Reply STOP to opt out.";
 }
+function consultRescheduleText(name, startIso, now = new Date()) {
+  const w = when(startIso);
+  const month = +new Intl.DateTimeFormat("en-US", { timeZone: TZ, month: "numeric" }).format(now);
+  const day = +new Intl.DateTimeFormat("en-US", { timeZone: TZ, day: "numeric" }).format(now);
+  const choice = month === 12 && day >= 20 ? "the first or second week of January" : "next week or the week after";
+  return "Of course, " + first(name) + "! Your free consultation on " + w.day + " at " + w.time +
+    " is cancelled. Would " + choice + " be easier? We can always adjust if something comes up. Reply here or visit figperformance.com/#consult. - V.E.R.A., Fig Performance assistant. Reply STOP to opt out.";
+}
 function prettyPhone(p) { return String(p).replace(/^\+1(\d{3})(\d{3})(\d{4})$/, "($1) $2-$3"); }
 /* A heads-up to Dan's own phone. Never throws. */
 async function tellDan(text) {
@@ -229,4 +237,4 @@ function validTwilioSignature(req, params) {
 /* The private key in Dan's calendar-feed address. */
 function feedKey() { return secret("calendar-feed").toString("hex").slice(0, 40); }
 
-module.exports = { configured, twilio, usPhone, sendText, listMessages, recentlyTexted, cancelScheduled, confirmationText, scheduleReminders, validTwilioSignature, feedKey, secret, safeEqual, tooMany, clientIp, first, when, cancelledText, prettyPhone, tellDan, quietHours, scheduleDanReminders, cancelSids, carrierStatus, ADDRESS };
+module.exports = { configured, twilio, usPhone, sendText, listMessages, recentlyTexted, cancelScheduled, confirmationText, scheduleReminders, validTwilioSignature, feedKey, secret, safeEqual, tooMany, clientIp, first, when, cancelledText, consultRescheduleText, prettyPhone, tellDan, quietHours, scheduleDanReminders, cancelSids, carrierStatus, ADDRESS };
