@@ -406,3 +406,5 @@ Read this at the start of every session, together with `_build/README.md` (how t
 - 2026-12-26: Added a permanent review-completed status in staff inbox Clients, independent of the request history. Completed clients cannot receive the configured Google review link through the inbox or the review request button; staff can correct an erroneous completion.
 
 - 2026-12-26: First-session review automation uses explicit attendance confirmation after the training hour on Today or Week. Newly added clients only; existing review completion, previous requests, marketing consent and quiet hours are checked. The daily cron also processes eligible confirmations made outside texting hours.
+
+- 2026-12-27: Linked the consultation page and four buying guides (first month, January, semi-private cost, coaching formats) to the Yorba Linda page. Preserve section links on rebuild. Updated build_local and guides_content4b where matching sources exist.

@@ -63,7 +63,7 @@ fc_body = f"""<p class="legal-intro">Book a free consult with InBody scan at Fig
 </ul>
 
 <h2 id="who">Who it's for</h2>
-<p>Adults over 40 in Placentia, Yorba Linda, Brea, Fullerton, Anaheim Hills and Villa Park who want to lose fat, build muscle and get stronger, with a coach who measures progress instead of guessing.</p>
+<p>Adults over 40 in Placentia, Yorba Linda, Brea, Fullerton, Anaheim Hills and Villa Park who want to lose fat, build muscle and get stronger, with a coach who measures progress instead of guessing. See <a href="/personal-trainer-yorba-linda#visit">directions to our Placentia studio from Yorba Linda</a>.</p>
 
 <h2 id="expect">What to expect</h2>
 <ol>

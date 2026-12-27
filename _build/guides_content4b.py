@@ -72,7 +72,7 @@ ARTICLES = [
         },
         "body": """
 <h2 id="before">What happens before day one?</h2>
-<p>At Fig Performance it starts with a free 45-minute consultation. You get a body composition scan, I watch how you move and we talk about your schedule, your history and anything that hurts. Then I recommend a program: <a href="/personal-training-placentia">one-on-one</a> or <a href="/semi-private-personal-training">semi-private</a>, and how many days a week. You get the price in writing. Nobody chases you around the parking lot.</p>
+<p>At Fig Performance it starts with a free 45-minute consultation. You get a body composition scan, I watch how you move and we talk about your schedule, your history and anything that hurts. Then I recommend a program: <a href="/personal-training-placentia">one-on-one</a> or <a href="/semi-private-personal-training">semi-private</a>, and how many days a week. You get the price in writing. Nobody chases you around the parking lot. You can also <a href="/personal-trainer-yorba-linda#training">watch two coaching clips from our studio near Yorba Linda</a> to see how I cue a lift.</p>
 
 <h2 id="week1">What happens in week 1?</h2>
 <p>You learn. The first sessions cover the basic patterns: a squat, a hinge, a push, a pull and a carry. The weights are lighter than you expect, on purpose. I'm looking at how your joints handle each position before we load anything. You'll probably be sore for a day or two, even from light work, because it's new. That fades quickly. You'll also get your nutrition program this week, built around food you already eat.</p>
@@ -141,7 +141,7 @@ ARTICLES = [
 <p>A price that's only good if you sign today. A guaranteed number of pounds by a specific date. No assessment before the first workout. The same workout for everyone in the room. A coach who talks about themselves for the whole tour. One of these is a yellow flag. Two and I'd keep looking.</p>
 
 <h2 id="fig">How does Fig Performance answer these?</h2>
-<p>The table above has my answers. The short version: prices are posted, your exact one-on-one rate is given in writing at the free consultation, the minimum is three months and there's no initiation fee. The consultation is 45 minutes and includes a body composition scan and a recommended program. Take my <a href="/gym-tour-questions-yorba-linda">gym tour checklist</a> to every studio you visit, including mine.</p>
+<p>The table above has my answers. The short version: prices are posted, your exact one-on-one rate is given in writing at the free consultation, the minimum is three months and there's no initiation fee. The consultation is 45 minutes and includes a body composition scan and a recommended program. Take my <a href="/gym-tour-questions-yorba-linda">gym tour checklist</a> to every studio you visit, including mine. If you live in Yorba Linda, <a href="/personal-trainer-yorba-linda#pricing">check the three-month training cost</a> before you book a visit.</p>
 """ + CTA,
         "faqs": [
             ("What should I ask a personal trainer before signing up?", "Ask for the total price in writing, the minimum term, how to pause or cancel, whether missed sessions are billed, who writes your program, how many people share the coach and what certification the coach holds."),
