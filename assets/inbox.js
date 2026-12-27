@@ -371,7 +371,7 @@
       r.j.clients.forEach(function (c) { var o = el("option", "", c.name); o.value = c.phone; cs.appendChild(o); });
       var ds = $("ib-ses-day"), keep = ds.value; ds.textContent = "";
       for (var i = 0; i < 7; i++) { var k = addDays(weekOf, i), od = el("option", "", dayLabel(k, true)); od.value = k; if (k === keep) od.selected = true; ds.appendChild(od); }
-      var hs = $("ib-ses-hour"); if (!hs.options.length) for (var h = 4; h <= 21; h++) { var oh = el("option", "", hourLabel(h)); oh.value = h; hs.appendChild(oh); }
+      var hs = $("ib-ses-hour"); if (!hs.options.length) for (var h = 4; h <= 21; h += 0.5) { var oh = el("option", "", hourLabel(h)); oh.value = h; hs.appendChild(oh); }
       var box = $("ib-wk-days"); box.textContent = "";
       var items = r.j.sessions.map(function (s) { return { kind: "session", id: s.id, name: s.name, phone: s.phone, start: s.start, fixed: s.fixed, by: s.by, counted: s.counted, completedAt: s.completedAt }; })
         .concat(r.j.consults.map(function (c) { return { kind: "consult", name: c.name, phone: c.phone, start: c.start, confirmed: c.confirmed, status: c.status }; }));
@@ -456,7 +456,7 @@
       var ds = el("select", "ib-select"); ds.setAttribute("aria-label", "Day for " + c.name);
       DAYS.forEach(function (d) { var o = el("option", "", d[1]); o.value = d[0]; ds.appendChild(o); });
       var hs = el("select", "ib-select"); hs.setAttribute("aria-label", "Time for " + c.name);
-      for (var h = 4; h <= 21; h++) { var oh = el("option", "", hourLabel(h)); oh.value = h; hs.appendChild(oh); }
+      for (var h = 4; h <= 21; h += 0.5) { var oh = el("option", "", hourLabel(h)); oh.value = h; hs.appendChild(oh); }
       var add = el("button", "ib-btn ib-btn-light", "Add fixed time"); add.type = "button";
       add.addEventListener("click", function () {
         if (fixed.some(function (f) { return f.dow === ds.value && f.hour === +hs.value; })) return;
@@ -526,7 +526,7 @@
   var settings = null;
   // The calendar runs on 30-minute cells, so these offer the half hours too
   // (the gym closes at 8:30 PM). api/_db.js validates saved hours as :00 or :30.
-  function hourLabel(h, m) { return (h % 12 || 12) + ":" + (m ? "30" : "00") + " " + (h < 12 ? "AM" : "PM"); }
+  function hourLabel(h, m) { var whole = Math.floor(h); return (whole % 12 || 12) + ":" + (m || h % 1 ? "30" : "00") + " " + (whole < 12 ? "AM" : "PM"); }
   function hourSelect(val, from, to, withClosed) {
     var s = el("select", "ib-select");
     if (withClosed) { var c = el("option", "", "Closed"); c.value = ""; s.appendChild(c); }

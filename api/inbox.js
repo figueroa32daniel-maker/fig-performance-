@@ -284,7 +284,7 @@ module.exports = async function handler(req, res) {
         let list = (await db.clients()).filter(c => c.phone !== phone);
         if (!b.remove) {
           if (name.length < 2) return send(res, 400, { error: "name" });
-          const fixed = (Array.isArray(b.fixed) ? b.fixed : []).filter(f => db.DAYS.indexOf(f.dow) >= 0 && +f.hour >= 4 && +f.hour <= 21)
+          const fixed = (Array.isArray(b.fixed) ? b.fixed : []).filter(f => db.DAYS.indexOf(f.dow) >= 0 && db.validTrainingHour(+f.hour))
             .map(f => ({ dow: f.dow, hour: +f.hour })).slice(0, 14);
           const old = (await db.clients()).find(c => c.phone === phone) || {};
           const next = Object.assign({}, old, { phone, name, note: String(b.note || "").replace(/[<>]/g, "").trim().slice(0, 200), fixed });
@@ -302,8 +302,8 @@ module.exports = async function handler(req, res) {
       if (b.action === "session") {
         const phone = sms.usPhone(b.phone), c = (await db.clients()).find(x => x.phone === phone);
         if (!c) return send(res, 400, { error: "client" });
-        if (!/^\d{4}-\d{2}-\d{2}$/.test(String(b.date)) || !(+b.hour >= 4 && +b.hour <= 21)) return send(res, 400, { error: "time" });
-        const at = db.zonedToUtc(b.date, String(+b.hour).padStart(2, "0") + ":00");
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(String(b.date)) || !db.validTrainingHour(+b.hour)) return send(res, 400, { error: "time" });
+        const at = db.zonedToUtc(b.date, db.trainingTime(+b.hour));
         if (!at) return send(res, 400, { error: "time" });
         const rec = await db.addSession(c, at.toISOString().replace(".000Z", "Z"));
         return rec ? send(res, 200, { ok: true, session: rec }) : send(res, 409, { error: "taken" });
@@ -355,7 +355,7 @@ module.exports = async function handler(req, res) {
           const c = known.find(x => x.phone === s.phone); if (!c) { skipped++; continue; }
           const pp = db.pacificParts(new Date(s.start)), dayOffset = Math.round((Date.parse(db.dateKey(new Date(s.start)) + "T12:00:00Z") - Date.parse(db.dateKey(from) + "T12:00:00Z")) / 864e5);
           const date = db.dateKey(new Date(Date.parse(db.dateKey(to) + "T12:00:00Z") + dayOffset * 864e5));
-          const at = db.zonedToUtc(date, String(pp.hour).padStart(2, "0") + ":00");
+          const at = db.zonedToUtc(date, db.trainingTime(pp.hour + pp.minute / 60));
           if (at && at.getTime() > Date.now() && await db.addSession(c, at.toISOString().replace(".000Z", "Z"))) added++; else skipped++;
         }
         return send(res, 200, { ok: true, added, skipped });

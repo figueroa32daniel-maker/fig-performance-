@@ -230,7 +230,9 @@ async function bookingsBetween(fromMs, toMs) {
 /* ---------- training clients and their sessions ---------- */
 async function clients() { return ((await getJSON("clients")) || []).sort((a, b) => a.name.localeCompare(b.name)); }
 async function saveClients(list) { return setJSON("clients", list.slice(0, 400)); }
-function validHourStart(iso) { return /^\d{4}-\d{2}-\d{2}T\d{2}:00:00Z$/.test(String(iso)) && !isNaN(Date.parse(iso)); }
+function validTrainingHour(hour) { return typeof hour === "number" && hour >= 4 && hour <= 21 && Number.isInteger(hour * 2); }
+function trainingTime(hour) { return String(Math.floor(hour)).padStart(2, "0") + (hour % 1 ? ":30" : ":00"); }
+function validHourStart(iso) { return /^\d{4}-\d{2}-\d{2}T\d{2}:(00|30):00Z$/.test(String(iso)) && !isNaN(Date.parse(iso)); }
 /* Returns the session, or null when that hour is already taken (by a session or a consult). */
 async function addSession(c, startIso, fixed, by) {
   if (!validHourStart(startIso)) return null;
@@ -288,7 +290,7 @@ async function ensureFixed(weeksAhead) {
     for (let i = 0; i < (weeksAhead || 3) * 7; i++) {
       const day = dateKey(new Date(now + i * 864e5)), dow = pacificParts(new Date(day + "T20:00:00Z")).dow;
       for (const f of c.fixed.filter(x => x.dow === dow)) {
-        const at = zonedToUtc(day, String(f.hour).padStart(2, "0") + ":00");
+        const at = zonedToUtc(day, trainingTime(f.hour));
         if (!at || at.getTime() < now) continue;
         const startIso = iso(at.getTime());
         if (await cmd("GET", "skip:" + c.phone + ":" + startIso)) continue;
@@ -379,4 +381,4 @@ async function over(key, max, windowSec, failClosed) {
 module.exports = { TZ, over, carrierWatch, addNeed, needs, resolveNeed, logActivity, activity, DAYS, DEFAULTS, LEAD_STATUSES, configured, cmd, pipeline, getJSON, setJSON, settings, cleanSettings, dateKey, pacificParts, zonedToUtc,
   candidateSlots, openSlots, createBooking, getBooking, saveBooking, cancelBooking, moveBooking, bookingsBetween,
   getLead, saveLead, getLeads, scheduleFollowup, stopFollowups, dueFollowups,
-  clients, saveClients, addSession, removeSession, sessionsBetween, weekStart, validHourStart, ensureFixed, useCredit, tallySessions, cellsFor, CONSULT_MIN, SESSION_MIN };
+  clients, saveClients, addSession, removeSession, sessionsBetween, weekStart, validHourStart, validTrainingHour, trainingTime, ensureFixed, useCredit, tallySessions, cellsFor, CONSULT_MIN, SESSION_MIN };
