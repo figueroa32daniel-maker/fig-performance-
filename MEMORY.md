@@ -408,3 +408,6 @@ Read this at the start of every session, together with `_build/README.md` (how t
 - 2026-12-26: First-session review automation uses explicit attendance confirmation after the training hour on Today or Week. Newly added clients only; existing review completion, previous requests, marketing consent and quiet hours are checked. The daily cron also processes eligible confirmations made outside texting hours.
 
 - 2026-12-27: Linked the consultation page and four buying guides (first month, January, semi-private cost, coaching formats) to the Yorba Linda page. Preserve section links on rebuild. Updated build_local and guides_content4b where matching sources exist.
+
+## 2026-12-27 HERE Anaheim
+Keep the linked HERE Anaheim badge HC-261228-0004 in the homepage footer for ongoing free directory verification. The small SVG is hosted locally under assets/fp-home, with no external scripts. The requested listing destination is /personal-trainer-yorba-linda.
