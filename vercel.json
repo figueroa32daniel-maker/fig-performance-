@@ -157,7 +157,43 @@
     },
     {
       "path": "/api/schedule-report",
-      "schedule": "0 0,1,3,4,11,12,15,16,19,20 * * *"
+      "schedule": "0 0 * * *"
+    },
+    {
+      "path": "/api/schedule-report",
+      "schedule": "0 1 * * *"
+    },
+    {
+      "path": "/api/schedule-report",
+      "schedule": "0 3 * * *"
+    },
+    {
+      "path": "/api/schedule-report",
+      "schedule": "0 4 * * *"
+    },
+    {
+      "path": "/api/schedule-report",
+      "schedule": "0 11 * * *"
+    },
+    {
+      "path": "/api/schedule-report",
+      "schedule": "0 12 * * *"
+    },
+    {
+      "path": "/api/schedule-report",
+      "schedule": "0 15 * * *"
+    },
+    {
+      "path": "/api/schedule-report",
+      "schedule": "0 16 * * *"
+    },
+    {
+      "path": "/api/schedule-report",
+      "schedule": "0 19 * * *"
+    },
+    {
+      "path": "/api/schedule-report",
+      "schedule": "0 20 * * *"
     }
   ]
 }
