@@ -1,0 +1,46 @@
+/* Native selects can ignore vertical padding on mobile WebKit. */
+.ed #fig-cost-calculator select {
+  -webkit-appearance: none;
+  appearance: none;
+  min-height: 48px;
+  padding-right: 32px;
+  background-image: linear-gradient(45deg, transparent 47%, currentColor 48% 68%, transparent 69%),
+                    linear-gradient(-45deg, transparent 47%, currentColor 48% 68%, transparent 69%);
+  background-position: right 18px center, right 12px center;
+  background-size: 6px 7px;
+  background-repeat: no-repeat;
+}
+@media (forced-colors: active) {
+  .ed #fig-cost-calculator select { appearance: auto; background-image: none; }
+}
+/* The real text determines the width, even when a number gains a digit. */
+#semi-amount, #fig-cost-output { font-variant-numeric: tabular-nums; }
+.fig-money { position: relative; display: inline-block; white-space: nowrap; }
+.fig-money > span { font: inherit; letter-spacing: inherit; }
+.fig-roll { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .fig-money > span:first-child { animation: fig-show-value 260ms step-end; }
+  .fig-roll {
+    display: flex; position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+    animation: fig-hide-roll 260ms step-end both;
+  }
+  .fig-roll i { position: relative; font: inherit; }
+  .fig-roll i::after { content: attr(data-to); }
+  .fig-roll i[data-from]::before {
+    content: attr(data-from); position: absolute; inset: 0;
+  }
+  .fig-roll i[data-from]::before, .fig-roll i[data-from]::after {
+    display: block; animation: fig-digit 200ms cubic-bezier(.23,1,.32,1) both;
+  }
+  .fig-roll i[data-from]::before { animation-name: fig-digit-up; }
+  .fig-roll.down i[data-from]::after { animation-name: fig-digit-down-in; }
+  .fig-roll.down i[data-from]::before { animation-name: fig-digit-down-out; }
+  .fig-roll i[data-from]:nth-child(3)::before, .fig-roll i[data-from]:nth-child(3)::after { animation-delay: 30ms; }
+  .fig-roll i[data-from]:nth-child(n+4)::before, .fig-roll i[data-from]:nth-child(n+4)::after { animation-delay: 60ms; }
+}
+@keyframes fig-show-value { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fig-digit { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes fig-digit-up { from { transform: translateY(0); } to { transform: translateY(-100%); } }
+@keyframes fig-hide-roll { from { opacity: 1; } to { opacity: 0; } }
+@keyframes fig-digit-down-in { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+@keyframes fig-digit-down-out { from { transform: translateY(0); } to { transform: translateY(100%); } }

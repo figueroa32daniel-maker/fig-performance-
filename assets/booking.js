@@ -163,7 +163,7 @@
       "</details>" +
       '<p class="consent">By booking, you agree to our <a href="/privacy">Privacy Policy</a> and <a href="/terms#sms">Terms, including the text message terms</a>. We never sell or share your number or text opt-in with anyone for their marketing.</p>' +
       '<p class="form-status" role="alert" tabindex="-1"></p>' +
-      '<button class="btn btn-gold btn-lg btn-block" type="submit">' + (request ? "Request my free consult" : "Confirm my free consultation") + "</button>" +
+      '<button class="btn btn-gold btn-lg btn-block" type="submit" aria-live="polite" aria-atomic="true">' + (request ? "Request my free consult" : "Confirm my free consultation") + "</button>" +
       '<p class="bk-fine">Free &middot; No credit card &middot; ' + (request ? "Request only; no appointment reserved yet" : "Confirmed only when your booking succeeds") + "</p>" +
       "</form>" +
       '<p class="bk-talk">Prefer to talk? Call <a href="' + telHref() + '">' + esc(PHONE) + "</a> and we\'ll book it for you.</p>";
@@ -266,8 +266,24 @@
 
   function digits(v) { var d = String(v || "").replace(/\D/g, ""); if (d.length === 11 && d[0] === "1") d = d.slice(1); return d; }
 
+  // A pointer click has a nonzero detail. Keyboard and implicit submits keep
+  // instant feedback. The result always follows the server, never a timer.
+  var animateSubmit = false;
+  root.addEventListener("click", function (e) {
+    animateSubmit = e.detail > 0 && !!e.target.closest('button[type="submit"]');
+  });
+
+  function bookingIcon(state) {
+    var mark = state === "confirmed" ? '<path class="bk-tick" pathLength="1" d="M7 12l3.3 3.3L17 8.5"/>' :
+      state === "requested" ? '<path d="M12 6.5V12l4 2.5"/>' : "";
+    return '<svg class="bk-icon" aria-hidden="true" viewBox="0 0 24 24">' +
+      '<circle cx="12" cy="12" r="10" pathLength="100"/>' + mark + '</svg>';
+  }
+
   root.addEventListener("submit", function (e) {
     e.preventDefault();
+    var motion = animateSubmit;
+    animateSubmit = false;
     var form = e.target;
     var btn = form.querySelector('button[type="submit"]');
     var status = form.querySelector(".form-status");
@@ -285,7 +301,10 @@
     if (Date.now() - loadedAt < 2500) { status.className = "form-status err"; status.textContent = "Please check your details, then tap the button again."; loadedAt = 0; return; }
 
     measure("consult_form_submitted");
-    btn.disabled = true; var label = btn.textContent; btn.textContent = st.mode === "request" ? "Sending…" : "Booking…";
+    var label = btn.textContent;
+    btn.disabled = true;
+    btn.classList.toggle("bk-motion", motion);
+    btn.innerHTML = bookingIcon("waiting") + (st.mode === "request" ? "Sending…" : "Booking…");
     status.className = "form-status"; status.textContent = "";
 
     var marketing = !!(form.elements.marketing && form.elements.marketing.checked);
@@ -318,7 +337,7 @@
       } catch (e) {}
       // An attempted fallback request does not establish a confirmed booking.
       measure(booked ? "consult_booked" : "consult_request_attempted");
-      showDone(name, booked, result, smsAppt);
+      showDone(name, booked, result, smsAppt, motion);
     };
 
     if (st.mode === "request") return done(false);
@@ -333,7 +352,7 @@
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, j: j }; }); })
       .then(function (r) {
         if (r.status === 200 && r.j.ok) return done(true, r.j);
-        btn.disabled = false; btn.textContent = label;
+        btn.disabled = false; btn.textContent = label; btn.classList.remove("bk-motion");
         status.className = "form-status err";
         if (r.status === 409 && r.j.error === "already_booked") {
           status.textContent = "This number already has a consult booked. To change it, call or text " + PHONE + ".";
@@ -392,14 +411,14 @@
     } catch (e) {}
   }
 
-  function showDone(name, booked, result, smsAppt) {
+  function showDone(name, booked, result, smsAppt, motion) {
     st.mode = "done";
     var first = esc(name.split(" ")[0]);
     var when = booked ? esc(fmtLong.format(new Date(st.time))) + " at " + esc(fmtTime.format(new Date(st.time))) : "";
     root.setAttribute("data-state", "done");
     root.innerHTML =
-      '<div class="quiz-done">' +
-        '<div class="done-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div>' +
+      '<div class="quiz-done' + (motion ? ' bk-motion' : '') + '" data-outcome="' + (booked ? 'confirmed' : 'requested') + '">' +
+        '<div class="done-check" aria-hidden="true">' + bookingIcon(booked ? "confirmed" : "requested") + '</div>' +
         (booked
           ? '<h3 class="q-title" tabindex="-1">You\'re booked, ' + first + ".</h3><p><strong>" + when + "</strong> (Pacific)<br>Fig Performance &middot; 1284 E. Yorba Linda Blvd, Placentia</p>" +
             '<ul class="done-steps"><li>' + (smsAppt && result && result.texting ? "We\'re texting you a confirmation now, plus a reminder before your visit." : "Your time is held. Save this page or add it to your calendar below.") + "</li>" + '<li>Wear workout clothes. We\'ll start with your body composition scan.</li><li>Your consult is free.</li></ul>' +
@@ -413,7 +432,52 @@
           : '<h3 class="q-title" tabindex="-1">Consultation requested, ' + first + ".</h3><p>Your appointment is not booked yet. We\'ll follow up to confirm a time. Your consult is free.</p>" +
             '<p class="bk-fine">Can\'t wait? Call or text <a href="' + telHref() + '">' + esc(PHONE) + "</a>.</p>") +
       "</div>";
-    var h = root.querySelector(".q-title"); if (h) h.focus();
+    var h = root.querySelector(".q-title");
+    h.focus({ preventScroll: true });
+    // The form shrinks substantially on success. Keep the result in view
+    // below the fixed header, without a long scroll past the confirmation.
+    var finalTitle = h.textContent;
+    try {
+      var rect = root.getBoundingClientRect();
+      if (rect.top < 96 || rect.top > window.innerHeight - 180) {
+        root.scrollIntoView({ block: "start", behavior: "instant" });
+      }
+      if (booked && motion && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        morphBooking(h, finalTitle);
+      }
+    } catch (e) {
+      // A visual enhancement must never trigger the network-failure fallback.
+      h.textContent = finalTitle;
+    }
+  }
+
+  // Match the shared letters in Booking… and You're booked. Wrapped names
+  // keep their natural line breaks, with no animation or extra waiting.
+  function morphBooking(title, text) {
+    if (!title.animate || title.offsetHeight > parseFloat(getComputedStyle(title).lineHeight) * 1.5) return;
+    var start = text.indexOf("ook");
+    if (start < 0) return;
+    var prefix = document.createElement("span"), shared = document.createElement("span"), suffix = document.createElement("span");
+    prefix.textContent = text.slice(0, start);
+    shared.className = "bk-shared";
+    shared.textContent = "ook";
+    suffix.textContent = text.slice(start + 3);
+    var from = document.createElement("span");
+    from.className = "bk-from";
+    from.setAttribute("aria-hidden", "true");
+    from.innerHTML = "B<span>ook</span>ing…";
+    title.setAttribute("aria-label", text);
+    title.replaceChildren(prefix, shared, suffix, from);
+    var delta = from.firstElementChild.getBoundingClientRect().left - shared.getBoundingClientRect().left;
+    var style = getComputedStyle(title);
+    shared.animate([{ transform: "translateX(" + delta + "px)" }, { transform: "none" }],
+      { duration: 200, easing: style.getPropertyValue("--fp-shift").trim() || "ease-in-out" });
+    from.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 100, fill: "forwards" });
+    var fade = [{ opacity: 0 }, { opacity: 1 }];
+    var timing = { duration: 160, delay: 80, fill: "backwards" };
+    prefix.animate(fade, timing);
+    var finish = suffix.animate(fade, timing);
+    finish.onfinish = finish.oncancel = function () { title.textContent = text; };
   }
 
   /* ---------- Start ---------- */

@@ -1,7 +1,27 @@
 (function(){
 
 document.documentElement.classList.add('js');const $=(s,p=document)=>p.querySelector(s),$$=(s,p=document)=>Array.from(p.querySelectorAll(s)),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const nav=$('.nav'),menu=$('.menu');menu.addEventListener('click',()=>{let open=$('.navlinks').classList.toggle('open');menu.setAttribute('aria-expanded',open)});$$('.navlinks a').forEach(a=>a.addEventListener('click',()=>{$('.navlinks').classList.remove('open');menu.setAttribute('aria-expanded','false')}));
+const nav=$('.nav'),menu=$('.menu'),links=$('.navlinks');
+function setMenu(open){
+  links.classList.toggle('open',open);
+  menu.setAttribute('aria-expanded',String(open));
+  menu.setAttribute('aria-label',open?'Close menu':'Open menu');
+}
+menu.addEventListener('click',event=>{
+  const open=!links.classList.contains('open');
+  setMenu(open);
+  // The links precede the trigger in the tab order.
+  if(open && event.detail===0) links.querySelector('a').focus({preventScroll:true});
+});
+$$('.nav a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape' && links.classList.contains('open')){
+    setMenu(false);
+    menu.focus({preventScroll:true});
+  }
+});
+const mobileNav=matchMedia('(max-width: 700px)');
+mobileNav.addEventListener?.('change',()=>setMenu(false));
 const scenes=['Our private studio','One-on-one coaching','Your strength session'],shots=$$('.hero-shot'),marks=$$('.marker');let current=0,paused=reduced,timer;
 function showScene(i){current=(i+shots.length)%shots.length;shots.forEach((s,k)=>s.classList.toggle('current',k===current));marks.forEach((m,k)=>{m.classList.toggle('active',k===current);m.setAttribute('aria-pressed',k===current)});$('#shot-label').textContent=scenes[current]}
 function schedule(){clearInterval(timer);if(!paused)timer=setInterval(()=>showScene(current+1),6700)}
@@ -49,8 +69,6 @@ function stepShow(i){stepIndex=Math.max(0,Math.min(4,i));selectPhoto(stepIndex);
 $$('.call-request').forEach(b=>b.onclick=()=>$('#call-dialog').showModal());$$('dialog').forEach(d=>{$('.close',d).onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}})});
 if('IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('shown');io.unobserve(e.target)}}),{threshold:.11});$$('.reveal').forEach(e=>io.observe(e))}else $$('.reveal').forEach(e=>e.classList.add('shown'));
 let queued=false;function scrollDraw(){queued=false;const y=scrollY,doc=document.documentElement;doc.style.setProperty('--page',Math.min(100,y/Math.max(1,doc.scrollHeight-innerHeight)*100)+'%');nav.classList.toggle('scrolled',y>50);if(!reduced&&Date.now()>expOverride){const r=$('.experience').getBoundingClientRect(),span=r.height-innerHeight;if(span>10&&r.top<=0&&r.bottom>0)expShow(Math.max(0,Math.min(2,Math.floor((-r.top/span)*3))))}const navAs=$$('.navlinks a');navAs.forEach(a=>{const s=$(a.getAttribute('href'));a.classList.toggle('active',s.getBoundingClientRect().top<=innerHeight*.35&&s.getBoundingClientRect().bottom>innerHeight*.15)})}addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(scrollDraw)}},{passive:true});scrollDraw();
-// Select weekly frequency with the current, published semi-private rates.
-const monthlyRates={1:180,2:225,3:279,4:345};const pricePicks=$$('.price-pick');pricePicks.forEach(b=>b.addEventListener('click',()=>{const n=Number(b.dataset.count);pricePicks.forEach(x=>{let yes=x===b;x.classList.toggle('active',yes);x.setAttribute('aria-pressed',yes)});$('#semi-amount').textContent='$'+monthlyRates[n];$('#semi-detail').textContent=n+' coached '+(n===1?'session':'sessions')+' per week · 50 minutes per session'}));
 const studioRail=$('.studio-rail');function studioScroll(d){studioRail.scrollBy({left:d*($('.studio-tile',studioRail).offsetWidth+18),behavior:reduced?'auto':'smooth'})}$('.studio-prev').onclick=()=>studioScroll(-1);$('.studio-next').onclick=()=>studioScroll(1);
 function studioButtons(){let max=studioRail.scrollWidth-studioRail.clientWidth;$('.studio-prev').disabled=studioRail.scrollLeft<5;$('.studio-next').disabled=studioRail.scrollLeft>=max-5}studioRail.addEventListener('scroll',studioButtons,{passive:true});addEventListener('resize',studioButtons);studioButtons();
 

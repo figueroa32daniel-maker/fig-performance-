@@ -415,3 +415,5 @@ Keep the linked HERE Anaheim badge HC-261228-0004 in the homepage footer for ong
 - 2026-12-28: Preserve the two coaching VideoObject entries nested in Yorba Linda WebPage JSON-LD, video anchors and aria-describedby link to pull-up-transcript. Text matches the existing English captions. Keep live HTML ahead of the older city builder.
 
 - 2026-12-29: Owner alerts for incoming texts and missed calls show the saved client or lead name and phone number, including during manual conversations. Unrecognized numbers use "Unknown sender".
+
+- 2026-12-29: The homepage menu, FAQ icons and booking status now use short transitions. Only confirmed consultations receive a checkmark. Requests show a clock. The homepage frequency picker and /pricing calculator share assets/fig-cost-calculator.js and assets/price-motion.css. Keep both references and refresh their version hashes on edits.
