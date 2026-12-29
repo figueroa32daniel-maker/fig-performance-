@@ -11,7 +11,7 @@ from build_pages import page, pricing, BASE, SITE
 
 SLUG = "red-light-therapy-placentia"
 UPDATED = "2026-12-22"
-V = 1
+V = 2
 TITLE = "Red Light Therapy in Placentia, CA | Fig Performance"
 H1 = "Red light therapy in Placentia, with the evidence left in"
 DESC = "Red light therapy in Placentia with 8 wavelengths, included in every Fig Performance plan. See what trials found, what it costs and who should skip it."
@@ -66,6 +66,7 @@ out = re.sub(r"/assets/styles\.css\?v=\d+", styles, out)
 out = out.replace("</head>", f'''  <script type="application/ld+json">{json.dumps(webpage, ensure_ascii=False)}</script>
   <link rel="preload" href="/assets/fonts/big-shoulders-latin-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/redlight.css?v={V}">
+  <script src="/assets/wavelength.js?v={V}" defer></script>
   <script src="/assets/redlight.js?v={V}" defer></script>
 </head>''', 1)
 start, end = out.index('<main id="main">') + len('<main id="main">'), out.index("</main>")

@@ -209,7 +209,7 @@ dialog{color:var(--paper);background:var(--navy);border:1px solid var(--line);pa
 #tech-scan .scan-dots button{height:auto;min-height:44px;padding:9px 10px;white-space:normal;font:500 14px/1.3 Inter,sans-serif;background:#111925;border:1px solid #ffffff27;color:#d7dde5;transition:background .25s,border-color .25s}
 #tech-scan .scan-dots button:before{display:none}
 #tech-scan .scan-dots button[aria-pressed=true]{color:#ffbc66;background:#291d13;border-color:#ffad418c;box-shadow:inset 0 -2px #ffae42}
-#tech-scan .scan-dots button:hover{background:#1c2532}
+@media(hover:hover) and (pointer:fine){#tech-scan .scan-dots button:hover{background:#1c2532}}
 #tech-scan .scan-footer{gap:15px}
 #tech-scan .scan-annotation{pointer-events:none}
 #tech-scan .scan-annotation strong b{font-weight:500}
@@ -395,3 +395,57 @@ dialog{color:var(--paper);background:var(--navy);border:1px solid var(--line);pa
 @keyframes bk-close{from{stroke-dashoffset:28}to{stroke-dashoffset:0}}
 @keyframes bk-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes bk-appear{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+
+/* Each point is an illustrative reading. Leave the native range available to touch and keyboard. */
+#tech-scan .scan-info{grid-template-columns:minmax(0,1.3fr) minmax(265px,1fr)}
+#tech-scan .scan-segments{min-height:145px;align-content:center}
+#tech-scan .scan-dots{align-items:stretch}
+#tech-scan .scan-annotation.current{opacity:1}
+#tech-scan .scan-trend-row{font-size:12px;gap:6px;align-items:baseline;flex-wrap:wrap}
+#tech-scan #scan-reading{color:#ffbc66;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+#tech-scan .scan-plot{position:relative;margin-top:6px}
+#tech-scan .scan-marker{position:absolute;top:-6px;left:-6px;width:12px;height:12px;border-radius:50%;background:#ffad41;border:2px solid #fff2da;box-shadow:0 0 0 3px #ffad4133;pointer-events:none}
+#tech-scan #scan-sample{display:block;width:100%;height:44px;padding:0;margin:0;accent-color:#ffad41;cursor:pointer;background:transparent;touch-action:pan-y}
+#tech-scan #scan-sample:focus-visible{outline:2px solid #ffbc66;outline-offset:1px}
+#tech-scan #scan-note{display:block;margin-top:5px;color:#aab5c2;font-size:11px;line-height:1.35}
+@media(prefers-reduced-motion:no-preference){
+ #tech-scan:not(.scan-still) .scan-marker.moving{transition:transform 200ms var(--fp-ease-out)}
+}
+#tech-scan.scan-still .scan-annotation{transition:none}
+@media(max-width:700px){
+ #tech-scan .scan-info{grid-template-columns:1fr;gap:14px}
+ #tech-scan .scan-trend,#tech-scan .scan-segments{grid-row:1}
+ #tech-scan .scan-info [aria-live]{min-height:79px}
+ #tech-scan .scan-cinema{grid-template-rows:auto clamp(224px,39svh,330px) auto auto}
+ #tech-scan .scan-plot canvas{height:42px}
+ #tech-scan .scan-count{display:none}
+ .tech-visual.scan-mode{min-height:0}
+}
+
+/* Recovery tabs use a single indicator. Only the selected view occupies space. */
+.recovery-tabs{position:relative;grid-template-columns:repeat(3,minmax(0,1fr))}
+.recovery-tabs::after{content:"";position:absolute;bottom:0;left:0;height:3px;width:calc(100% / 3);background:var(--amber);pointer-events:none;transform:translateX(calc(var(--tab,0)*100%))}
+.tech-tab{min-height:44px;touch-action:manipulation}
+.tech-tab.active{box-shadow:none}
+.tech-visual,.tech-text{display:grid;position:relative;grid-template-columns:minmax(0,1fr)}
+.tech-scene,.tech-panel{grid-area:1/1;min-width:0}
+.tech-visual .tech-scene.leaving,.tech-visual #tech-scan.leaving,.tech-text .tech-panel.leaving{position:absolute;inset:0 0 auto;pointer-events:none;z-index:1}
+.tech-visual:has(.leaving),.tech-text:has(.leaving){overflow:clip}
+.tech-panel.leaving{align-self:center}
+
+/* Join the five question centers, including when a question wraps. */
+.step-buttons{position:relative;padding-left:20px;grid-auto-rows:1fr;--gap:7px;gap:var(--gap)}
+.step-buttons::before,.step-buttons::after{content:"";position:absolute;left:4px;inset-block:calc(10% - var(--gap)*.4);width:1px;background:var(--line);pointer-events:none}
+.step-buttons::after{background:var(--amber);transform-origin:top;transform:scaleY(var(--step,0))}
+.step-button{position:relative;min-height:44px;touch-action:manipulation}
+.step-button::before{content:"";position:absolute;z-index:1;top:50%;left:-17px;transform:translate(-50%,-50%);width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.step-button.passed::before,.step-button.active::before{background:var(--amber)}
+.step-button.active::before{box-shadow:0 0 0 4px color-mix(in srgb,var(--amber) 16%,transparent)}
+@media(prefers-reduced-motion:no-preference){
+ .recovery-tabs.switching::after{transition:transform 200ms var(--fp-ease-out)}
+ .step-buttons.stepping::after{transition:transform 180ms var(--fp-ease-out)}
+}
+@media(max-width:440px){
+ .step-button{padding:10px 9px}
+ .tech-tab{padding:10px 3px;line-height:1.3}
+}

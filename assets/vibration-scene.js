@@ -7,6 +7,7 @@
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   window.rig = { hz: 30, bent: true, redraw() {} };
   if (gl) {
+    rig.available = true;
     // ---- Skeleton: every joint as [bent pose, locked pose, share of shaking bent, share locked]
     const J = {
       heel: [[-.07, .245], [-.07, .245], 1, 1], ankle: [[0, .29], [0, .29], 1, 1], toe: [[.17, .235], [.17, .235], 1, 1],
@@ -88,7 +89,7 @@
       for (let j = 0; j < c; j++) { const a = (j + (i % 2) * .5) / c * 6.2832; solid([r * Math.cos(a) + .1, 0, r * Math.sin(a)], 4, r); } }
 
     const vs = `precision highp float;
-attribute vec3 p,q,n,m;attribute vec4 e;uniform float K,A,T,F,S;uniform vec3 eye,ink,sig,hot;uniform mat4 M;varying vec3 C;varying float O;
+attribute vec3 p,q,n,m;attribute vec4 e;uniform float K,A,T,F,S,waveY;uniform vec3 eye,ink,sig,hot;uniform mat4 M;varying vec3 C;varying float O;
 void main(){
  float kind=e.z,damp=clamp(1.-(F-25.)*.014,.6,1.);
  float lock=mix(e.y,e.y*damp,smoothstep(.1,1.,abs(e.x-e.y)*2.));
@@ -101,6 +102,8 @@ void main(){
   vec3 V=normalize(eye-P);float f=dot(N,V);
   if(kind<.5){float rim=pow(1.-max(f,0.),1.7);o=f<-.05?0.:.34+rim*.75;
    vec3 oil=.55+.45*cos(6.2832*(P.y*.62-T*.03+vec3(0.,.33,.62)));oil=mix(oil,oil*sig*1.25,step(sig.r,.5));C=mix(ink,oil,smoothstep(.2,.75,sh));C=mix(C,hot,smoothstep(.98,1.14,sh)*(1.-K));
+   float band=1.-smoothstep(.025,.24,abs(P.y-waveY));
+   C=mix(C,sig,band*(.16+.65*clamp(sh,0.,1.)));
    sz=1.2;}
   else if(kind<1.5){C=sig;o=.85;sz=1.5;}
   else if(kind<2.5){C=ink;o=.6;sz=1.;}
@@ -114,7 +117,7 @@ void main(){
     const arr = new Float32Array(data), stride = 64, count = arr.length / 16;
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW);
     [["p", 3, 0], ["q", 3, 12], ["n", 3, 24], ["m", 3, 36], ["e", 4, 48]].forEach(([k, size, off]) => { const l = gl.getAttribLocation(prog, k); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, size, gl.FLOAT, false, stride, off); });
-    const U = k => gl.getUniformLocation(prog, k), u = Object.fromEntries(["K", "A", "T", "F", "S", "eye", "M", "ink", "sig", "hot"].map(k => [k, U(k)]));
+    const U = k => gl.getUniformLocation(prog, k), u = Object.fromEntries(["K", "A", "T", "F", "S", "waveY", "eye", "M", "ink", "sig", "hot"].map(k => [k, U(k)]));
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); 
 
     let W = 0, H = 0, shift = 0, K = 1, T = 1.2, last = 0, visible = true;
@@ -130,16 +133,19 @@ void main(){
       gl.uniformMatrix4fv(u.M, false, M); gl.uniform3fv(u.eye, eye);
       const day = window.film && film.light; gl.clearColor(...(day ? [.925, .93, .935] : [.024, .025, .028]), 1);
       gl.uniform3fv(u.ink, day ? [.16, .17, .19] : [.52, .54, .58]); gl.uniform3fv(u.sig, day ? [.25, .2, .6] : [1, 1, 1]); gl.uniform3fv(u.hot, day ? [.78, .12, .02] : [1, .27, .12]);
+      // A single soft band travels up the existing points after a frequency change.
+      const wave = rig.waveStart == null ? -1 : (performance.now() - rig.waveStart) / 430;
+      gl.uniform1f(u.waveY, wave >= 0 && wave < 1 ? wave * 2.4 : -1);
       gl.uniform1f(u.K, K); gl.uniform1f(u.T, T); gl.uniform1f(u.F, rig.hz); gl.uniform1f(u.A, .02); gl.uniform1f(u.S, H * (canvas.width / W) / 88);
       gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.POINTS, 0, count);
     }
     function frame(t) {
       const d = Math.min(.05, (t - last) / 1000); last = t;
-      if (visible && !still.matches && !(window.film && film.paused)) { T += d * rig.hz * .4; K += ((rig.bent ? 1 : 0) - K) * Math.min(1, d * 6); draw(); }
+      if (visible && !still.matches && !(window.film && film.paused)) { T += d * rig.hz * .4; K += ((rig.bent ? 1 : 0) - K) * Math.min(1, d * 10); draw(); }
       requestAnimationFrame(frame);
     }
     if (window.film) film.watchers.push(draw);
-    rig.redraw = () => { if (still.matches || (window.film && film.paused)) { K = rig.bent ? 1 : 0; draw(); } };
+    rig.redraw = snap => { if (snap || still.matches || (window.film && film.paused)) { K = rig.bent ? 1 : 0; draw(); } };
     const seen = new IntersectionObserver(e => { visible = e[0].isIntersecting; }); seen.observe(canvas);
     const sized = new ResizeObserver(size); sized.observe(canvas);
     size(); requestAnimationFrame(frame);

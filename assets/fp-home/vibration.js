@@ -4,10 +4,10 @@
  const root=host.attachShadow({mode:"open"});
  const css=document.createElement("link");
  css.rel="stylesheet";
- css.href="/assets/fp-home/vibration.css?v=7f235dca18";
+ css.href="/assets/fp-home/vibration.css?v=5e502a07c8";
  css.onload=function(){
  const content=document.createElement("template");
- content.innerHTML="<div class=\"motion-lab\"><div class=\"visual vibe-bg\"><div class=\"fallback\" id=\"vibe-fallback\" hidden><p>Interactive animation is unavailable on this device. <a href=\"https://www.figperformance.com/vibration-therapy-placentia\" target=\"_blank\" rel=\"noopener\">Explore the vibration therapy experience</a>.</p></div><canvas id=\"drop\" aria-label=\"Cinematic illustration of vibrating liquid metal\"></canvas><canvas id=\"scene\" aria-label=\"Illustrative figure on a vibration platform\"></canvas><div class=\"frequency-hud\" id=\"frequency-hud\" aria-hidden=\"true\"><strong>30 <small>Hz</small></strong><small>Medium-spaced waves</small></div><span class=\"caption\">Vibration · Motion visualization</span></div>\n<aside class=\"readout\"><p class=\"lab-kicker\">Mechanical motion</p><h2>See frequency in motion.</h2><span class=\"demo-label\">Illustrative frequency</span><div class=\"choice-row\" aria-label=\"Example vibration frequency\"><button data-hz=\"20\" aria-pressed=\"false\">20 Hz</button><button data-hz=\"30\" aria-pressed=\"true\">30 Hz</button><button data-hz=\"40\" aria-pressed=\"false\">40 Hz</button></div><span class=\"number\" id=\"frequency\">30 <small>Hz</small></span><p id=\"cycle-desc\">30 oscillations per second. The motion visualization is deliberately slowed down.</p><div class=\"trend\"><canvas id=\"frequency-chart\" role=\"img\" aria-label=\"Illustrative oscillation waveform\"></canvas><div class=\"trend-label\"><span>Relative frequency</span><span>Illustration</span></div></div><div class=\"context-node\"><span>Body model</span><b id=\"stance-readout\">Knees bent</b></div><p class=\"data-note\">Visualization only; not a device readout or suggested treatment setting.</p></aside></div><div class=\"bottom\"><div class=\"controls\"><button data-vibe=\"body\" aria-pressed=\"true\">Body model</button><button data-vibe=\"drop\" aria-pressed=\"false\">Motion study</button><button id=\"pose\" aria-pressed=\"false\">Change stance</button><button id=\"pause\" aria-pressed=\"false\">Pause motion</button></div><p class=\"note\">Illustrative movement, slowed and exaggerated; not an exercise recommendation.</p></div>";
+ content.innerHTML="<div class=\"motion-lab\"><div class=\"vibe-model\"><div class=\"visual vibe-bg\"><div class=\"fallback\" id=\"vibe-fallback\" hidden><p>Interactive animation is unavailable on this device. <a href=\"https://www.figperformance.com/vibration-therapy-placentia\" target=\"_blank\" rel=\"noopener\">Explore the vibration therapy experience</a>.</p></div><canvas id=\"drop\" aria-label=\"Cinematic illustration of vibrating liquid metal\"></canvas><canvas id=\"scene\" aria-label=\"Illustrative figure on a vibration platform\"></canvas><div class=\"frequency-hud\" id=\"frequency-hud\" aria-hidden=\"true\"><strong>30 <small>Hz</small></strong><small>Medium-spaced waves</small></div><span class=\"caption\">Vibration · Motion visualization</span></div>\n<div class=\"model-controls\"><div class=\"choice-row\" role=\"group\" aria-label=\"Compare stances\"><button type=\"button\" data-stance=\"bent\" aria-pressed=\"true\">Knees bent</button><button type=\"button\" data-stance=\"straight\" aria-pressed=\"false\">Straight legs</button></div><div class=\"choice-row\" role=\"group\" aria-label=\"Example vibration frequency\"><button type=\"button\" data-hz=\"20\" aria-pressed=\"false\">20 Hz</button><button type=\"button\" data-hz=\"30\" aria-pressed=\"true\">30 Hz</button><button type=\"button\" data-hz=\"40\" aria-pressed=\"false\">40 Hz</button></div></div></div><aside class=\"readout\"><p class=\"lab-kicker\">Mechanical motion</p><h2>See frequency in motion.</h2><span class=\"number\" id=\"frequency\">30 <small>Hz</small></span><p id=\"cycle-desc\">30 oscillations per second. The motion visualization is deliberately slowed down.</p><div class=\"trend\"><canvas id=\"frequency-chart\" role=\"img\" aria-label=\"Illustrative oscillation waveform\"></canvas><div class=\"trend-label\"><span>Relative frequency</span><span>Illustration</span></div></div><div class=\"context-node\"><span>Body model</span><b id=\"stance-readout\">Knees bent</b></div><p class=\"data-note\">These are examples. They don’t show device readings or recommended settings.</p></aside></div><div class=\"bottom\"><div class=\"controls\"><button data-vibe=\"body\" aria-pressed=\"true\">Body model</button><button data-vibe=\"drop\" aria-pressed=\"false\">Motion study</button><button id=\"pause\" aria-pressed=\"false\">Pause motion</button></div><p class=\"note\">Movement is slowed and exaggerated for illustration.</p></div>";
  root.append(content.content);
  // One clock drives the selected canvas. The panel can initialize while hidden.
  const still = matchMedia("(prefers-reduced-motion: reduce)");
@@ -216,7 +216,7 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-res)/res.y-off;
       for (let j = 0; j < c; j++) { const a = (j + (i % 2) * .5) / c * 6.2832; solid([r * Math.cos(a) + .1, 0, r * Math.sin(a)], 4, r); } }
 
     const vs = `precision highp float;
-attribute vec3 p,q,n,m;attribute vec4 e;uniform float K,A,T,F,S;uniform vec3 eye,ink,sig,hot;uniform mat4 M;varying vec3 C;varying float O;
+attribute vec3 p,q,n,m;attribute vec4 e;uniform float K,A,T,F,S,waveY;uniform vec3 eye,ink,sig,hot;uniform mat4 M;varying vec3 C;varying float O;
 void main(){
  float kind=e.z,damp=clamp(1.-(F-25.)*.014,.6,1.);
  float lock=mix(e.y,e.y*damp,smoothstep(.1,1.,abs(e.x-e.y)*2.));
@@ -229,6 +229,8 @@ void main(){
   vec3 V=normalize(eye-P);float f=dot(N,V);
   if(kind<.5){float rim=pow(1.-max(f,0.),1.7);o=f<-.05?0.:.58+rim*.40;
    float keyLight=.35+.65*max(0.,dot(N,normalize(vec3(-.4,.8,.8))));float pulse=.25+.65*pow(max(0.,sin(P.y*(5.+F*.22)-T)),2.);C=mix(ink*keyLight,vec3(.83,.91,.96),.25+rim*.4);C=mix(C,sig,pulse*smoothstep(.15,.85,sh));C=mix(C,hot,smoothstep(.98,1.14,sh)*(1.-K));
+   float band=1.-smoothstep(.025,.24,abs(P.y-waveY));
+   C=mix(C,sig,band*(.16+.65*clamp(sh,0.,1.)));
    sz=1.55;}
   else if(kind<1.5){C=sig;o=.85;sz=1.5;}
   else if(kind<2.5){C=ink;o=.6;sz=1.;}
@@ -242,7 +244,7 @@ void main(){
     const arr = new Float32Array(data), stride = 64, count = arr.length / 16;
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW);
     [["p", 3, 0], ["q", 3, 12], ["n", 3, 24], ["m", 3, 36], ["e", 4, 48]].forEach(([k, size, off]) => { const l = gl.getAttribLocation(prog, k); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, size, gl.FLOAT, false, stride, off); });
-    const U = k => gl.getUniformLocation(prog, k), u = Object.fromEntries(["K", "A", "T", "F", "S", "eye", "M", "ink", "sig", "hot"].map(k => [k, U(k)]));
+    const U = k => gl.getUniformLocation(prog, k), u = Object.fromEntries(["K", "A", "T", "F", "S", "waveY", "eye", "M", "ink", "sig", "hot"].map(k => [k, U(k)]));
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); 
 
     let W = 0, H = 0, shift = 0, K = 1, T = 1.2;
@@ -266,13 +268,17 @@ void main(){
       gl.uniformMatrix4fv(u.M, false, M); gl.uniform3fv(u.eye, eye);
       const day = window.film && film.light; gl.clearColor(...(day ? [.925, .93, .935] : [.014, .021, .030]), 1);
       gl.uniform3fv(u.ink, day ? [.16, .17, .19] : [.51, .62, .70]); gl.uniform3fv(u.sig, day ? [.25, .2, .6] : rig.hz===20?[.35,.82,.95]:rig.hz===40?[1,.36,.20]:[1,.65,.22]); gl.uniform3fv(u.hot, day ? [.78, .12, .02] : [1, .27, .12]);
+      // A single soft band travels up the existing points after a frequency change.
+      const wave = rig.waveStart == null ? -1 : (performance.now() - rig.waveStart) / 430;
+      gl.uniform1f(u.waveY, wave >= 0 && wave < 1 ? wave * 2.4 : -1);
       gl.uniform1f(u.K, K); gl.uniform1f(u.T, T); gl.uniform1f(u.F, rig.hz); gl.uniform1f(u.A, .02); gl.uniform1f(u.S, H * (canvas.width / W) / 88);
       gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.POINTS, 0, count);
     }
     renderers.body = dt => {
       if (!W || !H) return false;
       T += dt * rig.hz * .4;
-      K += ((rig.bent ? 1 : 0) - K) * (film.paused ? 1 : Math.min(1, dt * 6));
+      K += ((rig.bent ? 1 : 0) - K) * (film.paused || rig.snap ? 1 : Math.min(1, dt * 10));
+      rig.snap = false;
       draw();
       return true;
     };
@@ -281,7 +287,62 @@ void main(){
   }
 }
 
-const rig=window.rig;let filmState=film,scene=root.getElementById('scene'),drop=root.getElementById('drop'),pose=root.getElementById('pose'),pause=root.getElementById('pause'),mode='body';const fallback=root.getElementById('vibe-fallback');fallback.hidden=!!renderers.body;const tabs=[...root.querySelectorAll('[data-vibe]')];tabs.forEach(b=>b.onclick=()=>{mode=b.dataset.vibe;fallback.hidden=!!renderers[mode];lastTime=0;tabs.forEach(x=>x.setAttribute('aria-pressed',x===b));scene.classList.toggle('hidden',mode!=='body');drop.classList.toggle('visible',mode==='drop');pose.hidden=mode!=='body';root.getElementById('frequency-hud').hidden=false;root.querySelector('.vibe-bg .caption').textContent=mode==='body'?'Vibration · Motion visualization':'Vibration · Liquid motion study';filmState.redraw()});pose.onclick=()=>{window.rig.bent=!window.rig.bent;pose.setAttribute('aria-pressed',!window.rig.bent);window.rig.redraw()};still.addEventListener('change',()=>{filmState.paused=still.matches;sync();schedule()});function sync(){pause.textContent=filmState.paused?'Play motion':'Pause motion';pause.setAttribute('aria-pressed',filmState.paused)}pause.onclick=()=>{filmState.paused=!filmState.paused;sync();filmState.redraw()};sync();const hzButtons=[...root.querySelectorAll('[data-hz]')],freqChart=root.getElementById('frequency-chart');function drawFreq(){motionChart(freqChart,Array.from({length:100},(_,i)=>Math.sin(i/99*Math.PI*2*rig.hz/10)),{wave:true,color:rig.hz===20?'#75c8dd':rig.hz===40?'#ff6d4f':'#ffad41'})};hzButtons.forEach(b=>b.onclick=()=>{rig.hz=+b.dataset.hz;const hud=root.getElementById('frequency-hud');hud.style.setProperty('--frequency-color',rig.hz===20?'#75c8dd':rig.hz===40?'#ff6d4f':'#ffad41');hud.innerHTML='<strong>'+rig.hz+' <small>Hz</small></strong><small>'+(rig.hz===20?'Wider-spaced waves':rig.hz===40?'Tighter-spaced waves':'Medium-spaced waves')+'</small>';filmState.hz=rig.hz;filmState.redraw();hzButtons.forEach(x=>x.setAttribute('aria-pressed',x===b));root.getElementById('frequency').innerHTML=rig.hz+' <small>Hz</small>';root.getElementById('cycle-desc').textContent=rig.hz+' oscillations per second. The motion visualization is deliberately slowed down.';rig.redraw();drawFreq()});pose.addEventListener('click',()=>root.getElementById('stance-readout').textContent=rig.bent?'Knees bent':'Straight legs');new ResizeObserver(drawFreq).observe(freqChart);
+const rig=window.rig, byId=id=>root.getElementById(id);
+ const scene=byId('scene'), drop=byId('drop'), pause=byId('pause'), fallback=byId('vibe-fallback');
+ const tabs=[...root.querySelectorAll('[data-vibe]')], poses=[...root.querySelectorAll('[data-stance]')];
+ const hzButtons=[...root.querySelectorAll('[data-hz]')], freqChart=byId('frequency-chart');
+ const press=(buttons,b)=>buttons.forEach(x=>x.setAttribute('aria-pressed',x===b));
+ let mode='body';
+ function setMode(b){
+   mode=b.dataset.vibe;
+   fallback.hidden=!!renderers[mode];
+   lastTime=0;
+   press(tabs,b);
+   scene.classList.toggle('hidden',mode!=='body');
+   drop.classList.toggle('visible',mode==='drop');
+   poses[0].parentElement.hidden=mode!=='body'||!renderers.body;
+   byId('stance-readout').parentElement.hidden=mode!=='body';
+   byId('frequency-hud').hidden=!renderers[mode];
+   visual.querySelector('.caption').textContent=mode==='body'?'Vibration · Motion visualization':'Vibration · Liquid motion study';
+   rig.waveStart=null;
+   schedule();
+ }
+ tabs.forEach(b=>b.onclick=()=>setMode(b));
+ setMode(tabs[0]);
+ poses.forEach(b=>b.onclick=e=>{
+   rig.bent=b.dataset.stance==='bent';
+   rig.snap=!e.detail||still.matches;
+   press(poses,b);
+   byId('stance-readout').textContent=b.textContent;
+   schedule();
+ });
+ function sync(){
+   pause.textContent=film.paused?'Play motion':'Pause motion';
+   pause.setAttribute('aria-pressed',film.paused);
+   if(film.paused)rig.waveStart=null;
+   schedule();
+ }
+ still.addEventListener('change',()=>{film.paused=still.matches;sync()});
+ pause.onclick=()=>{film.paused=!film.paused;sync()};
+ sync();
+ const color=()=>rig.hz===20?'#75c8dd':rig.hz===40?'#ff6d4f':'#ffad41';
+ function drawFreq(){
+   motionChart(freqChart,Array.from({length:100},(_,i)=>Math.sin(i/99*Math.PI*2*rig.hz/10)),{wave:true,color:color()});
+ }
+ hzButtons.forEach(b=>b.onclick=e=>{
+   if(rig.hz===+b.dataset.hz)return;
+   film.hz=rig.hz=+b.dataset.hz;
+   rig.waveStart=mode==='body'&&e.detail&&!still.matches&&!film.paused?performance.now():null;
+   const hud=byId('frequency-hud');
+   hud.style.setProperty('--frequency-color',color());
+   hud.innerHTML='<strong>'+rig.hz+' <small>Hz</small></strong><small>'+(rig.hz===20?'Wider-spaced waves':rig.hz===40?'Tighter-spaced waves':'Medium-spaced waves')+'</small>';
+   press(hzButtons,b);
+   byId('frequency').innerHTML=rig.hz+' <small>Hz</small>';
+   byId('cycle-desc').textContent=rig.hz+' oscillations per second. The motion visualization is deliberately slowed down.';
+   drawFreq();
+   schedule();
+ });
+ new ResizeObserver(drawFreq).observe(freqChart);
  };
  css.onerror=function(){root.append(host.querySelector("a").cloneNode(true))};
  root.append(css);

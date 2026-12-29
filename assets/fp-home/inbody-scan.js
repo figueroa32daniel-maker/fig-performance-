@@ -125,19 +125,23 @@
 
   function hero(P) {
     const stage = document.getElementById('stage'), cv = document.getElementById('scan'), draw = view(cv, P);
-    const cinematic=stage.dataset.cinematic==="true";let progress=0;let target = want.all, now = [0, 0, 0, 0], clock = still ? 2.5 : 0, last = 0, seen = true, paused = still, raf = 0;
-    const paint = () => { const narrow=cinematic&&innerWidth<=700,c = cinematic?progress:(clock % 7) / 7; draw({ who:both, ring:1.18, zoom: narrow?Math.min(.94,1.04*cv.clientWidth/(cv.clientHeight||1)):Math.min(1.08,1.16*cv.clientWidth/(cv.clientHeight||1)),
-       yaw: cinematic?(-.45+c*.9):(still?-.3:Math.sin(clock*.45)*.55), scan: cinematic?.43-c*.91:.47-(.5-.5*Math.cos(c*6.28318))*.95, t:clock, intro:cinematic?1:still?1:Math.min(1,clock/2.2),lit:cinematic?1:still?1:0,m:now }); };
+    const cinematic=stage.dataset.cinematic==="true";let progress=0,sample=null;let target = want.all, now = [0, 0, 0, 0], clock = still ? 2.5 : 0, last = 0, seen = true, paused = still, raf = 0;
+    const paint = () => {
+      const narrow = cinematic && innerWidth<=700, c = cinematic ? progress : (clock % 7) / 7;
+      // A guide tracks the chosen example. The models keep their original proportions.
+      const scanY = sample === null ? .43-c*.91 : .32-sample*.215;
+      draw({ who:both, ring:1.18, zoom: narrow?Math.min(.94,1.04*cv.clientWidth/(cv.clientHeight||1)):Math.min(1.08,1.16*cv.clientWidth/(cv.clientHeight||1)),
+       yaw: cinematic?(-.45+c*.9):(still?-.3:Math.sin(clock*.45)*.55), scan: cinematic ? scanY : .47-(.5-.5*Math.cos(c*6.28318))*.95, t:clock, intro:cinematic?1:still?1:Math.min(1,clock/2.2),lit:cinematic ? (sample===null ? 1 : .55) : still ? 1 : 0,m:now }); };
     function frame(ms) {
       raf = 0; const dt = Math.min(.05, (ms - last) / 1000 || 0); last = ms; if (!paused) clock += dt;
-      let moving = false; const e = ease(dt, 6);
+      let moving = false; const e = paused ? 1 : ease(dt, 6);
       now = now.map((v, i) => { if (Math.abs(target[i] - v) > .002) moving = true; return v + (target[i] - v) * e; });
       paint(); if (seen && ((!paused && (!cinematic || !matchMedia('(max-width:700px)').matches)) || moving)) kick();
     }
     const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
     addEventListener('scan:layer', e => { target = want[e.detail] || want.all; kick(); });
-    addEventListener('scan:progress',e=>{if(cinematic){progress=e.detail.progress; if(!paused)kick()}});
-    addEventListener('scan:pause', e => { paused = e.detail || still; kick(); });
+    addEventListener('scan:progress',e=>{if(cinematic){progress=e.detail.progress; sample=e.detail.sample??null; kick()}});
+    addEventListener('scan:pause', e => { paused = e.detail; kick(); });
     addEventListener('resize', kick);
     const io = new IntersectionObserver(([x]) => { seen = x.isIntersecting; if (seen) kick(); }); io.observe(stage);
     window.scanSeek = (s, layer) => { clock = s; paused = true; if (layer) { target = want[layer]; now = [...target]; } paint(); };

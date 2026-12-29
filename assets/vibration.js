@@ -18,15 +18,41 @@
   const reel = $("reel"); let near = false;
   const roll = () => { if (near && !film.paused && !still.matches) reel.play().catch(() => {}); else reel.pause(); };
   new IntersectionObserver(e => { near = e[0].isIntersecting; roll(); }, { rootMargin: "200px" }).observe(reel);
-  const pause = on => { film.paused = on; $("pause").setAttribute("aria-pressed", on); $("pause").textContent = on ? "Play motion" : "Pause motion"; roll(); if (on) waves(performance.now()); };
+  const pause = on => { film.paused = on; if (on) { rig.waveStart = null; rig.redraw(); } $("pause").setAttribute("aria-pressed", on); $("pause").textContent = on ? "Play motion" : "Pause motion"; roll(); if (on) waves(performance.now()); };
   if (still.matches) $("pause").hidden = true;
   $("pause").addEventListener("click", () => pause(!film.paused));
-  // The figure switches stance by itself; the matching line lights up
-  let stance = 0;
-  function stand() {
-    rig.hz = rig.bent ? 30 : 22; $("bent").className = rig.bent ? "vt-on" : ""; $("locked").className = rig.bent ? "" : "vt-on"; rig.redraw();
+  const compare = document.querySelector(".vt-compare");
+  if (rig.available) {
+    compare.hidden = false;
+    const poses = [...compare.querySelectorAll("[data-stance]")];
+    const speeds = [...compare.querySelectorAll("[data-hz]")];
+    function update(snap) {
+      poses.forEach(b => b.setAttribute("aria-pressed", (b.dataset.stance === "bent") === rig.bent));
+      speeds.forEach(b => b.setAttribute("aria-pressed", +b.dataset.hz === rig.hz));
+      $("bent").classList.toggle("vt-on", rig.bent);
+      $("locked").classList.toggle("vt-on", !rig.bent);
+      rig.redraw(snap);
+    }
+    poses.forEach(b => b.onclick = e => {
+      rig.bent = b.dataset.stance === "bent";
+      update(!e.detail);
+    });
+    speeds.forEach(b => b.onclick = e => {
+      if (rig.hz === +b.dataset.hz) return;
+      rig.hz = +b.dataset.hz;
+      rig.waveStart = e.detail && !still.matches && !film.paused ? performance.now() : null;
+      update(false);
+    });
+    update(true);
   }
-  stand();
+  still.addEventListener("change", () => {
+    $("pause").hidden = still.matches;
+    rig.waveStart = null;
+    roll();
+    film.redraw();
+    rig.redraw(true);
+    waves(performance.now());
+  });
   // Oil-on-metal colors, used only where something is shaking
   const oil = (x, w, a = 1) => { const g = x.createLinearGradient(0, 0, w, 0); (film.light ? ["#7a3fd1", "#c2306f", "#b45309", "#0f7c74", "#3454c9"] : ["#c9b6ff", "#ff9fc4", "#ffd29a", "#9cf0dc", "#a9c4ff"]).forEach((c, i) => g.addColorStop(i / 4, c)); return g; };
   function fit(c) { const w = c.clientWidth, h = c.clientHeight, d = Math.min(devicePixelRatio || 1, 2); if (c.width !== Math.round(w * d) || c.height !== Math.round(h * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); } const x = c.getContext("2d"); x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, w, h); return [x, w, h]; }
@@ -51,10 +77,8 @@
       x.globalAlpha = 1;
     });
   }
-  let was = performance.now();
   function tick(now) {
-    const d = Math.min(.1, (now - was) / 1000); was = now;
-    if (!film.paused && !still.matches) { waves(now); if ((stance += d) > 5) { stance = 0; rig.bent = !rig.bent; stand(); } }
+    if (!film.paused && !still.matches) waves(now);
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);

@@ -65,7 +65,33 @@ function selectPhoto(i){
  if(img.complete&&img.naturalWidth)reveal();
  else {img.fetchPriority='high';img.addEventListener('load',reveal,{once:true});}
 }
-function stepShow(i){stepIndex=Math.max(0,Math.min(4,i));selectPhoto(stepIndex);$('#step-copy').textContent=stepData[stepIndex][0];$('#step-label').textContent='Step '+(stepIndex+1)+' of 5';$('#step-prev').disabled=stepIndex===0;$('#step-next').disabled=stepIndex===4;stepButtons.forEach((x,k)=>{x.classList.toggle('active',stepIndex===k);x.setAttribute('aria-pressed',stepIndex===k)})}stepButtons.forEach((b,i)=>b.onclick=()=>stepShow(i));$('#step-prev').onclick=()=>stepShow(stepIndex-1);$('#step-next').onclick=()=>stepShow(stepIndex+1);
+const motionQuery=matchMedia('(prefers-reduced-motion: reduce)');
+const canMove=e=>e.detail>0&&!motionQuery.matches;
+const stepList=$('.step-buttons'),copy=$('#step-copy');
+let copyFade;
+function stepShow(i,event){
+ const next=Math.max(0,Math.min(stepData.length-1,i));
+ if(next===stepIndex)return;
+ stepIndex=next;
+ const animate=canMove(event);
+ stepList.classList.toggle('stepping',animate);
+ stepList.style.setProperty('--step',next/(stepData.length-1));
+ selectPhoto(next);
+ copy.textContent=stepData[next][0];
+ copyFade?.cancel();
+ if(animate&&copy.animate)copyFade=copy.animate([{opacity:.45},{opacity:1}],{duration:180,easing:'ease-out'});
+ $('#step-label').textContent='Step '+(next+1)+' of '+stepData.length;
+ $('#step-prev').disabled=next===0;
+ $('#step-next').disabled=next===stepData.length-1;
+ stepButtons.forEach((x,k)=>{
+  x.classList.toggle('active',next===k);
+  x.classList.toggle('passed',k<next);
+  x.setAttribute('aria-pressed',next===k);
+ });
+}
+stepButtons.forEach((b,i)=>b.onclick=e=>stepShow(i,e));
+$('#step-prev').onclick=e=>stepShow(stepIndex-1,e);
+$('#step-next').onclick=e=>stepShow(stepIndex+1,e);
 $$('.call-request').forEach(b=>b.onclick=()=>$('#call-dialog').showModal());$$('dialog').forEach(d=>{$('.close',d).onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}})});
 if('IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('shown');io.unobserve(e.target)}}),{threshold:.11});$$('.reveal').forEach(e=>io.observe(e))}else $$('.reveal').forEach(e=>e.classList.add('shown'));
 let queued=false;function scrollDraw(){queued=false;const y=scrollY,doc=document.documentElement;doc.style.setProperty('--page',Math.min(100,y/Math.max(1,doc.scrollHeight-innerHeight)*100)+'%');nav.classList.toggle('scrolled',y>50);if(!reduced&&Date.now()>expOverride){const r=$('.experience').getBoundingClientRect(),span=r.height-innerHeight;if(span>10&&r.top<=0&&r.bottom>0)expShow(Math.max(0,Math.min(2,Math.floor((-r.top/span)*3))))}const navAs=$$('.navlinks a');navAs.forEach(a=>{const s=$(a.getAttribute('href'));a.classList.toggle('active',s.getBoundingClientRect().top<=innerHeight*.35&&s.getBoundingClientRect().bottom>innerHeight*.15)})}addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(scrollDraw)}},{passive:true});scrollDraw();
@@ -95,14 +121,42 @@ if ('IntersectionObserver' in window) {
 }
 if ('requestIdleCallback' in window) requestIdleCallback(prepareViews,{timeout:1000});
 else setTimeout(prepareViews,250);
-techTabs.forEach(b=>b.onclick=()=>{
- const key=b.dataset.tech;
+// The incoming panel sets the layout. Keep the outgoing one inert during the fade.
+const tabBar=$('.recovery-tabs'),fades=new Map();
+function switchView(views,next,animate){
+ const previous=views.find(x=>x.classList.contains('active'));
+ views.forEach(x=>{
+  const oldFade=fades.get(x);
+  const opacity=oldFade?getComputedStyle(x).opacity:null;
+  oldFade?.cancel();
+  fades.delete(x);
+  const active=x===next,leaving=animate&&x===previous;
+  x.classList.toggle('active',active);
+  x.classList.toggle('leaving',leaving);
+  x.inert=!active;
+  x.hidden=!active&&!leaving;
+  if(animate&&(active||leaving)){
+   const fade=x.animate([{opacity:opacity??(active?0:1)},{opacity:active?1:0}],{duration:200,easing:'ease-out'});
+   fades.set(x,fade);
+   fade.onfinish=()=>{
+    if(fades.get(x)!==fade)return;
+    fades.delete(x);
+    if(leaving){x.hidden=true;x.classList.remove('leaving')}
+   };
+  }
+ });
+}
+techTabs.forEach((b,i)=>b.onclick=e=>{
+ if(b.classList.contains('active'))return;
+ const key=b.dataset.tech,scene=$('#tech-'+key),animate=canMove(e)&&!!scene.animate;
+ tabBar.classList.toggle('switching',animate);
+ tabBar.style.setProperty('--tab',i);
  $('.tech-visual').classList.toggle('scan-mode',key==='scan');
  techTabs.forEach(x=>{const active=x===b;x.classList.toggle('active',active);x.setAttribute('aria-pressed',active)});
- techScenes.forEach(x=>{const active=x.id==='tech-'+key;x.classList.toggle('active',active);x.hidden=!active;if(active)showTherapy(x)});
- techPanels.forEach(x=>{const active=x.dataset.panel===key;x.classList.toggle('active',active);x.hidden=!active});
+ showTherapy(scene);
+ switchView(techScenes,scene,animate);
+ switchView(techPanels,techPanels.find(x=>x.dataset.panel===key),animate);
 });
-
 // Preserve the text and email prompts after the shared contact script runs.
 const callLinks=$$('#call-dialog a');
 callLinks.forEach(a=>{if(a.href.startsWith('sms:'))a.href='sms:+17143967178?body='+encodeURIComponent("Hi Fig Performance, I’d like to arrange a 10-minute call.");if(a.href.startsWith('mailto:'))a.href='mailto:trainat@figperformance.com?subject=10-minute%20call'});

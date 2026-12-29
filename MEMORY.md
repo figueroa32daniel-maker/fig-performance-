@@ -417,3 +417,5 @@ Keep the linked HERE Anaheim badge HC-261228-0004 in the homepage footer for ong
 - 2026-12-29: Owner alerts for incoming texts and missed calls show the saved client or lead name and phone number, including during manual conversations. Unrecognized numbers use "Unknown sender".
 
 - 2026-12-29: The homepage menu, FAQ icons and booking status now use short transitions. Only confirmed consultations receive a checkmark. Requests show a clock. The homepage frequency picker and /pricing calculator share assets/fig-cost-calculator.js and assets/price-motion.css. Keep both references and refresh their version hashes on edits.
+
+- 2026-12-29: The homepage Recovery tabs and First Visit steps have short transitions. The InBody slider uses four illustrative scans. The homepage and therapy pages now compare 660 and 850 nm examples and let visitors change vibration stance independently of frequency. The model and controls stay together on phones. Keep assets/wavelength.js loaded before the red light modules. The standalone page sources are _build/redlight_body.html and _build/vibration_body.html.

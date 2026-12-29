@@ -158,3 +158,25 @@ html[data-theme="light"] #main {
   #main .vt-strip img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
 }
 @media (prefers-reduced-motion: reduce) { #main * { transition: none !important; } }
+
+#main .vt-compare[hidden]{display:none}
+#main .vt-compare:not([hidden]){display:grid;grid-template-rows:1fr auto;align-content:center}
+#main .vt-compare #scene{position:relative;inset:auto;height:clamp(220px,42svh,460px)}
+#main .vt-switches{display:grid;gap:8px;width:min(100%,430px);padding:10px var(--pad);margin:auto}
+#main .vt-switches .choice-row{display:flex;gap:8px}
+#main .vt-switches button{flex:1;min-height:44px;padding:6px 4px;background:var(--s1);color:var(--text);border:1px solid var(--line);border-radius:5px;font:600 15px/1.2 var(--body);cursor:pointer;touch-action:manipulation}
+#main .vt-switches button[aria-pressed=true]{color:var(--on);background:var(--fill)}
+#main .vt-switches span{font-size:13px;text-align:center;color:var(--muted)}
+#main .vt-stance li{transition-duration:180ms}
+@media(min-width:1001px){
+ #main .vt-body{display:flex;align-items:center;max-width:1440px;margin:auto;padding-inline:var(--pad);gap:32px}
+ #main .vt-body .vt-wrap{flex:1;padding-inline:0;justify-content:center}
+ #main .vt-compare{flex:1}
+ #main .vt-compare #scene{height:clamp(360px,57svh,620px)}
+}
+@media(max-height:500px) and (min-width:520px) and (max-width:1000px){
+ #main .vt-compare:not([hidden]){grid-template-columns:1fr minmax(220px,39%);grid-template-rows:auto}
+ #main .vt-compare #scene{height:clamp(200px,calc(100svh - 104px),340px)}
+ #main .vt-switches{padding:10px}
+ #main .vt-switches button{font-size:14px}
+}

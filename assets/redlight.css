@@ -175,3 +175,16 @@ html[data-theme="light"] #main .rl-tools i::after { transform: translateX(20px);
 #main *, #main *::before, #main *::after { transition:none!important;animation:none!important }
 }
 #main .rl-fig p a { color: #fff; }
+
+#main .rl-example:not([hidden]){display:grid;grid-template-columns:1fr 1.25fr;gap:24px;align-items:center;margin-top:36px}
+#main .rl-example h3{margin:0 0 8px;font-size:22px;color:var(--ink)}
+#main .rl-example p{font-size:16px;line-height:1.45;min-height:2.9em;margin:0 0 14px;color:var(--muted)}
+#main .rl-example [role=group]{display:flex;gap:8px}
+#main .rl-example button{min-height:44px;min-width:96px;border:1px solid var(--line);border-radius:5px;background:var(--lift);color:var(--ink);font:inherit;font-size:16px;cursor:pointer;touch-action:manipulation}
+#main .rl-example button[aria-pressed=true]{border-color:var(--link);color:var(--link)}
+#main .rl-example #light-chart{width:100%;min-width:0;height:136px;margin:0}
+@media(max-width:760px){
+ #main .rl-example:not([hidden]){grid-template-columns:1fr;gap:16px}
+ #main .rl-example #light-chart{height:100px}
+ #main .rl-example p{min-height:4.35em}
+}

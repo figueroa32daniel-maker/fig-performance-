@@ -1,4 +1,4 @@
-/* /red-light-therapy-placentia. Every picture here plays by the clock: no taps, drags or scroll-driven scenes. */
+/* /red-light-therapy-placentia. The panel and spectrum run on a clock. The reference chart follows the chosen wavelength. */
 {
 const R=document.documentElement,$=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)');
 let paused=false;R.classList.add('rl-js');
@@ -22,6 +22,23 @@ $('mode').addEventListener('click',()=>{const t=R.dataset.theme=='light'?'dark':
 document.addEventListener('DOMContentLoaded',()=>{if(!saved()){R.dataset.theme='dark';press(false)}theme();new MutationObserver(theme).observe(R,{attributes:true,attributeFilter:['data-theme']})});
 $('pause').hidden=still.matches;
 $('pause').addEventListener('click',()=>{paused=!paused;$('pause').textContent=paused?'Play motion':'Pause motion';redraw.forEach(f=>f())});
+
+const example = document.querySelector('.rl-example');
+if (example && window.wavelengthChart) {
+  const chart = window.wavelengthChart($('light-chart'),()=>paused,()=>col.light);
+  const choices = [...example.querySelectorAll('[data-nm]')];
+  choices.forEach(b=>b.onclick=e=>{
+    const n=+b.dataset.nm;
+    choices.forEach(x=>x.setAttribute('aria-pressed',x===b));
+    $('nm-desc').textContent=n===660
+      ? '660 nm is visible red light. The markers show the distance from one peak to the next.'
+      : '850 nm is invisible near-infrared light. The peaks are farther apart than at 660 nm.';
+    chart.select(n,!!e.detail);
+  });
+  still.addEventListener('change',()=>{$('pause').hidden=still.matches});
+  redraw.push(chart.finish);
+  example.hidden=false;
+}
 
 // The panel lighting up, then a field of lights that counts to 8
 for(const stage of document.querySelectorAll('.rl-stage')){
