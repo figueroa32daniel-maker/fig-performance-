@@ -41,10 +41,11 @@ module.exports = async function handler(req, res) {
     const resub = /^(start|unstop)$/.test(word);
     // Twilio itself blocks texts to anyone who sent STOP. We also record it, cancel their reminders
     // and take them off every follow-up, so nothing is even attempted.
-    let optedOut = false;
+    let optedOut = false, leadName = "";
     if (from && db.configured()) {
       try {
         const lead = (await db.getLead(from)) || { phone: from, created: new Date().toISOString(), status: "new" };
+        leadName = lead.name;
         if (stop) { lead.optedOut = true; lead.optedOutAt = new Date().toISOString(); await db.stopFollowups(from); await sms.cancelScheduled(from); }
         else if (resub) { lead.optedOut = false; lead.optedInAt = new Date().toISOString(); }
         else {
@@ -75,10 +76,10 @@ module.exports = async function handler(req, res) {
       const s = await db.settings();
       const emergency = EMERGENCY.test(body);
       const urgent = emergency || !!(done && done.urgent) || !done;
-      const who = done ? done.who : sms.prettyPhone(from);
       if (done && done.did.length) await db.logActivity({ phone: from, who: done.who, did: done.did });
-      if (done && (done.handoff || emergency)) await db.addNeed({ phone: from, who, text: body.slice(0, 300), reason: done.handoff || "possible emergency", urgent });
+      if (done && (done.handoff || emergency)) await db.addNeed({ phone: from, who: done.who, text: body.slice(0, 300), reason: done.handoff || "possible emergency", urgent });
       if (dan && (urgent || s.ai.alerts === "all")) {
+        const who = await sms.alertLabel(from, leadName, done && done.who);
         const head = (urgent && done ? "URGENT. " : "") + "Fig: " + who + ": \"" + body.slice(0, 160) + "\". ";
         await sms.sendText(dan, head + (done
           ? "Assistant " + (done.did.length ? done.did.join(", ") : "answered") + (done.handoff ? ". Needs you: " + done.handoff : "") + ". figperformance.com/inbox"

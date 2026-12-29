@@ -154,6 +154,20 @@ function consultRescheduleText(name, startIso, now = new Date()) {
     " is cancelled. Would " + choice + " be easier? We can always adjust if something comes up. Reply here or visit figperformance.com/#consult. - V.E.R.A., Fig Performance assistant. Reply STOP to opt out.";
 }
 function prettyPhone(p) { return String(p).replace(/^\+1(\d{3})(\d{3})(\d{4})$/, "($1) $2-$3"); }
+/* Owner alerts use the same client-first lookup as the inbox, including during manual conversations.
+   A roster lookup failure must never suppress an alert. Only use stored names, never message text. */
+async function alertLabel(phone, leadName, resolvedName) {
+  let name = resolvedName;
+  if (!name) {
+    const db = require("./_db.js");
+    try {
+      const client = db.configured() && (await db.clients()).find(c => c.phone === phone);
+      if (client) name = client.name;
+    } catch (e) { /* fall back to the lead or just the number */ }
+  }
+  const clean = value => String(value || "").replace(/\s+/g, " ").trim().slice(0, 60);
+  return (clean(name) || clean(leadName) || "Unknown sender") + " " + prettyPhone(phone);
+}
 /* A heads-up to Dan's own phone. Never throws. */
 async function tellDan(text) {
   try { const dan = usPhone(process.env.DAN_MOBILE); if (dan) await sendText(dan, text); } catch (e) { /* not critical */ }
@@ -237,4 +251,4 @@ function validTwilioSignature(req, params) {
 /* The private key in Dan's calendar-feed address. */
 function feedKey() { return secret("calendar-feed").toString("hex").slice(0, 40); }
 
-module.exports = { configured, twilio, usPhone, sendText, listMessages, recentlyTexted, cancelScheduled, confirmationText, scheduleReminders, validTwilioSignature, feedKey, secret, safeEqual, tooMany, clientIp, first, when, cancelledText, consultRescheduleText, prettyPhone, tellDan, quietHours, scheduleDanReminders, cancelSids, carrierStatus, ADDRESS };
+module.exports = { configured, twilio, usPhone, sendText, listMessages, recentlyTexted, cancelScheduled, confirmationText, scheduleReminders, validTwilioSignature, feedKey, secret, safeEqual, tooMany, clientIp, first, when, cancelledText, consultRescheduleText, prettyPhone, alertLabel, tellDan, quietHours, scheduleDanReminders, cancelSids, carrierStatus, ADDRESS };

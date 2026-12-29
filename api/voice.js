@@ -32,7 +32,8 @@ async function textBack(from, s) {
   if (lead.optedOut) return false;
   const ok = await sms.sendText(from, s.missedCall.text);
   lead.missedCallAt = new Date().toISOString(); await db.saveLead(lead);
-  await sms.tellDan("Fig inbox: missed call from " + (lead.name ? lead.name + " " : "") + sms.prettyPhone(from) + (ok ? ". They got your missed-call text." : ". The auto-text could not be sent.") + " figperformance.com/inbox");
+  const who = await sms.alertLabel(from, lead.name);
+  await sms.tellDan("Fig inbox: missed call from " + who + (ok ? ". They got your missed-call text." : ". The auto-text could not be sent.") + " figperformance.com/inbox");
   return !!ok;
 }
 

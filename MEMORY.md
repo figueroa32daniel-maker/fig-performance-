@@ -413,3 +413,5 @@ Read this at the start of every session, together with `_build/README.md` (how t
 Keep the linked HERE Anaheim badge HC-261228-0004 in the homepage footer for ongoing free directory verification. The small SVG is hosted locally under assets/fp-home, with no external scripts. The requested listing destination is /personal-trainer-yorba-linda.
 
 - 2026-12-28: Preserve the two coaching VideoObject entries nested in Yorba Linda WebPage JSON-LD, video anchors and aria-describedby link to pull-up-transcript. Text matches the existing English captions. Keep live HTML ahead of the older city builder.
+
+- 2026-12-29: Owner alerts for incoming texts and missed calls show the saved client or lead name and phone number, including during manual conversations. Unrecognized numbers use "Unknown sender".

@@ -136,7 +136,8 @@ async function handle(from, text, opts) {
   // Continue to respect Dan's manual conversation window except for a clear consultation cancellation.
   const cancellationReply = upcomingConsult && /\b(cancel|reschedul\w*|can(?:n[o']t|['’]t) make|won['’]t make|unable to (?:make|attend))\b/i.test(text);
   if (!dry && !cancellationReply && thread.some(m => m.r === "d" && now - m.at < 45 * 60000)) return null;
-  const who = client ? client.name : (lead && lead.name) || "someone who texted the gym (name unknown)";
+  const contactName = (client && client.name) || (lead && lead.name);
+  const who = contactName || "someone who texted the gym (name unknown)";
   const mine = client ? (await db.sessionsBetween(now, now + WEEKS * 7 * 864e5)).filter(x => x.phone === from) : [];
   const did = []; let handoff = null, actions = 0, urgent = false, urgentNote = "";
 
@@ -239,7 +240,7 @@ async function handle(from, text, opts) {
   if (!/assistant/i.test(reply)) reply += SIGN;
   if (!dry) { await note(from, "c", text, now); await note(from, "a", reply, now); }
   if (urgentNote) { urgent = true; handoff = handoff ? handoff + "; " + urgentNote : urgentNote; }
-  return { reply, did, handoff, urgent, who };
+  return { reply, did, handoff, urgent, who: contactName || "Unknown sender" };
 }
 
 /* ---------- what it has learned about each client ---------- */
