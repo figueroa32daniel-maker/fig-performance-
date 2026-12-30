@@ -64,6 +64,8 @@
   function smsHref() { return "sms:+1" + PHONE.replace(/\D/g, "").slice(-10); }
 
   var aiCallbackAvailable = false;
+  var expanded = false;
+  var submitting = false;
   var dayList = [];
   (function () {
     var noon = new Date();
@@ -97,20 +99,23 @@
       return;
     }
     if (st.mode === "done") return;
+    root.dataset.state = st.mode;
     var html = "";
     if (st.mode === "pick") {
-      html += '<p class="bk-label"><span>1</span> Pick a day</p>';
-      html += '<div class="bk-days" role="group" aria-label="Days">';
-      var narrow = root.clientWidth > 0 && root.clientWidth <= 520;   // matches the container rule in styles.css (480px inside the padding)
-      var first = narrow ? 0 : st.page * 7, last = narrow ? DAYS : first + 7;
+      var previewStart = Math.min(DAYS - 5, Math.max(0, dayList.indexOf(st.day) - 2));
+      html += '<p class="bk-label bk-day-label"><span>1</span> Pick a day' +
+        '<button type="button" class="bk-dates" aria-controls="bk-dates" aria-expanded="' + expanded + '">' +
+        (expanded ? "Fewer dates" : "All dates") + '</button></p>';
+      html += '<div class="bk-days" id="bk-dates" data-expanded="' + expanded + '" data-week="' + st.page + '" role="group" aria-label="Days">';
       html += '<button type="button" class="bk-page" data-page="-1" aria-label="Earlier days"' + (st.page === 0 ? " disabled" : "") + '><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>';
       html += '<div class="bk-day-row">';
-      for (var i = first; i < last; i++) {
+      for (var i = 0; i < DAYS; i++) {
         var k = dayList[i];
         var d = new Date(k + "T12:00:00Z");
         var open = (st.slots[k] || []).length > 0;
         var sun = fmtDay.format(d) === "Sun";
-        html += '<button type="button" class="bk-day" data-day="' + k + '"' +
+        var preview = i >= previewStart && i < previewStart + 5;
+        html += '<button type="button" class="bk-day' + (preview ? " bk-preview" : "") + '" data-day="' + k + '"' +
           (open ? "" : " disabled") + ' aria-pressed="' + (st.day === k) + '">' +
           '<span class="bk-dow">' + fmtDay.format(d) + '</span>' +
           '<span class="bk-num">' + fmtNum.format(d) + '</span>' +
@@ -120,7 +125,9 @@
       html += '<button type="button" class="bk-page" data-page="1" aria-label="Later days"' + (st.page === 1 ? " disabled" : "") + '><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>';
       html += "</div>";
 
-      html += '<p class="bk-label"><span>2</span> Pick a time' + (st.day ? ' <em>' + esc(fmtLong.format(new Date(st.day + "T12:00:00Z"))) + " (Pacific)</em>" : "") + "</p>";
+      var chosen = new Date(st.day + "T12:00:00Z");
+      var dayLabel = fmtDay.format(chosen) + ", " + fmtMon.format(chosen) + " " + fmtNum.format(chosen);
+      html += '<p class="bk-label"><span>2</span> Pick a time <em>' + esc(dayLabel) + ' (Pacific)</em></p>';
       if (!st.day) {
         html += '<p class="bk-hint">Choose a day above to see open times.</p>';
       } else {
@@ -136,16 +143,42 @@
     if (request) {
       html += '<p class="bk-down" role="status">Online booking is taking a break. Request a time below. We’ll call to confirm or text if you choose appointment texts. Or call/text <a href="' + telHref() + '">' + esc(PHONE) + "</a>.</p>";
     }
+    // Only replace the calendar. Preserve the actual form, including autofill,
+    // optional fields and the visitor's choices, until confirmation or navigation.
+    var picker = root.querySelector(".bk-picker");
+    if (!picker) {
+      picker = document.createElement("div");
+      picker.className = "bk-picker";
+      root.replaceChildren(picker);
+    }
+    picker.innerHTML = html;
     var ready = request || st.time;
+    var summary = st.time ? fmtLong.format(new Date(st.time)) + " at " + fmtTime.format(new Date(st.time)) + " (Pacific) · Fig Performance, Placentia" : "";
+    var existing = root.querySelector(".bk-form");
+    if (existing) {
+      existing.hidden = !ready;
+      existing.querySelector(".bk-summary").textContent = summary;
+      if (request) {
+        existing.querySelector(".bk-label").hidden = true;
+        existing.querySelector(".bk-summary").hidden = true;
+        existing.elements.when.closest("label").hidden = false;
+        existing.elements.when.required = true;
+        existing.querySelector("[type=submit]").textContent = "Request my free consult";
+        existing.querySelector(".bk-fine").textContent = "Free · No credit card · Request only. No appointment reserved yet.";
+      }
+      return;
+    }
+    html = "";
     html += '<form class="bk-form" novalidate' + (ready ? "" : " hidden") + ">";
-    if (!request) html += '<p class="bk-label"><span>3</span> Your details</p><p class="bk-summary">' + (st.time ? esc(fmtLong.format(new Date(st.time))) + " at " + esc(fmtTime.format(new Date(st.time))) + " (Pacific) &middot; Fig Performance, Placentia" : "") + "</p>";
+    html += '<p class="bk-label"' + (request ? ' hidden' : '') + '><span>3</span> Your details</p><p class="bk-summary"' +
+      (request ? ' hidden' : '') + '>' + esc(summary) + "</p>";
     html +=
       '<p class="bk-note">We use the details you submit to arrange your consultation. Texts are optional. Please leave medical details out of this form. <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a></p>' +
       '<div class="bk-fields">' +
         '<label class="bk-field"><span>Name</span><input name="name" autocomplete="name" maxlength="80" placeholder="First and last" required></label>' +
         '<label class="bk-field"><span>Mobile phone</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(714) 555-0123" required>' +
           '<small class="bk-note">Required for your booking. Appointment texts are optional.</small></label>' +
-        (request ? '<label class="bk-field bk-wide"><span>Best day and time for you</span><input name="when" maxlength="120" placeholder="e.g. Tuesday after 5 PM" required></label>' : "") +
+        '<label class="bk-field bk-wide"' + (request ? '' : ' hidden') + '><span>Best day and time for you</span><input name="when" maxlength="120" placeholder="e.g. Tuesday after 5 PM"' + (request ? ' required' : '') + '></label>' +
         '<div class="bk-wide bk-extras">' +
           '<button type="button" class="bk-more" data-more="goal" aria-expanded="false">+ Add your goal <i>(optional)</i></button>' +
           '<button type="button" class="bk-more" data-more="email" aria-expanded="false">+ Add email for a calendar invite <i>(optional)</i></button>' +
@@ -167,13 +200,22 @@
       '<p class="bk-fine">Free &middot; No credit card &middot; ' + (request ? "Request only; no appointment reserved yet" : "Confirmed only when your booking succeeds") + "</p>" +
       "</form>" +
       '<p class="bk-talk">Prefer to talk? Call <a href="' + telHref() + '">' + esc(PHONE) + "</a> and we\'ll book it for you.</p>";
-    root.innerHTML = html;
+    picker.insertAdjacentHTML("afterend", html);
   }
 
   /* ---------- Events ---------- */
   root.addEventListener("click", function (e) {
     var b = e.target.closest("button");
     if (!b || b.disabled || !root.contains(b)) return;
+    if (b.closest(".bk-picker") && submitting) return;
+    if (b.classList.contains("bk-dates")) {
+      expanded = !expanded;
+      b.setAttribute("aria-expanded", String(expanded));
+      b.textContent = expanded ? "Fewer dates" : "All dates";
+      root.querySelector(".bk-days").dataset.expanded = String(expanded);
+      scheduleVisible();
+      return;
+    }
     if (b.hasAttribute("data-more")) {
       var which = b.getAttribute("data-more");
       var box = root.querySelector('[data-extra="' + which + '"]');
@@ -185,27 +227,82 @@
       render();
       var f = root.querySelector('.bk-page:not([disabled])'); if (f) f.focus();
     } else if (b.hasAttribute("data-day")) {
-      st.day = b.getAttribute("data-day"); st.time = null;
+      if (st.day !== b.dataset.day) st.time = null;
+      st.day = b.dataset.day;
+      st.page = dayList.indexOf(st.day) < 7 ? 0 : 1;
+      expanded = false;
+      scheduleVisible();
       measure("consult_day_selected");
       render();
-      var t = root.querySelector(".bk-time"); if (t) t.focus({ preventScroll: true });
+      var t = root.querySelector(".bk-time");
+      if (t) {
+        t.focus({ preventScroll: true });
+        if (t.getBoundingClientRect().bottom > visibleBottom()) root.querySelector(".bk-times").scrollIntoView({block:"start"});
+      }
     } else if (b.hasAttribute("data-time")) {
       st.time = b.getAttribute("data-time");
       measure("consult_time_selected");
       render();
       var form = root.querySelector(".bk-form");
       if (form) {
-        var r = form.getBoundingClientRect();
-        if (r.top > window.innerHeight * 0.7) form.scrollIntoView({ behavior: "smooth", block: "start" });
-        form.querySelector('input[name="name"]').focus({ preventScroll: true });
+        var field = form.elements.name.value ? (form.elements.phone.value ? form.querySelector(".bk-summary") : form.elements.phone) : form.elements.name;
+        if (field.classList.contains("bk-summary")) field.setAttribute("tabindex", "-1");
+        if (!e.detail || field.tagName === "P") field.focus({ preventScroll: true });
+        if (form.elements.phone.getBoundingClientRect().bottom > visibleBottom() - 14 || form.getBoundingClientRect().top < 80) {
+          form.scrollIntoView({block:"start"});
+        }
       }
     }
   });
+
+  function visibleBottom() {
+    var notice = document.querySelector(".fig-analytics-notice:not([hidden])");
+    return notice ? notice.getBoundingClientRect().top : window.innerHeight;
+  }
 
   function measure(name) {
     try { if (analyticsAllowed() && typeof window.figAnalyticsCapture === "function") window.figAnalyticsCapture(name); }
     catch (e) {} // A measurement failure must not prevent a booking.
   }
+
+  // Availability is prefetched well before the section appears. Count a visit
+  // only when the picker is actually on screen, with permission. No field data.
+  var calendarSeen = false, availabilitySeen = false, timesSeen = false, formStarted = false;
+  var availability = "";
+  function measureVisible() {
+    if (!analyticsAllowed() || document.hidden || st.mode === "done") return;
+    var rect = root.getBoundingClientRect(), bottom = visibleBottom();
+    if (rect.top >= bottom || rect.bottom <= 76) return;
+    if (!calendarSeen) { calendarSeen = true; measure("consult_calendar_viewed"); }
+    if (availability && !availabilitySeen) { availabilitySeen = true; measure(availability); }
+    if (!timesSeen && st.mode === "pick") {
+      var times = root.querySelector(".bk-times");
+      if (!times) return;
+      var area = times.getBoundingClientRect();
+      if (area.top + 24 <= bottom && area.bottom >= 100) {
+        timesSeen = true;
+        measure("consult_times_viewed");
+        window.removeEventListener("scroll", scheduleVisible);
+        window.removeEventListener("resize", scheduleVisible);
+      }
+    }
+  }
+  var visibilityFrame;
+  function scheduleVisible() {
+    if (visibilityFrame || timesSeen || st.mode === "done" || !analyticsAllowed()) return;
+    visibilityFrame = requestAnimationFrame(function () {
+      visibilityFrame = null;
+      measureVisible();
+    });
+  }
+  window.addEventListener("fig:analytics-ready", scheduleVisible);
+  document.addEventListener("visibilitychange", scheduleVisible);
+  window.addEventListener("scroll", scheduleVisible, {passive:true});
+  window.addEventListener("resize", scheduleVisible);
+  // Only a direct link should start loading before the visitor scrolls.
+  var initialQuery = new URLSearchParams(location.search);
+  var instagramEntry = initialQuery.get("utm_source")==="ig" && initialQuery.get("utm_campaign")==="free_consult" && initialQuery.get("utm_medium")==="social";
+  if (instagramEntry && !location.hash) history.replaceState(history.state, "", location.pathname + location.search + "#consult");
 
   /* Each error sits under its own field and is read out with it (aria-describedby). */
   function clearFieldErrors(form) {
@@ -223,6 +320,9 @@
 
   root.addEventListener("input", function (e) {
     var f = e.target.closest(".bk-form"); if (!f) return;
+    if (!formStarted && analyticsAllowed() && ["name","phone","when","email","goal"].indexOf(e.target.name) >= 0) {
+      formStarted = true; measure("consult_form_started");
+    }
     if (e.target.hasAttribute("aria-invalid")) {
       var n = f.querySelector("#" + e.target.getAttribute("aria-describedby")); if (n) n.remove();
       e.target.removeAttribute("aria-invalid"); e.target.removeAttribute("aria-describedby");
@@ -287,7 +387,7 @@
     var form = e.target;
     var btn = form.querySelector('button[type="submit"]');
     var status = form.querySelector(".form-status");
-    if (btn.disabled) return;
+    if (btn.disabled || submitting || (st.mode === "pick" && !st.time)) return;
     var v = function (n) { var el = form.elements[n]; return el ? String(el.value || "").trim() : ""; };
     var name = v("name"), phone = v("phone"), email = v("email"), goal = v("goal"), when = v("when");
     var err = null, bad = null;
@@ -301,6 +401,7 @@
     if (Date.now() - loadedAt < 2500) { status.className = "form-status err"; status.textContent = "Please check your details, then tap the button again."; loadedAt = 0; return; }
 
     measure("consult_form_submitted");
+    submitting = true;
     var label = btn.textContent;
     btn.disabled = true;
     btn.classList.toggle("bk-motion", motion);
@@ -352,6 +453,8 @@
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, j: j }; }); })
       .then(function (r) {
         if (r.status === 200 && r.j.ok) return done(true, r.j);
+        submitting = false;
+        measure(r.status === 409 && r.j.error !== "already_booked" ? "consult_slot_taken" : "consult_booking_failed");
         btn.disabled = false; btn.textContent = label; btn.classList.remove("bk-motion");
         status.className = "form-status err";
         if (r.status === 409 && r.j.error === "already_booked") {
@@ -360,14 +463,29 @@
           status.textContent = "Too many tries from this connection. Please call or text " + PHONE + " and we'll book it for you.";
         } else if (r.status === 409) {
           status.textContent = "That time was just taken. Here are the next openings.";
-          var taken = st.time; st.time = null; st.slots = {}; st.loaded = {};
-          setTimeout(function () {
-            loadAll().then(function () {
-              (st.slots[st.day] || []).length || (st.day = dayList.filter(function (k) { return (st.slots[k] || []).length; })[0] || null);
-              st.mode = st.day ? "pick" : "request"; render();
-            }).catch(function () { st.mode = "request"; render(); });
-          }, 1400);
-          void taken;
+          submitting = true;
+          btn.disabled = true;
+          var unavailable = st.time;
+          st.time = null; st.slots = {}; st.loaded = {};
+          loadAll().then(function () {
+            // The public availability response may briefly be cached.
+            st.slots[st.day] = (st.slots[st.day] || []).filter(function (iso) { return iso !== unavailable; });
+            if (!(st.slots[st.day] || []).length) st.day = dayList.find(function (k) { return (st.slots[k] || []).length; });
+            st.page = dayList.indexOf(st.day) >= 7 ? 1 : 0;
+            refreshPicker(st.day ? "pick" : "request");
+          }, function () { refreshPicker("request"); });
+          function refreshPicker(mode) {
+            submitting = false; btn.disabled = false; st.mode = mode;
+            status.textContent = ""; status.className = "form-status";
+            render();
+            var message = document.createElement("p");
+            message.className = "bk-notice"; message.tabIndex = -1;
+            message.textContent = mode === "pick" ? "That time was just taken. Pick another time. We kept your details." : "That time was just taken. We kept your details.";
+            root.querySelector(".bk-picker").prepend(message);
+            message.focus({preventScroll:true});
+            root.scrollIntoView({block:"start"});
+          }
+          return;
         } else if (r.status === 400) {
           status.className = "form-status";
           if (r.j.error === "phone") fieldError(form, "phone", "Please check your mobile number.");
@@ -383,6 +501,7 @@
         status.focus();
       })
       .catch(function () {
+        measure("consult_booking_failed");
         when = fmtLong.format(new Date(st.time)) + " at " + fmtTime.format(new Date(st.time)) + " (online booking failed, please confirm)";
         done(false);
       });
@@ -491,10 +610,20 @@
         var firstOpen = dayList.filter(function (k) { return (st.slots[k] || []).length; })[0];
         if (!firstOpen) st.mode = "request";
         else { st.day = firstOpen; st.page = dayList.indexOf(firstOpen) >= 7 ? 1 : 0; }
-        root.setAttribute("data-state", st.mode);
-        render();
+        availability = firstOpen ? "consult_times_loaded" : "consult_no_times";
+        render(); scheduleVisible();
       })
-      .catch(function () { st.mode = "request"; root.setAttribute("data-state", "request"); render(); });
+      .catch(function () {
+        st.mode = "request";
+        availability = "consult_availability_failed";
+        render(); scheduleVisible();
+      });
+  }
+  if (location.hash === "#consult") {
+    start();
+    // Skip the long smooth scroll past the homepage on a direct booking link.
+    var section = document.getElementById("consult");
+    if (section) section.scrollIntoView({block:"start",behavior:"instant"});
   }
   // Load times when the booking section gets close to the screen (keeps the page fast).
   if ("IntersectionObserver" in window) {

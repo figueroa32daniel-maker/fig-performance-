@@ -47,11 +47,18 @@
     window.dataLayer=window.dataLayer||[];
     window.gtag=function(){if(allowed())window.dataLayer.push(arguments)};
     window.gtag('js',new Date());
-    window.gtag('config',measurementId,{
+    var options={
       allow_google_signals:false,allow_ad_personalization_signals:false,
       page_location:location.origin+location.pathname,page_referrer:safeRef(document.referrer)||'',
       cookie_expires:31536000,cookie_update:false
-    });
+    };
+    // The public URL stays query-free. Only the known booking link gets campaign fields.
+    if(safeAttribution().campaign){
+      options.campaign_source="ig";
+      options.campaign_medium="social";
+      options.campaign_name="free_consult";
+    }
+    window.gtag('config',measurementId,options);
     var tag=document.createElement('script');
     tag.async=true;tag.referrerPolicy='origin';
     tag.src='https://www.googletagmanager.com/gtag/js?id='+measurementId;
@@ -62,14 +69,20 @@
       if(a.protocol==='tel:')window.gtag('event','phone_click');
       if(a.protocol==='sms:')window.gtag('event','sms_click');
     });
-    window.dispatchEvent(new Event('fig:analytics-ready'));
   }
   var started = false, panel;
   var names = ["$pageview","$pageleave","consultation_cta_clicked","phone_clicked","sms_clicked","email_clicked","pricing_link_clicked","consult_booked","consult_request_attempted","consult_day_selected","consult_time_selected","consult_validation_failed","consult_form_submitted"];
+  // A confirmed booking and a fallback request already have separate GA events.
+  var funnel = ["consult_calendar_viewed","consult_times_loaded","consult_no_times","consult_availability_failed",
+    "consult_times_viewed","consult_form_started","consult_slot_taken","consult_booking_failed"];
+  names = names.concat(funnel);
+  var mirror = funnel.concat(["consultation_cta_clicked","consult_day_selected","consult_time_selected",
+    "consult_validation_failed","consult_form_submitted"]);
   var pending = [];
   function capture(name) {
     if (!eligible || !allowed() || names.indexOf(name) < 2) return;
     try {
+      if (production && mirror.indexOf(name) >= 0 && typeof window.gtag === "function") window.gtag("event",name);
       if (started && window.posthog && typeof window.posthog.capture === "function") window.posthog.capture(name);
       else if (pending.length < 10) pending.push(name);
     } catch (e) {}
@@ -92,10 +105,12 @@
     var source=(q.get("utm_source")||"").toLowerCase();
     var medium=(q.get("utm_medium")||"").toLowerCase();
     if (q.has("gclid")) { source="google"; medium="cpc"; }
-    if (q.has("fbclid")) { source="facebook"; if(!medium) medium="social"; }
+    if (source==="ig") source="instagram";
+    if (q.has("fbclid") && !source) { source="facebook"; if(!medium) medium="social"; }
     if (["google","bing","facebook","instagram","youtube","tiktok","linkedin","email","newsletter","chatgpt","perplexity","yelp","organic","direct","google-ads"].indexOf(source)<0) source="";
     if (["cpc","ppc","paid","paid_social","social","organic","email","referral","direct"].indexOf(medium)<0) medium="";
-    return {source:source,medium:medium};
+    var campaign=source==="instagram" && medium==="social" && q.get("utm_campaign")==="free_consult";
+    return {source:source,medium:medium,campaign:campaign};
   }
   function filter(event) {
     if (!event || !allowed() || names.indexOf(event.event)<0) return null;
@@ -120,6 +135,7 @@
     clean.$geoip_disable=true;
     if(attribution.source) clean.utm_source=attribution.source;
     if(attribution.medium) clean.utm_medium=attribution.medium;
+    if(attribution.campaign) clean.utm_campaign="free_consult";
     if (consultSource && event.event.indexOf("consult_")===0) clean.consult_source_page=consultSource;
     event.properties=clean;
     return event;
@@ -153,6 +169,7 @@
     if(allowed()){
       window.dispatchEvent(new Event('fig:attribution'));
       beginGoogle();
+      window.dispatchEvent(new Event('fig:analytics-ready'));
       if(window.posthog&&typeof window.posthog.opt_in_capturing==='function'){
         window.posthog.opt_in_capturing({captureEventName:false});
       }else if(production)init();

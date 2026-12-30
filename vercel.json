@@ -111,6 +111,11 @@
   ],
   "redirects": [
     {
+      "source": "/ig",
+      "destination": "/?utm_source=ig&utm_medium=social&utm_campaign=free_consult#consult",
+      "permanent": false
+    },
+    {
       "source": "/shop",
       "destination": "https://zyqn8q-ma.myshopify.com",
       "permanent": false
