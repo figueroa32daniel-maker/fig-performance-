@@ -111,6 +111,16 @@
   ],
   "redirects": [
     {
+      "source": "/ig/fig",
+      "destination": "/?utm_source=ig&utm_medium=social&utm_campaign=free_consult&utm_content=figperformance#consult",
+      "permanent": false
+    },
+    {
+      "source": "/ig/dan",
+      "destination": "/?utm_source=ig&utm_medium=social&utm_campaign=free_consult&utm_content=coachdanielfigueroa#consult",
+      "permanent": false
+    },
+    {
       "source": "/ig",
       "destination": "/?utm_source=ig&utm_medium=social&utm_campaign=free_consult#consult",
       "permanent": false

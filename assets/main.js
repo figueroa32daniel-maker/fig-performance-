@@ -249,12 +249,14 @@ window.addEventListener("fig:attribution",function () {
       return;
     }
     var saved = JSON.parse(sessionStorage.getItem("fig-utm") || "{}") || {};
-    if (saved.utm_source || !document.referrer) return;
+    if (!document.referrer) return;
     var ref = new URL(document.referrer);
     var host = ref.hostname.toLowerCase().replace(/^www\./, "");
     var own = location.hostname.toLowerCase().replace(/^www\./, "");
     if ((ref.protocol === "http:" || ref.protocol === "https:") && host && host !== own) {
-      sessionStorage.setItem("fig-utm", JSON.stringify(Object.assign({}, saved, { utm_source: host, utm_medium: "referral" })));
+      // Don't credit a later referral in this tab to a previous Instagram bio.
+      if (saved.utm_source && !(saved.utm_source === "ig" && saved.utm_campaign === "free_consult")) return;
+      sessionStorage.setItem("fig-utm", JSON.stringify({ utm_source: host, utm_medium: "referral" }));
     }
   } catch (e) { /* Storage, malformed referrers or privacy settings must never block booking. */ }
 });
@@ -263,5 +265,5 @@ window.addEventListener("fig:attribution",function () {
   if(window.__figAnalyticsScript) return;
   window.__figAnalyticsScript=true;
   var css=document.createElement("link");css.rel="stylesheet";css.href="/assets/fig-analytics.css?v=1129794edb";document.head.appendChild(css);
-  var js=document.createElement("script");js.src="/assets/fig-analytics.js?v=f6e364ff20";js.async=true;document.head.appendChild(js);
+  var js=document.createElement("script");js.src="/assets/fig-analytics.js?v=b164c4ec8d";js.async=true;document.head.appendChild(js);
 })();

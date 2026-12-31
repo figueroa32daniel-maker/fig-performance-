@@ -436,8 +436,10 @@
           else window.gtag("event", eventName);
         }
       } catch (e) {}
-      // An attempted fallback request does not establish a confirmed booking.
-      measure(booked ? "consult_booked" : "consult_request_attempted");
+      // Only the booking API's confirmation of this time counts in PostHog.
+      // A fallback request or a generic {ok:true} response is not a reservation.
+      if (!booked) measure("consult_request_attempted");
+      else if (result && result.start === st.time) measure("consult_booked");
       showDone(name, booked, result, smsAppt, motion);
     };
 

@@ -75,7 +75,8 @@
   // A confirmed booking and a fallback request already have separate GA events.
   var funnel = ["consult_calendar_viewed","consult_times_loaded","consult_no_times","consult_availability_failed",
     "consult_times_viewed","consult_form_started","consult_slot_taken","consult_booking_failed"];
-  names = names.concat(funnel);
+  names = names.concat(funnel, ["instagram_bio_visit"]);
+  var bioVisitSent = false;
   var mirror = funnel.concat(["consultation_cta_clicked","consult_day_selected","consult_time_selected",
     "consult_validation_failed","consult_form_submitted"]);
   var pending = [];
@@ -100,6 +101,10 @@
       return "https://other-referral.invalid/";
     } catch (e) { return ""; }
   }
+  // Only these two campaign labels may reach PostHog. Never forward raw UTM content.
+  function bioAccount(content) {
+    return content==="figperformance" || content==="coachdanielfigueroa" ? content : "";
+  }
   function safeAttribution() {
     var q=new URLSearchParams(location.search);
     var source=(q.get("utm_source")||"").toLowerCase();
@@ -110,11 +115,28 @@
     if (["google","bing","facebook","instagram","youtube","tiktok","linkedin","email","newsletter","chatgpt","perplexity","yelp","organic","direct","google-ads"].indexOf(source)<0) source="";
     if (["cpc","ppc","paid","paid_social","social","organic","email","referral","direct"].indexOf(medium)<0) medium="";
     var campaign=source==="instagram" && medium==="social" && q.get("utm_campaign")==="free_consult";
-    return {source:source,medium:medium,campaign:campaign};
+    var account=campaign ? bioAccount(q.get("utm_content")) : "";
+    return {source:source,medium:medium,campaign:campaign,account:account};
+  }
+  function posthogAttribution() {
+    var current=safeAttribution();
+    // main.js refreshes the consented tab's campaign on each new tagged arrival.
+    // A return from pricing or another internal page can have a clean URL.
+    var q=new URLSearchParams(location.search);
+    if (["utm_source","utm_medium","utm_campaign","utm_content","utm_term","gclid","fbclid"].some(k=>q.has(k))) return current;
+    if (document.referrer && safeRef(document.referrer)!=="https://www.figperformance.com/") return current;
+    try {
+      var prior=JSON.parse(sessionStorage.getItem("fig-utm")||"{}");
+      var account=bioAccount(prior.utm_content);
+      if (account && prior.utm_source==="ig" && prior.utm_medium==="social" && prior.utm_campaign==="free_consult") {
+        return {source:"instagram",medium:"social",campaign:true,account:account};
+      }
+    } catch(e) {}
+    return current;
   }
   function filter(event) {
     if (!event || !allowed() || names.indexOf(event.event)<0) return null;
-    var attribution = safeAttribution();
+    var attribution = posthogAttribution();
     var citySource = new URLSearchParams(location.search).get("consult_source");
     var consultSource = ["yorba-linda","fullerton","brea","anaheim-hills"].indexOf(citySource) >= 0 ? "/personal-trainer-" + citySource : "";
     var ref = safeRef(document.referrer);
@@ -136,6 +158,7 @@
     if(attribution.source) clean.utm_source=attribution.source;
     if(attribution.medium) clean.utm_medium=attribution.medium;
     if(attribution.campaign) clean.utm_campaign="free_consult";
+    if(attribution.account) clean.instagram_account=attribution.account;
     if (consultSource && event.event.indexOf("consult_")===0) clean.consult_source_page=consultSource;
     event.properties=clean;
     return event;
@@ -169,10 +192,15 @@
     if(allowed()){
       window.dispatchEvent(new Event('fig:attribution'));
       beginGoogle();
-      window.dispatchEvent(new Event('fig:analytics-ready'));
       if(window.posthog&&typeof window.posthog.opt_in_capturing==='function'){
         window.posthog.opt_in_capturing({captureEventName:false});
       }else if(production)init();
+      // Count the tagged landing once, even if the consent UI is reopened.
+      if(!bioVisitSent && path==="/" && safeAttribution().account){
+        capture("instagram_bio_visit");
+        bioVisitSent=true;
+      }
+      window.dispatchEvent(new Event('fig:analytics-ready'));
     }else{
       pending.length=0;
       try{if(window.posthog&&typeof window.posthog.opt_out_capturing==='function')window.posthog.opt_out_capturing({clear_persistence:true});}catch(e){}
