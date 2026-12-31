@@ -199,7 +199,8 @@
       '<button class="btn btn-gold btn-lg btn-block" type="submit" aria-live="polite" aria-atomic="true">' + (request ? "Request my free consult" : "Confirm my free consultation") + "</button>" +
       '<p class="bk-fine">Free &middot; No credit card &middot; ' + (request ? "Request only; no appointment reserved yet" : "Confirmed only when your booking succeeds") + "</p>" +
       "</form>" +
-      '<p class="bk-talk">Prefer to talk? Call <a href="' + telHref() + '">' + esc(PHONE) + "</a> and we\'ll book it for you.</p>";
+      '<p class="bk-talk">Prefer to talk? Call <a href="' + telHref() + '">' + esc(PHONE) + "</a> and we\'ll book it for you.</p>" +
+      '<a class="bk-cookies" data-cookie-settings href="/privacy#fig-analytics-preferences">Cookie settings</a>';
     picker.insertAdjacentHTML("afterend", html);
   }
 
@@ -296,6 +297,7 @@
     });
   }
   window.addEventListener("fig:analytics-ready", scheduleVisible);
+  window.addEventListener("fig:notice-closed", scheduleVisible);
   document.addEventListener("visibilitychange", scheduleVisible);
   window.addEventListener("scroll", scheduleVisible, {passive:true});
   window.addEventListener("resize", scheduleVisible);
@@ -436,25 +438,26 @@
           else window.gtag("event", eventName);
         }
       } catch (e) {}
-      // Only the booking API's confirmation of this time counts in PostHog.
-      // A fallback request or a generic {ok:true} response is not a reservation.
+      // The server owns PostHog's consult_booked event, even if this tab closes.
       if (!booked) measure("consult_request_attempted");
-      else if (result && result.start === st.time) measure("consult_booked");
       showDone(name, booked, result, smsAppt, motion);
     };
 
     if (st.mode === "request") return done(false);
 
-    var tracking = attribution();
+    var tracking = attribution(), measurement = {};
+    try {
+      if (tracking && typeof window.figBookingAnalytics === "function") measurement = window.figBookingAnalytics();
+    } catch (e) { /* measurement must never block booking */ }
     fetch("/api/booking", {
       method: "POST", credentials: "same-origin", referrerPolicy: "strict-origin",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify(Object.assign({ name: name, phone: phone, email: email, goal: goal, start: st.time, website: v("website"),
-        consent: true, smsAppt: smsAppt, marketing: marketing, page: (tracking && tracking.page) || location.pathname }, tracking ? tracking.utm : {}))
+        consent: true, smsAppt: smsAppt, marketing: marketing, page: (tracking && tracking.page) || location.pathname }, tracking ? tracking.utm : {}, measurement))
     })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, j: j }; }); })
       .then(function (r) {
-        if (r.status === 200 && r.j.ok) return done(true, r.j);
+        if (r.status === 200 && r.j.ok && r.j.start === st.time) return done(true, r.j);
         submitting = false;
         measure(r.status === 409 && r.j.error !== "already_booked" ? "consult_slot_taken" : "consult_booking_failed");
         btn.disabled = false; btn.textContent = label; btn.classList.remove("bk-motion");

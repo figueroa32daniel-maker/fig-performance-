@@ -374,9 +374,6 @@ dialog{color:var(--paper);background:var(--navy);border:1px solid var(--line);pa
  #booking .bk-days{margin-bottom:10px}
  #booking .bk-label{margin-bottom:5px}
  #booking .bk-day{min-height:58px;padding:3px 0;gap:1px}
- body .fig-analytics-notice:not([hidden]){display:grid;grid-template-columns:1fr minmax(266px,36%);align-items:center;gap:14px;left:max(9px,env(safe-area-inset-left));right:max(9px,env(safe-area-inset-right));padding:10px 14px;width:auto;bottom:max(6px,env(safe-area-inset-bottom))}
- body .fig-analytics-notice p{margin:0;font-size:13px}
- body .fig-analytics-notice .fig-analytics-controls button{padding-inline:6px;font-size:13px}
 }
 @media(min-width:768px) and (max-width:1050px) and (max-height:500px){
  #consult .wrap{padding-inline:max(3vw,env(safe-area-inset-left),env(safe-area-inset-right));grid-template-columns:minmax(0,1fr) minmax(522px,69%);grid-template-rows:auto 1fr;gap:10px 18px;max-width:100%}

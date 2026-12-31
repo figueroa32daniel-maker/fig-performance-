@@ -71,7 +71,7 @@
     });
   }
   var started = false, panel;
-  var names = ["$pageview","$pageleave","consultation_cta_clicked","phone_clicked","sms_clicked","email_clicked","pricing_link_clicked","consult_booked","consult_request_attempted","consult_day_selected","consult_time_selected","consult_validation_failed","consult_form_submitted"];
+  var names = ["$pageview","$pageleave","consultation_cta_clicked","phone_clicked","sms_clicked","email_clicked","pricing_link_clicked","consult_request_attempted","consult_day_selected","consult_time_selected","consult_validation_failed","consult_form_submitted"];
   // A confirmed booking and a fallback request already have separate GA events.
   var funnel = ["consult_calendar_viewed","consult_times_loaded","consult_no_times","consult_availability_failed",
     "consult_times_viewed","consult_form_started","consult_slot_taken","consult_booking_failed"];
@@ -80,6 +80,19 @@
   var mirror = funnel.concat(["consultation_cta_clicked","consult_day_selected","consult_time_selected",
     "consult_validation_failed","consult_form_submitted"]);
   var pending = [];
+  var deviceType;
+  // Reuse only the anonymous browser ID, never the booking's manage token or a person's details.
+  window.figBookingAnalytics = function () {
+    if (!eligible || !allowed()) return {};
+    var data = { analyticsConsent: true, analyticsDevice: deviceType };
+    try {
+      if (window.posthog && typeof window.posthog.get_distinct_id === "function") {
+        var id = window.posthog.get_distinct_id();
+        if (typeof id === "string" && /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(id)) data.analyticsId = id;
+      }
+    } catch (e) { /* permission is independent of SDK availability */ }
+    return data;
+  };
   function capture(name) {
     if (!eligible || !allowed() || names.indexOf(name) < 2) return;
     try {
@@ -160,6 +173,7 @@
     if(attribution.campaign) clean.utm_campaign="free_consult";
     if(attribution.account) clean.instagram_account=attribution.account;
     if (consultSource && event.event.indexOf("consult_")===0) clean.consult_source_page=consultSource;
+    if (clean.$device_type) deviceType = clean.$device_type;
     event.properties=clean;
     return event;
   }
@@ -202,11 +216,12 @@
       }
       window.dispatchEvent(new Event('fig:analytics-ready'));
     }else{
-      pending.length=0;
+      pending.length=0; deviceType=undefined;
       try{if(window.posthog&&typeof window.posthog.opt_out_capturing==='function')window.posthog.opt_out_capturing({clear_persistence:true});}catch(e){}
       clearMeasurement();
     }
     document.querySelectorAll('.fig-analytics-state').forEach(el=>{
+      el.hidden = panel.contains(el) && !blocked && !preference;
       el.textContent=blocked?'Your browser privacy signal keeps optional analytics off.':allowed()?'Optional analytics are on.':'Optional analytics are off.';
     });
     document.querySelectorAll('[data-analytics-choice]').forEach(b=>{
@@ -215,13 +230,17 @@
     });
   }
   let returnTo;
+  function dismiss(){
+    if(panel)panel.hidden=true;
+    if(returnTo){returnTo.focus({preventScroll:true});returnTo=null;}
+    window.dispatchEvent(new Event("fig:notice-closed"));
+  }
   function save(v){
     if(signal()&&v==='allow')return;
     preference=v;
     try{localStorage.setItem(key,v)}catch(e){}
     update();
-    if(panel)panel.hidden=true;
-    if(returnTo){returnTo.focus({preventScroll:true});returnTo=null;}
+    dismiss();
   }
   function drawControls(el){
     el.classList.add('fig-analytics-controls');
@@ -239,15 +258,32 @@
   panel.className='fig-analytics-notice';
   panel.hidden=!!(settings||blocked||preference);
   const msg=document.createElement('p');
-  msg.textContent='Google Analytics and PostHog use optional cookies or browser storage to measure visits and clicks. ';
-  const link=document.createElement('a');link.href='/privacy#cookies';link.textContent='Cookie policy';
+  msg.textContent='Allow optional cookies to measure visits and bookings? ';
+  const link=document.createElement('a');link.href='/privacy#cookies';link.textContent='Details';link.setAttribute('aria-label','Details about analytics cookies');
   msg.append(link);
   const choices=document.createElement('div');
-  drawControls(choices);panel.append(msg,choices);document.body.append(panel);
-  document.querySelectorAll('[data-cookie-settings]').forEach(el=>el.addEventListener('click',e=>{
-    e.preventDefault();returnTo=el;panel.hidden=false;panel.querySelector('button').focus({preventScroll:true});
-  }));
-  panel.addEventListener('keydown',e=>{if(e.key==='Escape'){panel.hidden=true;if(returnTo)returnTo.focus({preventScroll:true})}});
+  const close=document.createElement("button");
+  close.type="button";close.className="fig-cookie-close";close.textContent="×";
+  close.setAttribute("aria-label","Close without changing cookie settings");
+  close.addEventListener("click",dismiss);
+  drawControls(choices);panel.append(msg,close,choices);document.body.append(panel);
+  // The calendar renders its link dynamically. The footer link works the same way.
+  document.addEventListener('click',e=>{
+    const el=e.target.closest && e.target.closest('[data-cookie-settings]');
+    if(!el)return;
+    e.preventDefault();returnTo=el;panel.hidden=false;
+    choices.querySelector('.fig-analytics-state').hidden=false;
+    choices.querySelector('button:enabled').focus({preventScroll:true});
+  });
+  panel.addEventListener('keydown',e=>{if(e.key==='Escape')dismiss()});
+  // Keep keyboard focus clear of the notice, including the last form controls.
+  document.addEventListener('focusin', e=>{
+    if(panel.hidden || panel.contains(e.target) || !e.target.getBoundingClientRect)return;
+    const rect=e.target.getBoundingClientRect(), banner=panel.getBoundingClientRect();
+    if(rect.right>banner.left && rect.left<banner.right && rect.bottom>banner.top && rect.top<banner.bottom) {
+      e.target.scrollIntoView({block:"center",behavior:"instant"});
+    }
+  });
   window.addEventListener('storage',e=>{
     if(e.key!==key&&e.key!==null)return;
     preference=readChoice();update();panel.hidden=!!(settings||blocked||preference);

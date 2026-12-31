@@ -153,8 +153,30 @@
         ac.appendChild(li);
       });
       loadBots();
+      loadInstagram();
     });
   }
+  function loadInstagram() {
+    var rows = $("td-ig-rows"), summary = $("td-ig-summary");
+    if (!rows) return;
+    var table = rows.closest("table");
+    return api("GET", { view:"instagram" }).then(function (r) {
+      if (r.status !== 200 || !Array.isArray(r.j.profiles)) throw new Error();
+      rows.textContent = "";
+      r.j.profiles.forEach(function (profile) {
+        var tr = el("tr"), account = el("th", "", "@" + profile.account);
+        account.scope = "row";
+        tr.append(account, el("td", "", String(profile.opens)), el("td", "", String(profile.booked)));
+        rows.appendChild(tr);
+      });
+      summary.textContent = "Last 30 days, including today";
+      table.hidden = false;
+    }).catch(function () {
+      table.hidden = true;
+      summary.textContent = "Instagram totals are unavailable right now.";
+    });
+  }
+
   /* AI bot visits, last 7 days. Separate from the rest of Today so a problem here never hides the schedule. */
   function loadBots() {
     var sum = $("td-bots-sum"), ol = $("td-bots");

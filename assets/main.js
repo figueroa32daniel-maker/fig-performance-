@@ -8,7 +8,7 @@ var CONFIG = {
   PHONE: "(714) 396-7178",            // display format; links use +1 digits
   EMAIL: "trainat@figperformance.com",
   FORM_ENDPOINT: "https://formsubmit.co/ajax/figueroa32daniel@gmail.com",
-  POLICY_VERSION: "2026-12-24.1"         // bump when privacy/terms/consent text changes
+  POLICY_VERSION: "2026-12-30.1"         // bump when privacy/terms/consent text changes
 };
 
 (function () {
@@ -264,6 +264,6 @@ window.addEventListener("fig:attribution",function () {
 (function () {
   if(window.__figAnalyticsScript) return;
   window.__figAnalyticsScript=true;
-  var css=document.createElement("link");css.rel="stylesheet";css.href="/assets/fig-analytics.css?v=1129794edb";document.head.appendChild(css);
-  var js=document.createElement("script");js.src="/assets/fig-analytics.js?v=b164c4ec8d";js.async=true;document.head.appendChild(js);
+  var css=document.createElement("link");css.rel="stylesheet";css.href="/assets/fig-analytics.css?v=d1e1577e0d";document.head.appendChild(css);
+  var js=document.createElement("script");js.src="/assets/fig-analytics.js?v=e447570d0c";js.async=true;document.head.appendChild(js);
 })();

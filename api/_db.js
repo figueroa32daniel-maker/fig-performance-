@@ -30,9 +30,9 @@ function url() { return process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS
 function token() { return process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN || ""; }
 function configured() { return !!(url() && token()); }
 
-async function pipeline(cmds) {
+async function pipeline(cmds, signal) {
   const r = await fetch(url().replace(/\/$/, "") + "/pipeline", {
-    method: "POST", headers: { Authorization: "Bearer " + token(), "Content-Type": "application/json" }, body: JSON.stringify(cmds)
+    method: "POST", headers: { Authorization: "Bearer " + token(), "Content-Type": "application/json" }, body: JSON.stringify(cmds), signal
   });
   if (!r.ok) throw Object.assign(new Error("db " + r.status), { code: 503 });
   const j = await r.json();

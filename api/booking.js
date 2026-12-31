@@ -13,6 +13,8 @@ const sms = require("./_sms.js");
 const db = require("./_db.js");
 const bland = require("./_bland.js");
 
+const analytics = require("./_consultAnalytics.js");
+
 const SITE = "https://www.figperformance.com";
 const CONSENT_VERSION = "2026-11-24.1";      // bump when the wording next to the booking button changes
 
@@ -93,11 +95,17 @@ async function book(req, res, b) {
     if (cur && cur.status === "booked" && Date.parse(cur.start) > Date.now()) return send(res, 409, { error: "already_booked" });
   }
 
+  const measurement = analytics.attribution(req, b);
+  const account = measurement && measurement.properties.instagram_account;
   const rec = await db.createBooking({
+    ...(account ? { instagramAccount: account } : {}),
     name, phone, email, goal, start,
-    source: [clean(b.utm_source, 60), clean(b.utm_medium, 60), clean(b.utm_campaign, 60)].filter(Boolean).join(" / ") || "website"
+    source: measurement && [clean(b.utm_source, 60), clean(b.utm_medium, 60), clean(b.utm_campaign, 60)].filter(Boolean).join(" / ") || "website"
   });
   if (!rec) return send(res, 409, { error: "taken" });
+
+  // The reservation is durable. Run metrics alongside the existing work, even if the tab closes.
+  const measured = analytics.confirmed(measurement).catch(() => console.warn("Consult metrics unavailable"));
 
   // The consent record: what they agreed to, when, and from where. Kept with the lead.
   const now = new Date().toISOString();
@@ -117,6 +125,7 @@ async function book(req, res, b) {
   const w = sms.when(start);
   await danHeadsUp(rec);
   await tellDanIf("New consult booked: " + name + ", " + w.day + " " + w.time + ", " + sms.prettyPhone(phone) + (goal ? ". Goal: " + goal.slice(0, 80) : ""), start);
+  await measured;
   return send(res, 200, { ok: true, start, texting: texted, manage_url: "/manage?t=" + rec.id });
 }
 

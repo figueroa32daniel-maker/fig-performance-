@@ -383,6 +383,10 @@ module.exports = async function handler(req, res) {
           sessions: ses.map(s => ({ id: s.id, name: s.name, phone: s.phone, start: s.start, fixed: !!s.fixed, by: s.by || "", counted: !!s.counted, completedAt: s.completedAt })),
           consults: bks.filter(b => b.status !== "cancelled").map(b => ({ id: b.id, name: b.name, phone: b.phone, start: b.start, status: b.status, confirmed: !!b.confirmed })) });
       }
+      if (q.get("view") === "instagram") {
+        if (!db.configured()) return send(res, 503, { error: "not_configured" });
+        return send(res, 200, await require("./_consultAnalytics.js").summary(Date.now()));
+      }
       if (q.get("view") === "bots") {
         if (!db.configured()) return send(res, 503, { error: "not_configured", need: "DATABASE" });
         return send(res, 200, await bots.week(Date.now()));

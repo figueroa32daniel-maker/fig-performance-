@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="stylesheet" href="/assets/styles.css?v=59">
   <link rel="stylesheet" href="/assets/editorial.css?v=5">
-  <link rel="stylesheet" href="/assets/inbox.css?v=9">
+  <link rel="stylesheet" href="/assets/inbox.css?v=3766270574">
 </head>
 <body class="inbox-page ed">
   <header class="ib-top">
@@ -108,6 +108,16 @@
       <section class="td-block" aria-labelledby="td-act-h">
         <h2 id="td-act-h">What the assistant did</h2>
         <ol class="td-feed" id="td-act"></ol>
+      </section>
+
+      <section class="td-block" aria-labelledby="td-ig-h">
+        <h2 id="td-ig-h">Instagram consults</h2>
+        <p class="ib-help" id="td-ig-summary" role="status">Last 30 days, including today</p>
+        <table class="td-ig" aria-labelledby="td-ig-h" hidden>
+          <thead><tr><th scope="col">Account</th><th scope="col">Link opens</th><th scope="col">Booked</th></tr></thead>
+          <tbody id="td-ig-rows"></tbody>
+        </table>
+        <p class="ib-help">Opens include repeat taps. Bookings count new online consults attributed to a bio link with analytics permission. <a href="https://us.posthog.com/project/858644/insights/hES1MdtF" target="_blank" rel="noopener noreferrer">View visits in PostHog</a></p>
       </section>
 
       <section class="td-block" aria-labelledby="td-bots-h">
@@ -215,6 +225,6 @@
       <label class="ib-block">Client training sessions (1 hour)<input id="ib-feed" type="text" readonly></label>
     </section>
   </main>
-  <script src="/assets/inbox.js?v=18" defer></script>
+  <script src="/assets/inbox.js?v=c3d9aceaf0" defer></script>
 </body>
 </html>

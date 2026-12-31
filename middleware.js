@@ -1,6 +1,6 @@
 /*
  * Counts visits from AI bots, so Dan can see which AI tools read the site (inbox, Today tab).
- * Normal visitors pass straight through: nothing about them is stored. For a bot we keep only its
+ * The two Instagram short links also keep daily totals, without visitor identifiers. For a bot we keep only its
  * name, the page and the day, for 100 days. No IP addresses. Counting runs after the page is on its
  * way, and any failure here is ignored, so it can never hold up or break a page.
  * Bots name themselves, so a fake one can slip in: treat the counts as a guide.
@@ -37,8 +37,47 @@ async function count(bot, path) {
   } catch (e) { /* counting is optional */ }
 }
 
+// These URLs are published in Instagram. Rebuild the whole destination so the
+// app's own utm_content=link_in_bio cannot replace the profile label.
+const PROFILE = new Map([["/ig/fig", "figperformance"], ["/ig/dan", "coachdanielfigueroa"]]);
+const PREVIEW = /bot|crawler|spider|facebookexternalhit|meta-external|preview|unfurl|headless|slurp|whatsapp|curl\/|wget\//i;
+
+async function countOpen(account, test) {
+  try {
+    const day = new Intl.DateTimeFormat("en-CA", { timeZone:"America/Los_Angeles", year:"numeric", month:"2-digit", day:"2-digit" }).format(new Date());
+    const prefix = test ? "ig:qa:" : process.env.VERCEL_ENV === "production" ? "ig:daily:" : "ig:dev:";
+    const key = prefix + day;
+    // Only fixed hash fields and one key per Pacific day. No cookies, IP, URL or user agent stored.
+    const result = await redis([["HINCRBY",key,"open:"+account,"1"], ["EXPIRE",key,test ? "300" : "2592000"]]);
+    return !!(result && result[0]?.result > 0 && +result[1]?.result === 1);
+  } catch { return false; }
+}
+
+async function instagram(request, context, url, account) {
+  const headers = new Headers({
+    Location: new URL("/?utm_source=ig&utm_medium=social&utm_campaign=free_consult&utm_content=" + account + "#consult",url.origin).href,
+    "Cache-Control":"private, no-store", "Referrer-Policy":"no-referrer"
+  });
+  const h = request.headers, agent = h.get("user-agent") || "";
+  const purpose = [h.get("purpose"), h.get("sec-purpose"), h.get("x-purpose"), h.get("x-moz")].join(" ");
+  if (request.method === "GET" && agent && !PREVIEW.test(agent) && !BOTS.some(b=>agent.toLowerCase().includes(b.toLowerCase())) &&
+      !/preview|prefetch|prerender/i.test(purpose) && (!h.get("sec-fetch-dest") || h.get("sec-fetch-dest")==="document") &&
+      h.get("sec-gpc") !== "1" && h.get("dnt") !== "1") {
+    // Smoke tests can confirm a write to a separate short-lived counter. Never expose real totals.
+    if (url.searchParams.get("fig_qa") === "1") {
+      headers.set("X-Fig-Test-Counter", await countOpen(account,true) ? "ok" : "unavailable");
+    } else {
+      try { context.waitUntil(countOpen(account,false)); } catch { /* still redirect */ }
+    }
+  }
+  return new Response(null,{status:307, headers});
+}
+
 export default function middleware(request, context) {
   try {
+    const url = new URL(request.url);
+    const account = PROFILE.get(url.pathname.toLowerCase().replace(/\/$/, ""));
+    if (account && (request.method === "GET" || request.method === "HEAD")) return instagram(request, context, url, account);
     const ua = (request.headers.get("user-agent") || "").toLowerCase();
     const bot = BOTS.find(b => ua.includes(b.toLowerCase()));
     if (!bot) return;
