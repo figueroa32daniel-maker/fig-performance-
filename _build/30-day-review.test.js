@@ -7,7 +7,7 @@ const day = 86400000, now = Date.parse("2027-01-31T18:30:00Z"), end = now - 30 *
 const phone = "+12025550143", id = "s_" + "a".repeat(24);
 const settings = { review: {link:"https://search.google.com/local/writereview?placeid=example"} };
 const text = "Hi {first}, it's Dan at FIG Performance. Would you share an honest Google review of your first month? https://www.figperformance.com/review Reply STOP to opt out.";
-async function setup(t, approved=true) {
+async function setup(t, approved=true, checked=true) {
   const kv = new Map(), mock = { clients:[{phone, name:"Alex Sample", joinedAt:"2026-12-31T01:30:00Z"}], sent:[], needs:[], lead:{consent:{marketingTexts:true}}, history:{ok:true,j:{messages:[]}} };
   const iso = n=>new Date(n).toISOString();
   kv.set("ses:"+id,JSON.stringify({id,phone,start:iso(end-3600000)}));
@@ -23,6 +23,7 @@ async function setup(t, approved=true) {
   t.mock.method(db,"getJSON",async k=>JSON.parse(kv.get(k)||"null"));
   t.mock.method(db,"setJSON",async(k,v)=>kv.set(k,JSON.stringify(v)));
   t.mock.method(db,"clients",async()=>mock.clients);
+  t.mock.method(db,"settings",async()=>db.cleanSettings(settings));
   t.mock.method(db,"getLead",async()=>mock.lead);
   t.mock.method(db,"logActivity",async()=>{});
   t.mock.method(db,"addNeed",async n=>mock.needs.push(n));
@@ -32,6 +33,7 @@ async function setup(t, approved=true) {
   if (approved)await reviews.setApproval(true,text,end-1);
   assert.equal(await reviews.markSession(id,end-1),null);
   await reviews.markSession(id,end);
+  if (approved && checked) assert.equal(await reviews.checkGoogle(id,"Alex Sample",true,now-3600000),true);
   assert.equal(mock.sent.length,0);
   return Object.assign(mock,{kv});
 }
@@ -70,7 +72,7 @@ for(const [reason,change] of Object.entries({
   "wrong phone":m=>m.kv.set("ses:"+id,JSON.stringify({...JSON.parse(m.kv.get("ses:"+id)),phone:"other"})),
   "enabled after due date":()=>reviews.setApproval(true,text,now+1),
   "changed approval":m=>m.kv.set("review:day30:approval",JSON.stringify({text:"older",since:end})),
-}))test("skips "+reason,async t=>{const m=await setup(t);await change(m);await reviews.run(settings,now+day);assert.deepEqual(m.sent,[])});
+}))test("skips "+reason,async t=>{const m=await setup(t);await change(m);await reviews.run(settings,now);await reviews.run(settings,now+day);assert.deepEqual(m.sent,[])});
 test("no stale requests, disabled links, or quiet hours",async t=>{
   const m=await setup(t);
   await reviews.run(settings,now+2*day);
@@ -89,7 +91,6 @@ test("only a signed-in explicit approval can turn it on, and logging an email se
   process.env.INBOX_PASSWORD="sample-only-staff-password";
   t.after(()=>{if(old===undefined)delete process.env.INBOX_PASSWORD;else process.env.INBOX_PASSWORD=old});
   t.mock.method(db,"configured",()=>true);
-  t.mock.method(db,"settings",async()=>db.cleanSettings(settings));
   t.mock.method(db,"over",async()=>false);
   t.mock.method(sms,"secret",()=>"only-for-in-memory-test");
   let cookie="";
@@ -101,6 +102,7 @@ test("only a signed-in explicit approval can turn it on, and logging an email se
   }
   const action="review_automation";
   assert.equal((await post({action,enable:true,text})).status,401);
+  assert.equal((await post({action:"review_google_check",id,name:"Alex Sample",clear:true})).status,401);
   assert.equal((await post({action:"login",password:process.env.INBOX_PASSWORD})).ok,true);
   assert.equal((await post({action:"settings",settings:{...settings,reviewAutomation:{active:true}}})).ok,true);
   assert.equal((await reviews.status()).active,false);
@@ -109,4 +111,46 @@ test("only a signed-in explicit approval can turn it on, and logging an email se
   assert.equal((await post({action:"review_email_record",phone})).clients[0].reviewAsked!==null,true);
   assert.equal((await post({action,enable:false})).reviewAutomation.active,false);
   assert.deepEqual(m.sent,[]);
+});
+test("read-only preview uses next daily run, not the first day or the first session time", async t=>{
+  const m=await setup(t,true,false);
+  const before=JSON.stringify([...m.kv]);
+  const first=(await reviews.schedule(settings,now-8*day)).rows[0];
+  assert.equal(first.at,now);assert.equal(first.today,false);assert.equal(first.id,undefined);
+  assert.equal(first.verified,false);assert.equal(first.name,"Alex Sample");assert.equal(first.phone,undefined);
+  assert.equal((await reviews.schedule(settings,now+1)).rows[0].at,now+day);
+  assert.equal(JSON.stringify([...m.kv]),before);
+  assert.deepEqual(m.sent,[]);
+  assert.equal(await reviews.checkGoogle(id,"Alex Sample",true,now-day),false);
+  assert.equal(await reviews.checkGoogle(id,"Different Client",true,now-20),false);
+});
+test("missing, revoked or yesterday's Google check cannot authorize delivery",async t=>{
+  const m=await setup(t,true,false);
+  await reviews.run(settings,now);
+  assert.equal(await reviews.checkGoogle(id,"Alex Sample",true,now-1),true);
+  assert.equal((await reviews.schedule(settings,now)).rows[0].verified,true);
+  await reviews.run(settings,now+day);
+  assert.equal(await reviews.checkGoogle(id,"Alex Sample",false,now),true);
+  await reviews.run(settings,now);
+  assert.deepEqual(m.sent,[]);
+});
+test("review recorded after morning check vetoes the text at send time",async t=>{
+  const m=await setup(t);
+  m.kv.set(reviews.completedKey(phone),"done");
+  assert.equal((await reviews.schedule(settings,now)).rows[0].reason,"Review marked completed");
+  assert.equal(await reviews.checkGoogle(id,"Alex Sample",true,now),false);
+  await reviews.run(settings,now);
+  assert.deepEqual(m.sent,[]);
+});
+test("preview explains exclusions without listing them as upcoming",async t=>{
+  const m=await setup(t,true,false);
+  const reason=async()=>{const item=(await reviews.schedule(settings,now)).rows[0];assert(!item.at);return item.reason};
+  m.history.j.messages=[{body:"https://figperformance.com/review"}];
+  assert.match(await reason(),/earlier text/);
+  m.lead.optedOut=true;assert.equal(await reason(),"Opted out");
+  m.lead={};assert.match(await reason(),/opt-in/);
+  m.kv.delete("review:first-session:"+phone);assert.match(await reason(),/confirmed/);
+  delete m.clients[0].joinedAt;assert.match(await reason(),/tracked/);
+  m.kv.set(reviews.requestedKey(phone),"pending");assert.match(await reason(),/Previous/);
+  m.kv.set(reviews.completedKey(phone),"yes");assert.match(await reason(),/marked completed/);
 });

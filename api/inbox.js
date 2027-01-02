@@ -319,6 +319,10 @@ module.exports = async function handler(req, res) {
         return send(res, 200, { ok: true });
       }
       if (b.action === "session_remove") return send(res, 200, { ok: await db.removeSession(b.id, b.charge === true) });
+      if (b.action === "review_google_check") {
+        const ok = await reviews.checkGoogle(b.id, b.name, b.clear);
+        return send(res, ok ? 200 : 409, { ok });
+      }
       if (b.action === "review_automation") {
         if (b.enable === true && (!sms.configured() || !(await db.settings()).review.link))
           return send(res, 409, { error: "no_link_or_texting" });
@@ -390,6 +394,10 @@ module.exports = async function handler(req, res) {
     if (req.method === "GET") {
       const q = new URL(req.url, "http://x").searchParams;
       if (!signedIn(req) && !(q.get("view") === "bots" && botKey(req))) return send(res, 401, { error: "sign_in" });
+      if (q.get("view") === "review_schedule") {
+        if (!db.configured()) return send(res, 503, { error: "not_configured", need: "DATABASE" });
+        return send(res, 200, await reviews.schedule(await db.settings()));
+      }
       if (q.get("view") === "week") {
         if (!db.configured()) return send(res, 503, { error: "not_configured", need: "DATABASE" });
         const want = /^\d{4}-\d{2}-\d{2}$/.test(q.get("start") || "") ? new Date(q.get("start") + "T20:00:00Z") : new Date();

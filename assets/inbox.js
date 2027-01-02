@@ -25,6 +25,7 @@
   }
   function setTab(name) {
     tab = name;
+    if (name !== "clients" && location.hash==="#review-schedule") history.replaceState(null, "", location.pathname+location.search);
     tabs.querySelectorAll("button").forEach(function (b) { if (b.getAttribute("data-tab") === name) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
     window.scrollTo(0, 0);
     if (name === "today") loadToday(); else if (name === "texts") start(); else if (name === "schedule") loadSchedule(); else if (name === "week") loadWeek(); else if (name === "clients") loadClients(); else loadSettings();
@@ -510,11 +511,66 @@
   });
 
   /* ----- Clients tab ----- */
+  var reviewPanel = $("review-schedule"), reviewSerial = 0;
+  var scheduledTime = new Intl.DateTimeFormat("en-US", { timeZone:"America/Los_Angeles", weekday:"short",
+    month:"short", day:"numeric", year:"numeric", hour:"numeric", minute:"2-digit", timeZoneName:"short" });
+  function loadReviewSchedule() {
+    if (!reviewPanel.open || tab !== "clients") return;
+    var serial = ++reviewSerial, summary = $("review-summary"), next = $("review-next"), reasons = $("review-reasons");
+    summary.textContent = "Checking schedule…"; next.textContent = ""; reasons.textContent = "";
+    $("review-skips").hidden = true;
+    api("GET", {view:"review_schedule"}).then(function (r) {
+      if (serial !== reviewSerial || !handle(r)) return;
+      if (!Array.isArray(r.j.rows)) throw new Error("unavailable");
+      var upcoming = r.j.rows.filter(function (x) { return x.at; }).sort(function (a,b) { return a.at-b.at; });
+      summary.textContent = (r.j.active ? "On" : "Paused") + " · " + (upcoming.length ? upcoming.length + " upcoming" : "No texts scheduled");
+      var groups = {};
+      r.j.rows.forEach(function (x) {
+        if (x.reason) (groups[x.reason] || (groups[x.reason]=[])).push(x.name);
+      });
+      Object.keys(groups).forEach(function (why) {
+        reasons.appendChild(el("strong","",why+" ("+groups[why].length+")"));
+        reasons.appendChild(el("p","ib-help",groups[why].join(", ")));
+      });
+      var skipCount = r.j.rows.length-upcoming.length;
+      $("review-skips").hidden = !skipCount;
+      $("review-skips-count").textContent = "Not scheduled ("+skipCount+")";
+      upcoming.forEach(function (x) {
+        var row=el("div","ib-review-item");
+        row.appendChild(el("strong","",x.name));
+        row.appendChild(el("div","",scheduledTime.format(x.at)));
+        row.appendChild(el("div","ib-help",x.verified ? "Google checked today" : x.today ? "Held until Google is checked" : "Google check on send day"));
+        if (x.today) {
+          var button=el("button","ib-link",x.verified ? "Hold text" : "Checked Google and found no match");
+          button.type="button";
+          button.setAttribute("aria-label",button.textContent+" for "+x.name);
+          button.addEventListener("click",function () {
+            button.disabled=true;
+            api("POST",{action:"review_google_check",id:x.id,name:x.name,clear:!x.verified}).then(function (result) {
+              if (!result.j.ok) throw new Error("changed");
+              loadReviewSchedule();
+            }).catch(function () { button.textContent="Could not confirm. Refresh schedule."; });
+          });
+          row.appendChild(button);
+        }
+        next.appendChild(row);
+      });
+    }).catch(function () { if (serial===reviewSerial) summary.textContent="Schedule unavailable. Refresh to try again."; });
+  }
+  reviewPanel.addEventListener("toggle",loadReviewSchedule);
+  $("review-refresh").addEventListener("click",loadReviewSchedule);
+  function openSchedule() {
+    if (location.hash!=="#review-schedule") return;
+    if (tab!=="clients") setTab("clients");
+    if (!reviewPanel.open) reviewPanel.open=true;
+  }
+  window.addEventListener("hashchange",openSchedule);
   function loadClients() {
     api("GET", { view: "week" }).then(function (r) { if (!handle(r)) return; show("clients"); monthCount = r.j.month || {}; hasReviewLink = !!r.j.reviewLink; renderClients(r.j.clients, r.j.texting); });
   }
   var monthCount = {}, hasReviewLink = false;
   function renderClients(list, texting) {
+    loadReviewSchedule();
     var box = $("ib-cl-list"); box.textContent = "";
     if (!list.length) box.appendChild(el("p", "ib-help", "No clients yet."));
     list.forEach(function (c) {
@@ -756,7 +812,7 @@
     btn.disabled = true; st.className = "ib-status"; st.textContent = "";
     api("POST", { action: "login", password: $("ib-pw").value }).then(function (r) {
       btn.disabled = false; $("ib-pw").value = "";
-      if (r.status === 200) { signedIn = true; return setTab("today"); }
+      if (r.status === 200) { signedIn = true; return setTab(location.hash==="#review-schedule" ? "clients" : "today"); }
       if (r.status === 503) return handle(r);
       st.className = "ib-status err"; st.textContent = r.status === 429 ? "Too many tries. Wait 10 minutes and try again." : "That password isn't right.";
     });
@@ -774,5 +830,5 @@
       }, 20000);
     });
   }
-  setTab("today");
+  if (location.hash==="#review-schedule") openSchedule(); else setTab("today");
 })();

@@ -237,3 +237,14 @@ a.ib-link { padding: 0 8px; min-width: 44px; justify-content: center; }
 #ib-day30-preview { font-size: .94rem; overflow-wrap: anywhere; margin: 12px 0 18px; border-left: 3px solid var(--gold); padding-left: 14px; line-height: 1.55; }
 #ib-review-plan button { white-space: normal; max-width: 100%; }
 #ib-review-plan ~ h3 { margin: 20px 0 6px; font-size: 1rem; font-family: inherit; }
+
+#review-schedule { margin: 12px 0 20px; border: 1px solid var(--line); border-radius: 8px; overflow-wrap: anywhere; }
+#review-schedule summary { min-height: 46px; padding: 12px 14px; font-size: .96rem; font-weight: 650; cursor: pointer; }
+#review-schedule summary:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
+.review-schedule-body { padding: 10px 14px 6px; }
+.review-schedule-body, .ib-review-item, #review-skips { border-top: 1px solid var(--line); }
+.ib-review-item { padding: 12px 0; }
+.ib-review-item .ib-help { margin: 2px 0; }
+#review-skips summary { padding-left: 0; }
+#review-reasons strong { font-size: .9rem; }
+#review-reasons p { margin: 4px 0 14px; }
