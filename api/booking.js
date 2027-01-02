@@ -78,7 +78,7 @@ async function book(req, res, b) {
     return send(res, 429, { error: "slow_down" });
   }
   const name = clean(b.name, 80), email = clean(b.email, 254).toLowerCase(), phone = sms.usPhone(b.phone);
-  const goal = clean(b.goal, 500), start = clean(b.start, 40);
+  const goal = clean(b.goal, 850), start = clean(b.start, 40);
   if (name.length < 2) return send(res, 400, { error: "name" });
   if (!phone) return send(res, 400, { error: "phone" });
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return send(res, 400, { error: "email" });
@@ -124,7 +124,7 @@ async function book(req, res, b) {
   const texted = canText(lead) ? await sendBookingTexts(rec, false) : false;
   const w = sms.when(start);
   await danHeadsUp(rec);
-  await tellDanIf("New consult booked: " + name + ", " + w.day + " " + w.time + ", " + sms.prettyPhone(phone) + (goal ? ". Goal: " + goal.slice(0, 80) : ""), start);
+  await tellDanIf("New consult booked: " + name + ", " + w.day + " " + w.time + ", " + sms.prettyPhone(phone) + (goal ? ". " + goal.slice(0, 240) : ""), start);
   await measured;
   return send(res, 200, { ok: true, start, texting: texted, manage_url: "/manage?t=" + rec.id });
 }

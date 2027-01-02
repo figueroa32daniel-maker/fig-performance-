@@ -163,7 +163,7 @@
         existing.querySelector(".bk-summary").hidden = true;
         existing.elements.when.closest("label").hidden = false;
         existing.elements.when.required = true;
-        existing.querySelector("[type=submit]").textContent = "Request my free consult";
+        existing.querySelector("[type=submit]").textContent = "Request my free first visit";
         existing.querySelector(".bk-fine").textContent = "Free · No credit card · Request only. No appointment reserved yet.";
       }
       return;
@@ -179,11 +179,12 @@
         '<label class="bk-field"><span>Mobile phone</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(714) 555-0123" required>' +
           '<small class="bk-note">Required for your booking. Appointment texts are optional.</small></label>' +
         '<label class="bk-field bk-wide"' + (request ? '' : ' hidden') + '><span>Best day and time for you</span><input name="when" maxlength="120" placeholder="e.g. Tuesday after 5 PM"' + (request ? ' required' : '') + '></label>' +
+        '<label class="bk-field bk-wide"><span>What made you start looking for a trainer now?</span><textarea name="why" rows="2" maxlength="250" required></textarea></label>' +
+        '<label class="bk-field bk-wide"><span>What would you like to be able to do?</span><textarea name="want" rows="2" maxlength="250" required></textarea></label>' +
+        '<label class="bk-field bk-wide"><span>What has been most frustrating so far?</span><textarea name="hard" rows="2" maxlength="250" required></textarea></label>' +
         '<div class="bk-wide bk-extras">' +
-          '<button type="button" class="bk-more" data-more="goal" aria-expanded="false">+ Add your goal <i>(optional)</i></button>' +
           '<button type="button" class="bk-more" data-more="email" aria-expanded="false">+ Add email for a calendar invite <i>(optional)</i></button>' +
         "</div>" +
-        '<label class="bk-field bk-wide" data-extra="goal" hidden><span>Your goal</span><textarea name="goal" rows="2" maxlength="500" placeholder="e.g. get stronger for a hiking trip"></textarea></label>' +
         '<label class="bk-field bk-wide" data-extra="email" hidden><span>Email</span><input name="email" type="email" autocomplete="email" maxlength="254"></label>' +
         '<input name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">' +
       "</div>" +
@@ -196,7 +197,7 @@
       "</details>" +
       '<p class="consent">By booking, you agree to our <a href="/privacy">Privacy Policy</a> and <a href="/terms#sms">Terms, including the text message terms</a>. We never sell or share your number or text opt-in with anyone for their marketing.</p>' +
       '<p class="form-status" role="alert" tabindex="-1"></p>' +
-      '<button class="btn btn-gold btn-lg btn-block" type="submit" aria-live="polite" aria-atomic="true">' + (request ? "Request my free consult" : "Confirm my free consultation") + "</button>" +
+      '<button class="btn btn-gold btn-lg btn-block" type="submit" aria-live="polite" aria-atomic="true">' + (request ? "Request my free first visit" : "Confirm my free first visit") + "</button>" +
       '<p class="bk-fine">Free &middot; No credit card &middot; ' + (request ? "Request only; no appointment reserved yet" : "Confirmed only when your booking succeeds") + "</p>" +
       "</form>" +
       '<p class="bk-talk">Prefer to talk? Call <a href="' + telHref() + '">' + esc(PHONE) + "</a> and we\'ll book it for you.</p>" +
@@ -322,7 +323,7 @@
 
   root.addEventListener("input", function (e) {
     var f = e.target.closest(".bk-form"); if (!f) return;
-    if (!formStarted && analyticsAllowed() && ["name","phone","when","email","goal"].indexOf(e.target.name) >= 0) {
+    if (!formStarted && analyticsAllowed() && ["name","phone","when","email","why","want","hard"].indexOf(e.target.name) >= 0) {
       formStarted = true; measure("consult_form_started");
     }
     if (e.target.hasAttribute("aria-invalid")) {
@@ -391,12 +392,18 @@
     var status = form.querySelector(".form-status");
     if (btn.disabled || submitting || (st.mode === "pick" && !st.time)) return;
     var v = function (n) { var el = form.elements[n]; return el ? String(el.value || "").trim() : ""; };
-    var name = v("name"), phone = v("phone"), email = v("email"), goal = v("goal"), when = v("when");
+    var name = v("name"), phone = v("phone"), email = v("email"), when = v("when");
+    var why = v("why"), want = v("want"), hard = v("hard");
+    // One line, so the answers reach the inbox, calendar, alerts and email through the existing goal field.
+    var goal = "Wants to: " + want + " | Why now: " + why + " | Most frustrating: " + hard;
     var err = null, bad = null;
     if (name.length < 2) { err = "Please enter your name."; bad = "name"; }
     else if (digits(phone).length !== 10) { err = "Please enter a 10-digit mobile number so we can contact you about your consultation."; bad = "phone"; }
     else if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err = "Please check your email, or leave it blank."; bad = "email"; }
     else if (st.mode === "request" && when.length < 2) { err = "Tell us a day and time that suits you."; bad = "when"; }
+    else if (why.length < 2) { err = "Please tell us what made you start looking now. A few words is fine."; bad = "why"; }
+    else if (want.length < 2) { err = "Please tell us what you’d like to be able to do. A few words is fine."; bad = "want"; }
+    else if (hard.length < 2) { err = "Please tell us what has been most frustrating. A few words is fine."; bad = "hard"; }
     clearFieldErrors(form);
     if (err) { measure("consult_validation_failed"); fieldError(form, bad, err); return; }
     if (v("website")) return;                                    // bot
@@ -413,7 +420,7 @@
     var marketing = !!(form.elements.marketing && form.elements.marketing.checked);
     var smsAppt = !!(form.elements.smsAppt && form.elements.smsAppt.checked);
     var lead = {
-      "Name": name, "Mobile": phone, "Email": email || "(not given)", "Goal": goal || "(not given)",
+      "Name": name, "Mobile": phone, "Email": email || "(not given)", "Wants to": want, "Why now": why, "Most frustrating": hard,
       "Consent": "Appointment texts: " + (smsAppt ? "YES (ticked the box)" : "no (call or email only)") + ". Marketing texts: " + (marketing ? "YES (ticked the optional box)" : "no") + ". Policy version " + POLICY,
       "Submitted from": "figperformance.com booking",
       _template: "table", _captcha: "false", _cc: "trainat@figperformance.com"
