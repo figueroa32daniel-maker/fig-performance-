@@ -21,7 +21,7 @@ photo = f"""<figure class="case-photo">
     <source type="image/webp" srcset="/assets/case-studies/joanna-480.webp 480w, /assets/case-studies/joanna.webp 960w" sizes="{sizes}">
     <img src="/assets/case-studies/joanna.jpg" srcset="/assets/case-studies/joanna-480.jpg 480w, /assets/case-studies/joanna.jpg 960w" sizes="{sizes}" width="{W}" height="{H}" loading="lazy" decoding="async" alt="Joanna, Fig Performance client: progress photos, before on the left and after on the right">
   </picture>
-  <figcaption>Before and after, shared with Joanna&rsquo;s permission. Joanna tracks in kilograms (103 kg and 55 kg), so the weight labels on the photo were converted to pounds. Dates are day.month.year. Individual results vary.</figcaption>
+  <figcaption>Joanna recorded her weight in kilograms (103 kg and 55 kg). The photo shows the equivalent weights in pounds. Dates are in day.month.year format.</figcaption>
 </figure>
 """
 
@@ -46,7 +46,7 @@ body = """<p class="legal-intro">Joanna, 41, works in the corporate medical devi
 <p>A demanding career does not have to come at the expense of your health. It takes a strategy that works around your life, not the other way around. If your calendar is the reason nothing has stuck, read about <a href="/strength-training-for-weight-loss">strength training for weight loss</a> or see how other busy clients did it, like <a href="/case-studies/greg">Greg</a> and <a href="/case-studies/karen">Karen</a>.</p>
 """ + review(5) + """<h2 id="more">Other client stories</h2>
 <ul><li><a href="/case-studies/rosa">Rosa, 43</a>: 205 to 169 lb in 11 months</li><li><a href="/case-studies/ray">Ray, 64</a>: 218 to 183 lb in 10 months</li><li><a href="/case-studies/greg">Greg, 55</a>: 232 to 205 lb in 8 months</li></ul>
-<p><a href="/case-studies">All the case studies</a>, or <a href="/personal-training-placentia">how one-on-one training works</a>. Individual results vary.</p>
+<p><a href="/case-studies">All the case studies</a>, or <a href="/personal-training-placentia">how one-on-one training works</a>.</p>
 
 """ + CTA
 
@@ -54,7 +54,7 @@ faqs = [
     ("Can you lose weight with a demanding job and a lot of travel?",
      "Many of our clients do. The plan is built around your schedule, with training and nutrition habits that still work in your busiest weeks, instead of a program that needs a quiet calendar."),
     ("Can training fit around meetings, deadlines and travel?",
-     "Yes. Joanna trains in person once a week and online the rest of the week, so her plan travels with her. Individual results vary."),
+     "Yes. Joanna trains in person once a week and online the rest of the week, so her plan travels with her."),
     ("Do I need to follow a strict diet?",
      "No. Joanna did not want a restrictive diet. The focus was better nutritional habits, accountability and consistency, one day at a time."),
     ("How do I start?",

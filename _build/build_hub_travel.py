@@ -26,7 +26,6 @@ body = f"""<p class="legal-intro">Your routine does not fall apart because you l
 <p>Hotel breakfasts, airport gates and client dinners are where most travelers lose the week. We work out what to order at the places you already go, instead of asking you to eat differently than the people you are with. For the full rules, read <a href="/eating-on-the-road-for-work">how to eat on the road for work</a>. For a starting point, see our guides to <a href="/eat-out-lose-fat">eating out and still losing fat</a> and <a href="/high-protein-fast-food-after-40">high-protein fast food after 40</a>.</p>
 
 <h2 id="proof">Clients with the same schedule</h2>
-<p>These are real clients who gave permission to share their stories. Individual results vary.</p>
 <ul>
 <li><a href="/case-studies/greg"><strong>Greg, 55, regional sales leader.</strong></a> Lost 27 pounds in 8 months, from 232 to 205. He booked two early studio sessions on the days he was in town and kept a short dumbbell workout for travel.</li>
 <li><a href="/case-studies/karen"><strong>Karen, 53, enterprise sales leader.</strong></a> Lost 24 pounds in 9 months, from 176 to 152. She started with two studio sessions on the mornings she worked from home and had a short workout for conference weeks.</li>

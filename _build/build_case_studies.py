@@ -37,8 +37,6 @@ def photo(slug, name):
             f'width="{w}" height="{h}" loading="lazy" decoding="async" '
             f'alt="{name}, Fig Performance client: progress photos, before on the left and after on the right">\n'
             f'  </picture>\n'
-            f'  <figcaption>Before and after, shared with {name}\u2019s permission. '
-            f'Individual results vary.</figcaption>\n'
             f'</figure>\n\n')
 
 

@@ -26,7 +26,7 @@ body = f"""<p class="legal-intro">When work gets crazy, I focus on protein. It i
 <p>When you are staying somewhere new and do not want to drive around looking for food, make one trip to the grocery store. Buy ready-to-eat proteins and carbs that need no cooking: prepackaged, pre-cooked, easy. Then you have what you need in the room for the whole trip. For more, see our guides to <a href="/eat-out-lose-fat">eating out and still losing fat</a> and <a href="/high-protein-fast-food-after-40">high-protein fast food after 40</a>.</p>
 
 <h2 id="results">What it looks like in practice</h2>
-<p>Teresa, one of our clients, lost 2 pounds during a week away. Her main change was getting more protein in. Individual results vary.</p>
+<p>Teresa, one of our clients, lost 2 pounds during a week away. Her main change was getting more protein in.</p>
 <p>Protein keeps you fuller, and when you feel full you eat less without trying. It is also what maintains muscle and helps you build it, which is why it is the first thing I protect when work and travel take over.</p>
 <p>If you travel for work and want a plan built around it, see <a href="/personal-training-business-travelers">personal training for business travelers</a>, and the <a href="/hotel-workout">hotel workout guide</a> for what to do once you have eaten.</p>
 {CTA}"""
