@@ -83,13 +83,16 @@ async function guide(res, b) {
   if (!g) return sorry(res, 400, "We couldn&rsquo;t tell which guide you wanted.");
   if (!mail.EMAIL.test(email)) return sorry(res, 400, "Please check your email address.");
   const optin = b.optin === "yes";                   // never assume yes
-  await save("guide", Object.assign({ name: email, email, what: g.name }, optin ? { optin: true } : {}), [["Email", email], ["Guide", g.name],
+  const saved = await save("guide", Object.assign({ name: email, email, what: g.name }, optin ? { optin: true } : {}), [["Email", email], ["Guide", g.name],
     ["Email list", optin ? "YES, checked the box: \u201C" + OPTIN + "\u201D" : "No, did not check the box"]]);
   if (mail.configured() && !(await db.over("guide:" + crypto.createHash("sha256").update(email).digest("hex").slice(0, 24), 2, 86400)))
     await Promise.all([
       mail.send({ to: email, subject: "Your Fig Performance guide", text: "Here is the guide you asked for:\n" + g.name + "\n" + SITE + g.to + "\n\nFig Performance\n1284 E. Yorba Linda Blvd, Placentia, CA\n(714) 396-7178\n\nYou got this one email because this address was entered on our website. If that wasn't you, you can ignore it." }),
       mail.tellOwner("Guide request: " + g.name, [["Email", email], ["Guide", g.name]], email)
     ]);
+  // The guide opens even if saving failed, so a failure must not be silent: Dan gets a text with the address instead.
+  if (!saved) await textDan("Guide request that did not save: " + email + ", " + g.name + (optin ? ". Checked the email list box." : ""));
+  res.setHeader("X-Form-Saved", saved ? "yes" : "no");   // lets a check from outside see that saving works
   return go(res, g.to);                              // they always get the guide itself
 }
 async function consult(req, res, b) {
@@ -107,12 +110,16 @@ async function consult(req, res, b) {
   return wantsJson ? json(res, 200, { ok: true }) : go(res, "/thanks");
 }
 
+/* Claude's own test entries: hidden from the list, not deleted. example.com can never receive mail, so a guide request
+   from it is always a test. A waiver is hidden only when it is exactly the labeled test one. */
+function isTest(f) { return (f.type === "guide" && /@example\.com$/.test(f.email || "")) || (f.type === "sign" && f.name === "TEST Please Delete" && f.email === "test@example.com"); }
+
 /* ---- for Dan's inbox (api/inbox.js checks he is signed in) ---- */
 const okId = id => /^f_[A-Za-z0-9_-]{24}$/.test(String(id || ""));
 async function list() {
   const ids = (await db.cmd("ZREVRANGE", "forms:byAt", "0", "499")) || [];
   if (!ids.length) return [];
-  return (await db.cmd.apply(null, ["MGET"].concat(ids.map(i => "formsum:" + i)))).map(x => { try { return JSON.parse(x); } catch (e) { return null; } }).filter(Boolean);
+  return (await db.cmd.apply(null, ["MGET"].concat(ids.map(i => "formsum:" + i)))).map(x => { try { return JSON.parse(x); } catch (e) { return null; } }).filter(f => f && !isTest(f));
 }
 async function get(id) { return okId(id) ? db.getJSON("form:" + id) : null; }
 async function remove(id) { if (!okId(id)) return false; await db.pipeline([["DEL", "form:" + id, "formsum:" + id], ["ZREM", "forms:byAt", id]]); return true; }

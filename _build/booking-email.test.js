@@ -139,3 +139,16 @@ test("the email list only ever gets people who checked the box, with the exact w
   for (const extra of [{}, { optin: "" }, { optin: "no" }]) { const [rec, sum] = await ask(extra); assert.equal(sum.v.optin, undefined); assert.match(rec.v.fields[2][1], /^No/); assert.equal(rec.ttl, "31536000"); }
   const [rec, sum] = await ask({ optin: "yes" }); assert.equal(sum.v.optin, true); assert.ok(rec.v.fields[2][1].includes(words)); assert.equal(rec.ttl, undefined);
 });
+
+test("a guide request that fails to save is never silent", async t => {
+  const ask = { _form: "guide", _guide: "glutes", email: "a@real.co", optin: "yes" };
+  let s = setup(t), res = await call(forms, ask, FORM); assert.equal(res.h["X-Form-Saved"], "yes"); assert.equal(s.texts.length, 0); t.mock.restoreAll();
+  s = setup(t, { dbDown: true }); res = await call(forms, ask, FORM);
+  assert.equal(res.h["X-Form-Saved"], "no"); assert.match(s.texts[0], /a@real\.co/); assert.equal(res.statusCode, 303);
+});
+test("only labeled test entries are hidden from the inbox list", async t => {
+  const rows = [{ type: "guide", email: "test@example.com" }, { type: "sign", name: "TEST Please Delete", email: "test@example.com" },
+    { type: "guide", email: "jo@real.co" }, { type: "sign", name: "Jo Real", email: "jo@example.com" }, { type: "consult", name: "TEST" }];
+  t.mock.method(db, "cmd", async op => op === "ZREVRANGE" ? rows.map((r, i) => "f" + i) : rows.map(r => JSON.stringify(r)));
+  assert.deepEqual(await forms.list(), rows.slice(2));
+});
