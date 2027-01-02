@@ -177,11 +177,13 @@
     (q || formsAll ? hits : hits.slice(0, 5)).forEach(function (f) { ol.appendChild(formRow(f)); });
     $("td-forms-all").hidden = !!q || formsAll || hits.length <= 5;
     $("td-forms-all").textContent = "Show all " + hits.length;
+    $("td-forms-list").hidden = !optins().length;
+    $("td-forms-list").textContent = "Copy email list (" + optins().length + ")";
   }
   function formRow(f) {
     var li = el("li"), d = el("details"), s = el("summary");
     s.appendChild(el("strong", "", f.name));
-    s.appendChild(el("span", "", (FORM_KIND[f.type] || "Form") + (f.type === "sign" ? " " : ": ") + (f.what || "").replace(/^Visit request: /, "")));
+    s.appendChild(el("span", "", (FORM_KIND[f.type] || "Form") + (f.type === "sign" ? " " : ": ") + (f.what || "").replace(/^Visit request: /, "") + (f.optin ? " \u00B7 wants emails" : "")));
     s.appendChild(el("span", "td-when", formDate(f.at)));
     d.appendChild(s); li.appendChild(d);
     var body = el("div", "td-form-body"); d.appendChild(body);
@@ -208,6 +210,12 @@
     });
     return li;
   }
+  /* People who checked the email-updates box, once each, ready to paste into EmailOctopus. */
+  function optins() { return formList.filter(function (f) { return f.optin && f.email; }).map(function (f) { return f.email; }).filter(function (e, i, a) { return a.indexOf(e) === i; }); }
+  $("td-forms-list").addEventListener("click", function () {
+    var b = this, list = optins().join("\n");
+    (navigator.clipboard ? navigator.clipboard.writeText(list) : Promise.reject()).then(function () { b.textContent = "Copied"; }, function () { window.prompt("Copy these addresses:", optins().join(", ")); });
+  });
   $("td-forms-q").addEventListener("input", drawForms);
   $("td-forms-all").addEventListener("click", function () { formsAll = true; drawForms(); });
 

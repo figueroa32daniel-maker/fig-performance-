@@ -7,7 +7,7 @@
  * otherwise a text. Nobody is told "done" unless the form was saved or emailed.
  *
  * Keys:  form:<id> JSON the full record | formsum:<id> JSON one line for the list | forms:byAt ZSET
- * Signed records are kept (privacy.html section 7); requests expire after a year.
+ * Signed records, and guide requests that said yes to marketing email (proof of consent), are kept; other requests expire after a year.
  */
 "use strict";
 const crypto = require("crypto");
@@ -16,6 +16,8 @@ const sms = require("./_sms.js");
 const mail = require("./_mail.js");
 
 const SITE = "https://www.figperformance.com";
+// The exact words beside the unchecked box on the guide pages. Saved with each yes as proof of what they agreed to.
+const OPTIN = "Yes, send me occasional Fig Performance emails about training and nutrition. Unsubscribe anytime.";
 const MAX = 200000, YEAR = String(365 * 86400);
 const GUIDES = {
   restaurant: { name: "Eat Out. Lose Fat. Restaurant Playbook", to: "/eat-out-lose-fat-download" },
@@ -54,7 +56,7 @@ async function save(type, who, fields) {
   const at = new Date().toISOString(), id = "f_" + crypto.randomBytes(18).toString("base64url");
   const sum = Object.assign({ id, type, at }, who);
   const rec = Object.assign({}, sum, { fields, sha256: crypto.createHash("sha256").update(JSON.stringify(fields)).digest("hex") });
-  const keep = type === "sign" ? [] : ["EX", YEAR];
+  const keep = type === "sign" || who.optin ? [] : ["EX", YEAR];
   try {
     await db.pipeline([["SET", "form:" + id, JSON.stringify(rec)].concat(keep), ["SET", "formsum:" + id, JSON.stringify(sum)].concat(keep), ["ZADD", "forms:byAt", String(Date.parse(at)), id]]);
     return true;
@@ -80,7 +82,9 @@ async function guide(res, b) {
   const g = Object.prototype.hasOwnProperty.call(GUIDES, b._guide) ? GUIDES[b._guide] : null, email = line(b.email, 254).toLowerCase();
   if (!g) return sorry(res, 400, "We couldn&rsquo;t tell which guide you wanted.");
   if (!mail.EMAIL.test(email)) return sorry(res, 400, "Please check your email address.");
-  await save("guide", { name: email, email, what: g.name }, [["Email", email], ["Guide", g.name]]);
+  const optin = b.optin === "yes";                   // never assume yes
+  await save("guide", Object.assign({ name: email, email, what: g.name }, optin ? { optin: true } : {}), [["Email", email], ["Guide", g.name],
+    ["Email list", optin ? "YES, checked the box: \u201C" + OPTIN + "\u201D" : "No, did not check the box"]]);
   if (mail.configured() && !(await db.over("guide:" + crypto.createHash("sha256").update(email).digest("hex").slice(0, 24), 2, 86400)))
     await Promise.all([
       mail.send({ to: email, subject: "Your Fig Performance guide", text: "Here is the guide you asked for:\n" + g.name + "\n" + SITE + g.to + "\n\nFig Performance\n1284 E. Yorba Linda Blvd, Placentia, CA\n(714) 396-7178\n\nYou got this one email because this address was entered on our website. If that wasn't you, you can ignore it." }),

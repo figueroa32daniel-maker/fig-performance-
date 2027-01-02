@@ -132,3 +132,10 @@ test("bots, other websites, unknown forms and floods are turned away", async t =
   assert.equal(store.size + texts.length, 0);
   assert.equal((await call(forms, waiver, FORM, { origin: "https://www.figperformance.com" })).h.Location, "/signed");
 });
+
+test("the email list only ever gets people who checked the box, with the exact words on the page kept as proof", async t => {
+  const words = require("node:fs").readFileSync(__dirname + "/../eat-out-lose-fat.html", "utf8").match(/name="optin" value="yes"><span>([^<]+)</)[1];
+  const ask = async extra => { const s = setup(t); await call(forms, { _form: "guide", _guide: "glutes", email: "a@example.com", ...extra }, FORM); t.mock.restoreAll(); return [...s.store].map(x => x[1]); };
+  for (const extra of [{}, { optin: "" }, { optin: "no" }]) { const [rec, sum] = await ask(extra); assert.equal(sum.v.optin, undefined); assert.match(rec.v.fields[2][1], /^No/); assert.equal(rec.ttl, "31536000"); }
+  const [rec, sum] = await ask({ optin: "yes" }); assert.equal(sum.v.optin, true); assert.ok(rec.v.fields[2][1].includes(words)); assert.equal(rec.ttl, undefined);
+});
