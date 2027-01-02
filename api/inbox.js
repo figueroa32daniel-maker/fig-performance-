@@ -15,6 +15,8 @@
  *   POST {action:"client", phone, name, note, remove?}   -> add, rename or remove a training client
  *   POST {action:"session", phone, date, hour}           -> put a client on the schedule (one hour)
  *   POST {action:"session_remove", id}                   -> take a session off
+ *   GET  ?view=forms / ?view=form&id=f_...   -> signed waivers and requests: the list, or one full record
+ *   POST {action:"form_delete", id}          -> delete one of them for good
  *   POST {action:"copy_week", from, to}                  -> repeat one week's client sessions in another week
  * Texts are read live from Twilio; bookings, leads and settings come from the database.
  */
@@ -25,6 +27,8 @@ const db = require("./_db.js");
 const ai = require("./_ai.js");
 const bots = require("./_bots.js");
 const reviews = require("./_review.js");
+const forms = require("./forms.js");
+const mail = require("./_mail.js");
 
 const COOKIE = "__Host-fig_inbox";
 const DAYS = 30;
@@ -338,6 +342,7 @@ module.exports = async function handler(req, res) {
         c.reviewAsked = new Date().toISOString(); await db.saveClients(list);
         return send(res, 200, { ok: true, clients: await clientsWithReviews() });
       }
+      if (b.action === "form_delete") return send(res, 200, { ok: await forms.remove(b.id) });
       if (b.action === "need_done") return send(res, 200, { ok: await db.resolveNeed(String(b.id || "")) });
       if (b.action === "assistant_try") {                  // Settings tab: see what the assistant would say. Nothing is booked or sent.
         if (!ai.configured()) return send(res, 503, { error: "not_configured", need: "AI_KEY" });
@@ -382,6 +387,12 @@ module.exports = async function handler(req, res) {
         return send(res, 200, { weekStart: db.dateKey(ws), clients: cl, texting: sms.configured(), month, reviewLink: !!(await db.settings()).review.link,
           sessions: ses.map(s => ({ id: s.id, name: s.name, phone: s.phone, start: s.start, fixed: !!s.fixed, by: s.by || "", counted: !!s.counted, completedAt: s.completedAt })),
           consults: bks.filter(b => b.status !== "cancelled").map(b => ({ id: b.id, name: b.name, phone: b.phone, start: b.start, status: b.status, confirmed: !!b.confirmed })) });
+      }
+      if (q.get("view") === "forms" || q.get("view") === "form") {
+        if (!db.configured()) return send(res, 503, { error: "not_configured", need: "DATABASE" });
+        if (q.get("view") === "forms") return send(res, 200, { forms: await forms.list(), email: mail.configured() });
+        const rec = await forms.get(q.get("id"));
+        return rec ? send(res, 200, { form: rec }) : send(res, 404, { error: "not_found" });
       }
       if (q.get("view") === "instagram") {
         if (!db.configured()) return send(res, 503, { error: "not_configured" });

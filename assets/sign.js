@@ -6,9 +6,9 @@
        rate is the agreed per-session price; the amounts are worked out from it.
      Valid params are shown read-only; missing ones stay editable.
    - Validates everything with clear messages, then lets the form POST
-     natively to FormSubmit (redirects to /signed via _next).
+     natively to our own /api/forms, which saves it and redirects to /signed.
    - Adds hidden fields with the full text as signed, timestamps and the
-     document version so the emailed record is self-contained.
+     document version so the saved record is self-contained.
    No inline code: CSP is script-src 'self'.
    ========================================================== */
 (function () {
@@ -88,7 +88,7 @@
     if (meta) meta.textContent = "Liability Waiver (waiver-v2) \u00b7 Version date: December 10, 2026";
     var intro = doc.querySelector(".sign-intro .legal-intro");
     if (intro && intro.firstChild && intro.firstChild.nodeType === 3)
-      intro.firstChild.nodeValue = "Please read the waiver below, fill in your details, and type your full legal name to sign. It takes about 2 minutes. When you submit, a signed record is emailed to Fig Performance (Train With Dan Inc.). Questions first? Call or text ";
+      intro.firstChild.nodeValue = "Please read the waiver below, fill in your details, and type your full legal name to sign. It takes about 2 minutes. When you submit, your signed record goes to Fig Performance (Train With Dan Inc.). Questions first? Call or text ";
     var gLeg = doc.querySelector("#sec-guardian .sign-step");
     if (gLeg) gLeg.textContent = "3";
     var gHelp = doc.querySelector("#sec-guardian .help");
@@ -282,8 +282,6 @@
     c.push("Fig Performance (Train With Dan Inc.) · Placentia, CA · (714) 396-7178 · trainat@figperformance.com");
     }
 
-    $("f-subject").value = (WAIVER_ONLY ? "SIGNED: Fig Performance waiver (gym membership) - " : "SIGNED: Fig Performance waiver and checklist - ") + full;
-    addHidden("_replyto", clean($("f-email").value, 254));
     addHidden("Signed at (Pacific)", stamp);
     addHidden("Signed at (ISO 8601, UTC)", iso);
     addHidden("Signer device time zone", (Intl.DateTimeFormat().resolvedOptions().timeZone || "unknown"));
@@ -322,7 +320,7 @@
     if (btn.disabled) { e.preventDefault(); return; }                      // no double submits
     buildRecord(new Date());
     btn.disabled = true; btn.textContent = "Submitting...";
-    // native POST continues to FormSubmit, which redirects to /signed
+    // native POST continues to /api/forms, which redirects to /signed
   });
   // coming back with the Back button (bfcache): re-enable the button
   window.addEventListener("pageshow", function () { btn.disabled = false; btn.textContent = btnLabel; });

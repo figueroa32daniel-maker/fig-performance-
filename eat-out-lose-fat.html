@@ -27,16 +27,14 @@
       <h1>Eat out. <em>Lose fat.</em></h1>
       <p>Dinner out can fit your fat-loss goals. Use Coach Dan’s guide to pick an order, handle a big plate, and make room for dessert if you want it.</p>
       
-<form id="get-guide" class="guide-form" action="https://formsubmit.co/figueroa32daniel@gmail.com" method="post" aria-label="Get the free restaurant playbook">
-  <input type="hidden" name="_next" value="https://www.figperformance.com/eat-out-lose-fat-download">
-  <input type="hidden" name="_subject" value="FIG Eat Out, Lose Fat playbook signup">
-  <input type="hidden" name="_autoresponse" value="Here is your FIG Performance Eat Out, Lose Fat playbook: https://www.figperformance.com/eat-out-lose-fat-download">
-  <input type="hidden" name="Guide" value="Eat Out. Lose Fat. Restaurant Playbook">
+<form id="get-guide" class="guide-form" action="/api/forms" method="post" aria-label="Get the free restaurant playbook">
+  <input type="hidden" name="_form" value="guide">
+  <input type="hidden" name="_guide" value="restaurant">
   <div hidden><label>Leave blank <input name="_honey" type="text" autocomplete="off" tabindex="-1"></label></div>
   <label for="guide-email">Email address</label>
   <input id="guide-email" type="email" name="email" autocomplete="email" required maxlength="254" aria-describedby="guide-privacy">
   <button type="submit" class="btn btn-gold">Get the free playbook</button>
-  <p id="guide-privacy">We’ll use your email to send the guide. <a href="/privacy">Privacy policy</a></p>
+  <p id="guide-privacy">The guide opens on the next page. We keep your email with your request. <a href="/privacy">Privacy policy</a></p>
 </form>
     </div>
     <img class="guide-cover" src="/assets/fig-eat-out-lose-fat-cover.jpg" width="612" height="792" alt="Cover of the FIG Performance Eat Out. Lose Fat. playbook">

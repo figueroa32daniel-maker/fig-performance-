@@ -152,10 +152,65 @@
         li.appendChild(el("span", "", first(a.who) + ": " + a.did.join(", ")));
         ac.appendChild(li);
       });
+      loadForms();
       loadBots();
       loadInstagram();
     });
   }
+  /* ----- signed waivers, guide requests, visit requests ----- */
+  var formList = [], formsAll = false;
+  var FORM_KIND = { sign: "Signed", guide: "Guide request", consult: "Request" };
+  function formDate(iso) { return new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", month: "short", day: "numeric", year: "numeric" }).format(new Date(iso)); }
+  function loadForms() {
+    return api("GET", { view: "forms" }).then(function (r) {
+      if (r.status !== 200) throw new Error();
+      formList = r.j.forms;
+      $("td-forms-sum").textContent = (r.j.email ? "You also get these by email." : "Email isn't connected yet, so you get a text for waivers and visit requests.") + " Waivers signed before December 30, 2026 are in your email.";
+      $("td-forms-find").hidden = formList.length <= 5;
+      drawForms();
+    }).catch(function () { $("td-forms-sum").textContent = "Couldn't load these right now."; });
+  }
+  function drawForms() {
+    var ol = $("td-forms"), q = $("td-forms-q").value.trim().toLowerCase(); ol.textContent = "";
+    var hits = formList.filter(function (f) { return !q || (f.name + " " + (f.email || "") + " " + (f.phone || "")).toLowerCase().indexOf(q) >= 0; });
+    if (!hits.length) ol.appendChild(el("li", "td-empty", formList.length ? "No match." : "Nothing yet. New signed waivers and requests show here."));
+    (q || formsAll ? hits : hits.slice(0, 5)).forEach(function (f) { ol.appendChild(formRow(f)); });
+    $("td-forms-all").hidden = !!q || formsAll || hits.length <= 5;
+    $("td-forms-all").textContent = "Show all " + hits.length;
+  }
+  function formRow(f) {
+    var li = el("li"), d = el("details"), s = el("summary");
+    s.appendChild(el("strong", "", f.name));
+    s.appendChild(el("span", "", (FORM_KIND[f.type] || "Form") + (f.type === "sign" ? " " : ": ") + (f.what || "").replace(/^Visit request: /, "")));
+    s.appendChild(el("span", "td-when", formDate(f.at)));
+    d.appendChild(s); li.appendChild(d);
+    var body = el("div", "td-form-body"); d.appendChild(body);
+    d.addEventListener("toggle", function () {
+      if (!d.open || body.firstChild) return;
+      body.appendChild(el("p", "ib-help", "Loading\u2026"));
+      api("GET", { view: "form", id: f.id }).then(function (r) {
+        body.textContent = "";
+        if (r.status !== 200) throw new Error();
+        var dl = el("dl"), lines = [];
+        r.j.form.fields.forEach(function (x) { dl.appendChild(el("dt", "", x[0])); dl.appendChild(el("dd", "", x[1])); lines.push(x[0] + ": " + x[1]); });
+        var acts = el("div", "td-acts"), save = el("a", "ib-btn ib-btn-light", "Download a copy");
+        save.href = URL.createObjectURL(new Blob([lines.join("\r\n\r\n")], { type: "text/plain;charset=utf-8" }));
+        save.download = (f.type === "sign" ? "Signed waiver " : "Request ") + f.name.replace(/[^\p{L}\p{N} .@_-]/gu, "") + " " + f.at.slice(0, 10) + ".txt";
+        acts.appendChild(save);
+        if (f.phone) acts.appendChild(textBtn(f.phone, "Text"));
+        var del = el("button", "ib-link", "Delete"); del.type = "button";
+        del.addEventListener("click", function () {
+          if (!del.dataset.sure) { del.dataset.sure = "1"; del.textContent = f.type === "sign" ? "This is your only saved copy here. Tap again to delete for good" : "Tap again to delete for good"; return; }
+          del.disabled = true; api("POST", { action: "form_delete", id: f.id }).then(loadForms);
+        });
+        acts.appendChild(del); body.appendChild(acts); body.appendChild(dl);
+      }).catch(function () { body.textContent = ""; d.open = false; $("td-forms-sum").textContent = "Couldn't open that one. Try again."; });
+    });
+    return li;
+  }
+  $("td-forms-q").addEventListener("input", drawForms);
+  $("td-forms-all").addEventListener("click", function () { formsAll = true; drawForms(); });
+
   function loadInstagram() {
     var rows = $("td-ig-rows"), summary = $("td-ig-summary");
     if (!rows) return;

@@ -107,11 +107,8 @@
     <div class="quiz booking" id="booking" data-state="loading">
               <!-- assets/booking.js renders the day and time picker here -->
               <noscript>
-                <form class="lead-form-basic" action="https://formsubmit.co/figueroa32daniel@gmail.com" method="POST">
-                  <input type="hidden" name="_cc" value="trainat@figperformance.com">
-                  <input type="hidden" name="_subject" value="New Fig Performance consult request">
-                  <input type="hidden" name="_template" value="table">
-                  <input type="hidden" name="_next" value="https://www.figperformance.com/thanks">
+                <form class="lead-form-basic" action="/api/forms" method="POST">
+                  <input type="hidden" name="_form" value="consult">
                   <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
                   <p class="bk-notice">We use your details to arrange your visit. <a href="/privacy#collect">How we use your information</a></p><label for="ns-name">Full name</label><input id="ns-name" name="Name" autocomplete="name" required>
                   <label for="ns-phone">Mobile number</label><input id="ns-phone" name="Mobile" type="tel" inputmode="tel" autocomplete="tel" required>
@@ -212,11 +209,11 @@
 
 <dialog id="call-dialog"><div class="dialog-top"><h3>Book a 10-minute call</h3><button class="close" aria-label="Close">×</button></div><div class="dialog-content"><p>Tell us what’s going on and ask what you want to know. We’ll arrange a time directly with you.</p><div class="dialog-actions"><a class="btn" href="sms:+17143967178?body=Hi%20Fig%20Performance%2C%20I%27d%20like%20to%20arrange%20a%2010-minute%20call.">Request by text</a><a class="btn ghost" href="mailto:trainat@figperformance.com?subject=10-minute%20call%20request">Request by email</a></div></div></dialog>
 <dialog class="lightbox" id="client-lightbox"><button class="close" aria-label="Close enlarged client photo">×</button><img src="/assets/results/result-20-480.webp" alt="Fig Performance client before-and-after"></dialog>
-<script src="/assets/main.js?v=5b5bfa6ad9" defer></script>
+<script src="/assets/main.js?v=ec2b61186c" defer></script>
 <script src="/assets/fig-cost-calculator.js?v=dafe3c5d92" defer></script>
 <script src="/assets/wavelength.js?v=5363175d52" defer></script>
 <script src="/assets/fp-home/home.js?v=b7355cc096" defer></script>
 <script src="/assets/fp-home/data-motion.js?v=9fdb5a7a2f" defer></script>
 <script src="/assets/fp-home/scan-cinema.js?v=812c48bfbf" defer></script>
-<script src="/assets/booking.js?v=eb8df83fa1" defer></script>
+<script src="/assets/booking.js?v=aa02777747" defer></script>
 </body></html>

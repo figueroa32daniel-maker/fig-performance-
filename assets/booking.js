@@ -13,7 +13,6 @@
   var TZ = "America/Los_Angeles";
   var DAYS = 14;
   var PHONE = (window.CONFIG && CONFIG.PHONE) || "(714) 396-7178";
-  var LEAD_ENDPOINT = (window.CONFIG && CONFIG.FORM_ENDPOINT) || "https://formsubmit.co/ajax/figueroa32daniel@gmail.com";
   var POLICY = (window.CONFIG && CONFIG.POLICY_VERSION) || "";
   var loadedAt = Date.now();
 
@@ -422,10 +421,8 @@
     var lead = {
       "Name": name, "Mobile": phone, "Email": email || "(not given)", "Wants to": want, "Why now": why, "Most frustrating": hard,
       "Consent": "Appointment texts: " + (smsAppt ? "YES (ticked the box)" : "no (call or email only)") + ". Marketing texts: " + (marketing ? "YES (ticked the optional box)" : "no") + ". Policy version " + POLICY,
-      "Submitted from": "figperformance.com booking",
-      _template: "table", _captcha: "false", _cc: "trainat@figperformance.com"
+      "Submitted from": "figperformance.com booking", _form: "consult"
     };
-    if (email) lead._replyto = email;
 
     var done = function (booked, result) {
       var tracking = attribution();
@@ -436,9 +433,16 @@
       lead["Status"] = booked ? "Booked through Fig Performance website" :
         (smsAppt ? "Needs a time. Call or text to confirm." : "Needs a time. Call to confirm. No appointment texts.");
       lead["Appointment"] = booked ? fmtLong.format(new Date(st.time)) + " at " + fmtTime.format(new Date(st.time)) + " (Pacific)" : (when || "(see note)");
-      lead._subject = (booked ? "New consult booked: " : "Consult request: ") + name + " · " + lead["Appointment"];
-      // The server emails Dan about bookings. Send from here only when it could not.
-      if (!booked || !result || result.emailed !== true) sendLead(lead);
+      // The booking API tells Dan about bookings. Only a request without a booked time is sent from here.
+      if (booked) return finish();
+      sendLead(lead).then(function (sent) {
+        if (sent) return finish();
+        submitting = false; btn.disabled = false; btn.textContent = label; btn.classList.remove("bk-motion");
+        status.className = "form-status err";
+        status.textContent = "We couldn't send that just now. Please call or text " + PHONE + " and we'll book it for you.";
+        status.focus();
+      });
+      function finish() {
       try {
         if (analyticsAllowed() && typeof window.gtag === "function") {
           var eventName = booked ? "consult_booked" : "consult_requested";
@@ -449,6 +453,7 @@
       // The server owns PostHog's consult_booked event, even if this tab closes.
       if (!booked) measure("consult_request_attempted");
       showDone(name, booked, result, smsAppt, motion);
+      }
     };
 
     if (st.mode === "request") return done(false);
@@ -533,14 +538,13 @@
     try { return URL.createObjectURL(new Blob([body], { type: "text/calendar" })); } catch (e) { return null; }
   }
 
+  /* Resolves to true only when our server has the request. */
   function sendLead(data) {
-    try {
-      fetch(LEAD_ENDPOINT, {
-        method: "POST", mode: "cors", credentials: "omit", referrerPolicy: "strict-origin", keepalive: true,
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(data)
-      }).catch(function () {});
-    } catch (e) {}
+    return fetch("/api/forms", {
+      method: "POST", credentials: "same-origin", referrerPolicy: "strict-origin", keepalive: true,
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(data)
+    }).then(function (r) { return r.ok; }, function () { return false; });
   }
 
   function showDone(name, booked, result, smsAppt, motion) {

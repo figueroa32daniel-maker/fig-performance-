@@ -135,10 +135,10 @@ async function book(req, res, b) {
   const news = "New consult booked: " + name + ", " + w.day + " " + w.time + ", " + sms.prettyPhone(phone) + (goal ? ". " + goal.slice(0, 240) : "");
   const told = await tellDanIf(news, start);
   await measured;
-  const emailed = await mailed;                                            // false: the browser sends the email instead
-  // A browser can block that email, so a booking the server could not email always gets Dan one text, whatever his alert setting.
+  const emailed = await mailed;
+  // No email (mailbox not connected, or it failed): Dan gets one text, whatever his alert setting.
   if (!emailed && !told) { try { await sms.tellDan(news); } catch (e) { /* still on the Today page */ } }
-  return send(res, 200, { ok: true, start, texting: texted, emailed, manage_url: "/manage?t=" + rec.id });
+  return send(res, 200, { ok: true, start, texting: texted, manage_url: "/manage?t=" + rec.id });
 }
 
 async function manage(req, res, b) {
