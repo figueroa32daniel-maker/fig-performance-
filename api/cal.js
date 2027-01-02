@@ -21,7 +21,7 @@ module.exports = async function handler(req, res) {
         "UID:" + b.id.slice(0, 12) + "-client@figperformance.com", "DTSTAMP:" + stamp(b.created), "DTSTART:" + stamp(b.start),
         "DTEND:" + stamp(Date.parse(b.start) + (b.minutes || 90) * 60000), "SUMMARY:Free consultation at Fig Performance",
         "LOCATION:" + esc("Fig Performance, " + sms.ADDRESS + ", CA 92870"),
-        "DESCRIPTION:" + esc("InBody scan, assessment and game plan with Coach Dan. Wear workout clothes.\nQuestions: (714) 396-7178"),
+        "DESCRIPTION:" + esc("InBody scan, assessment and game plan with a Fig Performance coach. Wear workout clothes.\nQuestions: (714) 396-7178"),
         "BEGIN:VALARM", "TRIGGER:-PT2H", "ACTION:DISPLAY", "DESCRIPTION:Consult at Fig Performance", "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
       res.statusCode = 200; res.setHeader("Content-Type", "text/calendar; charset=utf-8");
       res.setHeader("Content-Disposition", "attachment; filename=\"fig-performance-consult.ics\""); res.setHeader("Cache-Control", "private, no-store");

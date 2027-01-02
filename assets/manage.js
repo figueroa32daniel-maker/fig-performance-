@@ -30,7 +30,7 @@
     }
     card.appendChild(el("p", "mg-kicker", "Free consult" + (b.first && b.first !== "there" ? " for " + b.first : "")));
     card.appendChild(el("h1", "", fLong.format(when) + " at " + fTime.format(when)));
-    card.appendChild(el("p", "", "Pacific time. Fig Performance, 1284 E. Yorba Linda Blvd, Placentia. Plan on about an hour and 15 minutes, starting with your InBody scan. Wear workout clothes."));
+    card.appendChild(el("p", "", "Pacific time. Fig Performance, 1284 E. Yorba Linda Blvd, Placentia. Plan on about 45 minutes, starting with your InBody scan. Wear workout clothes."));
     if (!b.canChange) { card.appendChild(el("p", "ib-status", "This consult has passed. Want another? Book a new time on our home page.")); root.appendChild(card); return; }
     var row = el("div", "mg-actions");
     var cal = el("a", "btn btn-primary", "Add to my calendar"); cal.href = "/api/cal?b=" + encodeURIComponent(t); row.appendChild(cal);
