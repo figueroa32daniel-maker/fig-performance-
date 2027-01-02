@@ -160,13 +160,13 @@
   }
   /* ----- signed waivers, guide requests, visit requests ----- */
   var formList = [], formsAll = false;
-  var FORM_KIND = { sign: "Signed", guide: "Guide request", consult: "Request" };
+  var FORM_KIND = { review: "Opt-in", sign: "Signed", guide: "Guide request", consult: "Request" };
   function formDate(iso) { return new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", month: "short", day: "numeric", year: "numeric" }).format(new Date(iso)); }
   function loadForms() {
     return api("GET", { view: "forms" }).then(function (r) {
       if (r.status !== 200) throw new Error();
       formList = r.j.forms;
-      $("td-forms-sum").textContent = (r.j.email ? "You also get these by email." : "Email isn't connected yet, so you get a text for waivers and visit requests.") + " Waivers signed before December 30, 2026 are in your email.";
+      $("td-forms-sum").textContent = (r.j.email ? "Waivers and requests also go to your email. Review opt-ins are recorded here." : "Email isn't connected yet, so you get a text for waivers and visit requests.") + " Waivers signed before December 30, 2026 are in your email.";
       $("td-forms-find").hidden = formList.length <= 5;
       drawForms();
     }).catch(function () { $("td-forms-sum").textContent = "Couldn't load these right now."; });
@@ -184,7 +184,8 @@
   function formRow(f) {
     var li = el("li"), d = el("details"), s = el("summary");
     s.appendChild(el("strong", "", f.name));
-    s.appendChild(el("span", "", (FORM_KIND[f.type] || "Form") + (f.type === "sign" ? " " : ": ") + (f.what || "").replace(/^Visit request: /, "") + (f.optin ? " \u00B7 wants emails" : "")));
+    s.appendChild(el("span", "", (FORM_KIND[f.type] || "Form") + (f.type === "sign" ? " " : ": ") + (f.what || "").replace(/^Visit request: /, "") + (f.type === "sign" && f.reviewConsent ? " · Review text opt-in" : "") + (f.optin ? " \u00B7 wants emails" : "")));
+    if (f.reviewMatch) s.appendChild(el("span", "", f.reviewMatch));
     s.appendChild(el("span", "td-when", formDate(f.at)));
     d.appendChild(s); li.appendChild(d);
     var body = el("div", "td-form-body"); d.appendChild(body);
@@ -200,7 +201,7 @@
         save.href = URL.createObjectURL(new Blob([lines.join("\r\n\r\n")], { type: "text/plain;charset=utf-8" }));
         save.download = (f.type === "sign" ? "Signed waiver " : "Request ") + f.name.replace(/[^\p{L}\p{N} .@_-]/gu, "") + " " + f.at.slice(0, 10) + ".txt";
         acts.appendChild(save);
-        if (f.phone) acts.appendChild(textBtn(f.phone, "Text"));
+        if (f.phone && f.type !== "review") acts.appendChild(textBtn(f.phone, "Text"));
         var del = el("button", "ib-link", "Delete"); del.type = "button";
         del.addEventListener("click", function () {
           if (!del.dataset.sure) { del.dataset.sure = "1"; del.textContent = f.type === "sign" ? "This is your only saved copy here. Tap again to delete for good" : "Tap again to delete for good"; return; }
@@ -385,7 +386,7 @@
       row.appendChild(el("span", "ib-tag", "Consult " + d.toLocaleDateString([], { weekday: "short", month: "short", day: "numeric" }) + ", " +
         d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) + (lead.booking.status === "booked" ? (lead.booking.confirmed ? " · confirmed" : " · not confirmed yet") : " · " + (STATUS[lead.booking.status] || lead.booking.status))));
     }
-    row.appendChild(el("span", "ib-tag" + (lead.optedOut ? " ib-badge-stop" : ""), lead.optedOut ? "Replied STOP: no texts" : (lead.marketing ? "OK to send follow-up texts" : "Appointment texts only (no marketing consent)")));
+    row.appendChild(el("span", "ib-tag" + (lead.optedOut ? " ib-badge-stop" : ""), lead.optedOut ? "Replied STOP: no texts" : (lead.marketing ? "OK to send follow-up texts" : "No promotional text consent")));
     box.appendChild(row);
     if (lead.goal) box.appendChild(el("p", "ib-help", "Goal: " + lead.goal));
   }
@@ -533,16 +534,51 @@
     }).catch(function () { dateStatus.textContent = "Could not verify the date. Check the client and date, then refresh."; })
       .finally(function () { button.disabled = false; });
   });
+  $("review-opt-copy").addEventListener("click",function () {
+    var button=this;
+    if (!navigator.clipboard) { button.textContent="Press and hold the link to copy"; return; }
+    navigator.clipboard.writeText("https://www.figperformance.com/opt-in").then(function () {
+      button.textContent="Link copied";
+      setTimeout(function(){ button.textContent="Copy link"; },2500);
+    }).catch(function(){ button.textContent="Press and hold the link to copy"; });
+  });
+  function showReviewPermissions(rows) {
+    var list=$("review-opt-list"), grants=rows.filter(function(x){return x.optIn;});
+    $("review-opt-count").textContent="Review text permission ("+grants.length+")";
+    list.textContent="";
+    if (!grants.length) list.appendChild(el("p","ib-help","No current client matches an active opt-in yet."));
+    grants.forEach(function(x){
+      var row=el("div","ib-review-item");
+      row.appendChild(el("strong","",x.name));
+      row.appendChild(el("div","ib-help",x.optIn.source+" · "+scheduledTime.format(new Date(x.optIn.at))));
+      var revoke=el("button","ib-link","Withdraw permission");
+      revoke.type="button";
+      revoke.setAttribute("aria-label","Withdraw review text permission for "+x.name);
+      revoke.addEventListener("click",function(){
+        if (!window.confirm("Withdraw permission for "+x.name+"’s review text? This leaves their other text preferences unchanged.")) return;
+        revoke.disabled=true;
+        api("POST",{action:"review_withdraw",id:x.optIn.id}).then(function(r){
+          if (!r.j.ok) throw new Error("not saved");
+          loadReviewSchedule();
+        }).catch(function(){revoke.textContent="Could not save. Refresh schedule.";});
+      });
+      row.appendChild(revoke);
+      list.appendChild(row);
+    });
+  }
   var scheduledTime = new Intl.DateTimeFormat("en-US", { timeZone:"America/Los_Angeles", weekday:"short",
     month:"short", day:"numeric", year:"numeric", hour:"numeric", minute:"2-digit", timeZoneName:"short" });
   function loadReviewSchedule() {
     if (!reviewPanel.open || tab !== "clients") return;
     var serial = ++reviewSerial, summary = $("review-summary"), next = $("review-next"), reasons = $("review-reasons");
     summary.textContent = "Checking schedule…"; next.textContent = ""; reasons.textContent = "";
+    $("review-opt-count").textContent="Review text permission";
+    $("review-opt-list").textContent="";
     $("review-skips").hidden = true;
     api("GET", {view:"review_schedule"}).then(function (r) {
       if (serial !== reviewSerial || !handle(r)) return;
       if (!Array.isArray(r.j.rows)) throw new Error("unavailable");
+      showReviewPermissions(r.j.rows);
       var upcoming = r.j.rows.filter(function (x) { return x.at; }).sort(function (a,b) { return a.at-b.at; });
       summary.textContent = (r.j.active ? "On" : "Paused") + " · " + (upcoming.length ? upcoming.length + " upcoming" : "No texts scheduled");
       var groups = {};
@@ -561,6 +597,7 @@
       upcoming.forEach(function (x) {
         var row=el("div","ib-review-item");
         row.appendChild(el("strong","",x.name));
+        if (x.optIn) row.appendChild(el("div","ib-help","Opted in via "+x.optIn.source.toLowerCase()+" · "+formDate(x.optIn.at)));
         if (x.startDate) row.appendChild(el("div","ib-help","Review start " + x.startDate));
         row.appendChild(el("div","",scheduledTime.format(x.at)));
         row.appendChild(el("div","ib-help",x.verified ? "Google checked today" : x.today ? "Held until Google is checked" : "Google check on send day"));

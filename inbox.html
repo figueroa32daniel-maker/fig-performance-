@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="stylesheet" href="/assets/styles.css?v=59">
   <link rel="stylesheet" href="/assets/editorial.css?v=5">
-  <link rel="stylesheet" href="/assets/inbox.css?v=238218d08c">
+  <link rel="stylesheet" href="/assets/inbox.css?v=63c7a05831">
 </head>
 <body class="inbox-page ed">
   <header class="ib-top">
@@ -168,6 +168,23 @@
             <summary id="review-skips-count">Not scheduled</summary>
             <div id="review-reasons"></div>
           </details>
+          <details id="review-permissions">
+            <summary id="review-opt-count">Review text permission</summary>
+            <p class="ib-help">Permission covers one automated Google review request. We match the name and mobile number in Clients. See the original submissions under Today, including any that don’t match.</p>
+            <div id="review-opt-list"></div>
+          </details>
+          <details id="review-share">
+            <summary>Show opt-in QR code</summary>
+            <p class="ib-help">Let clients scan this to choose one review reminder. You can also share the page in person or by email.</p>
+            <a href="/assets/review-opt-in-qr.png" target="_blank" rel="noopener"><img src="/assets/review-opt-in-qr.png" alt="Show only the review opt-in QR code" width="284" height="284" loading="lazy"></a>
+            <div class="review-share-links">
+              <a href="/opt-in" target="_blank" rel="noopener" class="ib-link">figperformance.com/opt-in</a>
+              <button class="ib-link" type="button" id="review-opt-copy">Copy link</button>
+              <a class="ib-link" href="/assets/review-opt-in-qr.png" target="_blank" rel="noopener">Show QR only</a>
+              <a class="ib-link" href="/assets/review-opt-in-qr.png" download="FIG-review-opt-in-QR.png">Save QR code</a>
+              <a class="ib-link" href="/assets/review-opt-in-print.pdf" target="_blank" rel="noopener">Print sign (PDF)</a>
+            </div>
+          </details>
           <details id="review-dates">
             <summary>Set a review start date</summary>
             <p class="ib-help">For a first workout confirmed outside this calendar. This sets day 30 for review texts only. Attendance, session credits, billing and consent stay unchanged.</p>
@@ -228,7 +245,7 @@
         <h2>Google reviews</h2>
         <fieldset class="ib-radios" id="ib-review-plan">
           <legend>30-day text · <span id="ib-day30-status" aria-live="polite">Checking</span></legend>
-          <p class="ib-help">One text after 30 days from the first session marked attended, or on day 30 after a review start date you set in Clients. Only current clients who opted in to marketing texts qualify. We skip previous requests, completed reviews and opt-outs. A same-day Google check is required. <a href="/inbox#review-schedule" class="ib-link">See the schedule in Clients</a></p>
+          <p class="ib-help">One text after 30 days from the first session marked attended, or on day 30 after a review start date you set in Clients. Only current clients who opted in to this specific text on the opt-in page or in their paperwork qualify. We skip previous requests, completed reviews and opt-outs. A same-day Google check is required. <a href="/inbox#review-schedule" class="ib-link">See the schedule in Clients</a></p>
           <p id="ib-day30-preview"></p>
           <button type="button" class="ib-btn ib-btn-light" id="ib-day30-btn" disabled>Check status</button>
           <p class="ib-status" id="ib-day30-note" role="status"></p>
@@ -267,6 +284,6 @@
       <label class="ib-block">Client training sessions (1 hour)<input id="ib-feed" type="text" readonly></label>
     </section>
   </main>
-  <script src="/assets/inbox.js?v=3289ce1a4b" defer></script>
+  <script src="/assets/inbox.js?v=9060cf73f1" defer></script>
 </body>
 </html>

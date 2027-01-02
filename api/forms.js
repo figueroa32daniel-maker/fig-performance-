@@ -1,19 +1,21 @@
 /*
- * Every website form that isn't the booking calendar. Saved in our own database first, then Dan is told.
+ * Forms outside the booking calendar. Review opt-ins go to the private Inbox without a text or email.
  *   POST /api/forms  _form=sign     -> signed waiver / checklist (sign.html)        -> /signed
+ *                    _form=review   -> permission for one review request only (no outgoing messages)
  *                    _form=guide    -> free guide request                           -> the guide's download page
  *                    _form=consult  -> a visit request without a booked time        -> /thanks (or JSON for booking.js)
  * Dan reads them on figperformance.com/inbox (Today page). He gets an email when MAIL_PASSWORD is set (api/_mail.js),
  * otherwise a text. Nobody is told "done" unless the form was saved or emailed.
  *
  * Keys:  form:<id> JSON the full record | formsum:<id> JSON one line for the list | forms:byAt ZSET
- * Signed records, and guide requests that said yes to marketing email (proof of consent), are kept; other requests expire after a year.
+ * Signed records and affirmative consents are kept as evidence. Other requests expire after a year.
  */
 "use strict";
 const crypto = require("crypto");
 const db = require("./_db.js");
 const sms = require("./_sms.js");
 const mail = require("./_mail.js");
+const permission = require("./_reviewConsent.js");
 
 const SITE = "https://www.figperformance.com";
 // The exact words beside the unchecked box on the guide pages. Saved with each yes as proof of what they agreed to.
@@ -56,9 +58,11 @@ async function save(type, who, fields) {
   const at = new Date().toISOString(), id = "f_" + crypto.randomBytes(18).toString("base64url");
   const sum = Object.assign({ id, type, at }, who);
   const rec = Object.assign({}, sum, { fields, sha256: crypto.createHash("sha256").update(JSON.stringify(fields)).digest("hex") });
-  const keep = type === "sign" || who.optin ? [] : ["EX", YEAR];
+  const keep = type === "sign" || who.optin || who.reviewConsent ? [] : ["EX", YEAR];
   try {
-    await db.pipeline([["SET", "form:" + id, JSON.stringify(rec)].concat(keep), ["SET", "formsum:" + id, JSON.stringify(sum)].concat(keep), ["ZADD", "forms:byAt", String(Date.parse(at)), id]]);
+    const commands = [["SET", "form:" + id, JSON.stringify(rec)].concat(keep), ["SET", "formsum:" + id, JSON.stringify(sum)].concat(keep), ["ZADD", "forms:byAt", String(Date.parse(at)), id]];
+    if (who.reviewConsent) commands.push(["SET", permission.key(who), id]);
+    await db.pipeline(commands);
     return true;
   } catch (e) { console.error("form not saved", type, e && e.message); return false; }
 }
@@ -72,12 +76,35 @@ async function sign(res, b) {
   const name = first + " " + last, both = !!line(b["Checklist signature (typed full legal name)"], 120);
   const what = both ? "waiver and checklist" : "waiver";
   const fields = fieldsOf(b).concat([["Received by our server", new Date().toISOString()]]);
-  const saved = await save("sign", { name, phone, email, what }, fields);
+  const opted = permission.choice(b);
+  if (opted) fields.push(...permission.evidence("/sign"));
+  else if (b._reviewVersion === permission.version) fields.push(["Google review text", "No new permission given"]);
+  const saved = await save("sign", { name, phone, email, what, ...(opted ? {reviewConsent:permission.version} : {}) }, fields);
   const emailed = await mail.tellOwner("SIGNED: Fig Performance " + what + " - " + name, fields, email);
   if (!saved && !emailed) return sorry(res, 503, "We could not save your signature, so your waiver has not been signed yet.");
   if (!emailed) await textDan("Signed " + what + ": " + name + ", " + sms.prettyPhone(phone) + ". Saved on figperformance.com/inbox");
   return go(res, "/signed");
 }
+async function review(req,res,b) {
+  const wantsJson = /json/.test(req.headers["content-type"] || "");
+  const bad = (status,error,copy)=>wantsJson ? json(res,status,{error}) : sorry(res,status,copy);
+  if (b._honey || !permission.choice(b))
+    return bad(400,"choice","Check the box only if you want one review text.");
+  const name = typeof b.name === "string" ? line(b.name,121) : "";
+  const phone = typeof b.phone === "string" && /^[+() .0-9-]{10,24}$/.test(b.phone) && sms.usPhone(b.phone);
+  if (!/^[\p{L}\p{M}.'’ -]{2,120}$/u.test(name) || !/\p{L}.* \p{L}/u.test(name))
+    return bad(400,"name","Please use your first and last name as listed with your coach.");
+  if (!phone) return bad(400,"phone","Please enter the U.S. mobile number you use with your coach.");
+  // The response never identifies a member, their prior choices or their schedule.
+  if (await db.over("review-form:"+permission.key({phone,name:""}),4,3600,true))
+    return bad(429,"limit","Please try again later or speak with your coach.");
+  const saved = await save("review",{name,phone,what:"One Google review text",reviewConsent:permission.version},
+    [["Name",name],["Mobile",phone],...permission.evidence("/opt-in"),["Received by our server",new Date().toISOString()]]);
+  if (!saved) return bad(503,"unavailable","We could not save your choice. Please try again later.");
+  if (wantsJson) return json(res,200,{ok:true});
+  return go(res,"/opt-in-saved");
+}
+
 async function guide(res, b) {
   const g = Object.prototype.hasOwnProperty.call(GUIDES, b._guide) ? GUIDES[b._guide] : null, email = line(b.email, 254).toLowerCase();
   if (!g) return sorry(res, 400, "We couldn&rsquo;t tell which guide you wanted.");
@@ -131,11 +158,12 @@ module.exports = async function handler(req, res) {
     if (origin && origin !== "null") { let from = ""; try { from = new URL(origin).host; } catch (e) { /* not a site */ } if (from !== host) return json(res, 403, { error: "origin" }); }
     if (+req.headers["content-length"] > MAX) return sorry(res, 413, "That was too long to send.");
     const b = await readBody(req), type = b._form;
-    if (b._honey) return go(res, type === "sign" ? "/signed" : "/thanks");               // bot: fake success, nothing saved
-    if (["sign", "guide", "consult"].indexOf(type) < 0) return json(res, 400, { error: "form" });
+    if (b._honey && type !== "review") return go(res, type === "sign" ? "/signed" : "/thanks");               // bot: fake success, nothing saved
+    if (["sign", "guide", "consult", "review"].indexOf(type) < 0) return json(res, 400, { error: "form" });
     // People sign on the studio's own Wi-Fi, so waivers get more room per address than the other forms.
     if (await db.over("forms:" + type + ":" + sms.clientIp(req), type === "sign" ? 30 : 8, 3600) || await db.over("forms:all", 120, 3600))
       return sorry(res, 429, "We&rsquo;ve had a lot of forms from this connection.");
+    if (type === "review") return await review(req,res,b);
     if (type === "sign") return await sign(res, b);
     if (type === "guide") return await guide(res, b);
     return await consult(req, res, b);

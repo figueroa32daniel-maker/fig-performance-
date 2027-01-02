@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="/assets/styles.css?v=59">
   <link rel="stylesheet" href="/assets/editorial.css?v=5">
   <link rel="stylesheet" href="/assets/sign.css?v=2">
+  <link rel="stylesheet" href="/assets/opt-in.css?v=d1c6cebd21">
 </head>
 <body class="legal-page sign-page ed">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -320,6 +321,16 @@
             </div>
             <p class="error" id="f-consent-err" hidden>Please check the box to agree to sign electronically.</p>
             <p class="help">You can ask for a paper copy, or sign on paper instead, by contacting <a href="mailto:trainat@figperformance.com">trainat@figperformance.com</a> or <a href="tel:+17143967178">(714) 396-7178</a>. You can save or print this page for your records before submitting.</p>
+            <div class="review-paper">
+              <h3>One review text (optional)</h3>
+              <input type="hidden" name="_reviewVersion" value="review-v1">
+              <div class="review-choice">
+              <input id="f-review-text" name="_reviewText" type="checkbox" autocomplete="off" value="review-v1" aria-describedby="review-details">
+              <label for="f-review-text">I agree to one automated text from Fig Performance at the mobile number I provided, inviting me to leave an honest Google review around day 30 of training.</label>
+            </div>
+            <p class="review-fine" id="review-details">Consent is optional and isn’t required to train or buy anything. Message and data rates may apply. Reply STOP to opt out or HELP for help.</p>
+              <div class="aux"><a href="/privacy#sms" target="_blank" rel="noopener noreferrer">Privacy</a><a href="/terms#sms" target="_blank" rel="noopener noreferrer">Text terms</a></div>
+            </div>
             <p class="stamp" id="sign-stamp" aria-live="polite"></p>
             <div class="form-status" id="sign-status" role="alert" tabindex="-1"></div>
             <button class="btn btn-primary btn-lg btn-block" type="submit" id="sign-submit">Sign and submit</button>

@@ -3,12 +3,18 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const db = require("../api/_db"), sms = require("../api/_sms"), reviews = require("../api/_review");
+const permission = require("../api/_reviewConsent");
+const formID = "f_"+"p".repeat(24);
 const day = 86400000, now = Date.parse("2027-01-31T18:30:00Z"), end = now - 30 * day;
 const phone = "+12025550143", id = "s_" + "a".repeat(24);
 const settings = { review: {link:"https://search.google.com/local/writereview?placeid=example"} };
 const text = "Hi {first}, it's Dan at FIG Performance. Would you share an honest Google review of your first month? https://www.figperformance.com/review Reply STOP to opt out.";
 async function setup(t, approved=true, checked=true) {
   const kv = new Map(), mock = { clients:[{phone, name:"Alex Sample", joinedAt:"2026-12-31T01:30:00Z"}], sent:[], needs:[], lead:{consent:{marketingTexts:true}}, history:{ok:true,j:{messages:[]}} };
+  // One review permission is separate from marketing. Its source is the form summary.
+  mock.consentKey=permission.key(mock.clients[0]);
+  kv.set(mock.consentKey,formID);
+  kv.set("formsum:"+formID,JSON.stringify({name:"Alex Sample",phone,id:formID,type:"sign",at:"2026-12-31T02:00:00Z",reviewConsent:permission.version}));
   const iso = n=>new Date(n).toISOString();
   kv.set("ses:"+id,JSON.stringify({id,phone,start:iso(end-3600000)}));
   t.mock.method(global,"fetch",async()=>assert.fail("network disabled"));
@@ -25,6 +31,7 @@ async function setup(t, approved=true, checked=true) {
   t.mock.method(db,"clients",async()=>mock.clients);
   t.mock.method(db,"settings",async()=>db.cleanSettings(settings));
   t.mock.method(db,"getLead",async()=>mock.lead);
+  t.mock.method(db,"getLeads",async phones=>phones.map(()=>mock.lead));
   t.mock.method(db,"logActivity",async()=>{});
   t.mock.method(db,"addNeed",async n=>mock.needs.push(n));
   t.mock.method(sms,"configured",()=>true);
@@ -58,8 +65,13 @@ test("30 full days from confirmed attendance, then one text even with overlappin
 });
 for(const [reason,change] of Object.entries({
   "opt-out":m=>m.lead.optedOut=true,
-  "appointment consent alone":m=>m.lead.consent={appointmentTexts:true},
-  "missing consent":m=>m.lead=null,
+  "appointment consent alone":m=>{m.lead.consent={appointmentTexts:true};m.kv.delete(m.consentKey);},
+  "marketing consent alone":m=>m.kv.delete(m.consentKey),
+  "missing consent":m=>{m.lead=null;m.kv.delete(m.consentKey);},
+  "removed permission record":m=>m.kv.delete("formsum:"+formID),
+  "withdrawn after Google check":m=>permission.withdraw(formID),
+  "START after STOP without fresh consent":m=>m.lead={optedOut:false,optedOutAt:"2027-01-02T00:00Z",optedInAt:"2027-01-03T00:00Z"},
+  "opt-in for another client":m=>m.kv.set("formsum:"+formID,JSON.stringify({...JSON.parse(m.kv.get("formsum:"+formID)),name:"Other Name"})),
   "marked completed":m=>m.kv.set(reviews.completedKey(phone),"done"),
   "previous SMS or email":m=>m.kv.set(reviews.requestedKey(phone),"already"),
   "legacy request":m=>m.clients[0].reviewAsked=true,
@@ -102,6 +114,7 @@ test("only a signed-in explicit approval can turn it on, and logging an email se
   }
   const action="review_automation";
   assert.equal((await post({action,enable:true,text})).status,401);
+  assert.equal((await post({action:"review_withdraw",id:formID})).status,401);
   assert.equal((await post({action:"review_timing",phone,name:"Alex Sample",date:"2026-12-01"})).status,401);
   assert.equal((await post({action:"review_google_check",id,name:"Alex Sample",clear:true})).status,401);
   assert.equal((await post({action:"login",password:process.env.INBOX_PASSWORD})).ok,true);
@@ -149,7 +162,7 @@ test("preview explains exclusions without listing them as upcoming",async t=>{
   m.history.j.messages=[{body:"https://figperformance.com/review"}];
   assert.match(await reason(),/earlier text/);
   m.lead.optedOut=true;assert.equal(await reason(),"Opted out");
-  m.lead={};assert.match(await reason(),/opt-in/);
+  m.lead={};m.kv.delete(m.consentKey);assert.match(await reason(),/opt-in/);
   m.kv.delete("review:first-session:"+phone);assert.match(await reason(),/confirmed/);
   delete m.clients[0].joinedAt;assert.match(await reason(),/tracked/);
   m.kv.set(reviews.requestedKey(phone),"pending");assert.match(await reason(),/Previous/);
@@ -191,10 +204,10 @@ test("a timing date cannot bypass consent, prior requests, completed reviews or 
   assert.match(token,/^r_/);
   assert.equal(await reviews.checkGoogle(id,"Alex Sample",true,now),false);
   await reviews.run(settings,now);
-  m.lead={};
-  assert.deepEqual(await row(),{name:"Alex Sample",reason:"No marketing text opt-in",startDate:date});
+  m.lead={};m.kv.delete(m.consentKey);
+  assert.deepEqual(await row(),{name:"Alex Sample",reason:"No review text opt-in",startDate:date});
   assert.equal(await reviews.checkGoogle(token,"Alex Sample",true,now),false);
-  m.lead={consent:{marketingTexts:true}};
+  m.kv.set(m.consentKey,formID);
   assert(await reviews.checkGoogle(token,"Alex Sample",true,now));
   for(const key of [reviews.requestedKey(phone),reviews.completedKey(phone)]){
     m.kv.set(key,"done");
@@ -205,4 +218,25 @@ test("a timing date cannot bypass consent, prior requests, completed reviews or 
   assert.deepEqual(m.sent,[]);
   await reviews.run(settings,now);
   assert.equal(m.sent.length,1);
+});
+test("a review-only opt-in works without any booking or promotion consent",async t=>{
+  const m=await setup(t,true,false);m.lead=null;
+  const item=(await reviews.schedule(settings,now)).rows[0];
+  assert.equal(item.optIn.source,"Onboarding");
+  assert.equal(item.at,now);
+  assert.equal(await reviews.checkGoogle(id,"Alex Sample",true,now-1),true);
+  await reviews.run(settings,now);await reviews.run(settings,now+day);
+  assert.equal(m.sent.length,1);assert.equal(m.lead,null);
+});
+test("a new opt-in cannot reuse a Google check or resend a request",async t=>{
+  const m=await setup(t);
+  const next="f_"+"z".repeat(24);
+  m.kv.set(m.consentKey,next);
+  m.kv.set("formsum:"+next,JSON.stringify({...JSON.parse(m.kv.get("formsum:"+formID)),id:next,type:"review"}));
+  await reviews.run(settings,now);assert.equal(m.sent.length,0);
+  assert(await reviews.checkGoogle(id,"Alex Sample",true,now));
+  await reviews.run(settings,now);
+  m.kv.set(m.consentKey,formID);
+  assert.equal(await reviews.checkGoogle(id,"Alex Sample",true,now),false);
+  await reviews.run(settings,now);assert.equal(m.sent.length,1);
 });

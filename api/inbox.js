@@ -27,6 +27,7 @@ const db = require("./_db.js");
 const ai = require("./_ai.js");
 const bots = require("./_bots.js");
 const reviews = require("./_review.js");
+const permission = require("./_reviewConsent.js");
 const forms = require("./forms.js");
 const mail = require("./_mail.js");
 
@@ -319,6 +320,10 @@ module.exports = async function handler(req, res) {
         return send(res, 200, { ok: true });
       }
       if (b.action === "session_remove") return send(res, 200, { ok: await db.removeSession(b.id, b.charge === true) });
+      if (b.action === "review_withdraw") {
+        const ok = await permission.withdraw(b.id);
+        return send(res, ok ? 200 : 400, { ok });
+      }
       if (b.action === "review_timing") {
         const ok = await reviews.saveTiming(sms.usPhone(b.phone), b.name, b.date);
         return send(res, ok ? 200 : 400, { ok });
@@ -416,7 +421,7 @@ module.exports = async function handler(req, res) {
       }
       if (q.get("view") === "forms" || q.get("view") === "form") {
         if (!db.configured()) return send(res, 503, { error: "not_configured", need: "DATABASE" });
-        if (q.get("view") === "forms") return send(res, 200, { forms: await forms.list(), email: mail.configured() });
+        if (q.get("view") === "forms") return send(res, 200, { forms: await permission.labelForms(await forms.list()), email: mail.configured() });
         const rec = await forms.get(q.get("id"));
         return rec ? send(res, 200, { form: rec }) : send(res, 404, { error: "not_found" });
       }

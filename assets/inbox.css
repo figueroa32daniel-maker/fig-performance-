@@ -255,3 +255,8 @@ a.ib-link { padding: 0 8px; min-width: 44px; justify-content: center; }
 #review-dates-form select, #review-dates-form input { display: block; min-width: 0; width: 100%; min-height: 46px; margin-top: 4px; box-sizing: border-box; }
 #review-dates-form select, #review-dates-form input, #review-dates-form button { scroll-margin-block: 90px; }
 #review-dates-form select { appearance: none; height: 48px; font-size: 1rem; padding-right: 30px; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: right 18px center, right 12px center; background-size: 6px 6px; background-repeat: no-repeat; }
+#review-permissions, #review-share { border-top: 1px solid var(--line); }
+#review-permissions summary, #review-share summary { padding-left: 0; }
+#review-share img { width: min(284px,100%); height: auto; margin: 14px auto 6px; image-rendering: pixelated; }
+.review-share-links { display: flex; flex-wrap: wrap; gap: 0 18px; margin-bottom: 8px; }
+.review-share-links .ib-link { display: inline-flex; align-items: center; min-height: 44px; }
