@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="stylesheet" href="/assets/styles.css?v=59">
   <link rel="stylesheet" href="/assets/editorial.css?v=5">
-  <link rel="stylesheet" href="/assets/inbox.css?v=c1fb035554">
+  <link rel="stylesheet" href="/assets/inbox.css?v=911efd1496">
 </head>
 <body class="inbox-page ed">
   <header class="ib-top">
@@ -203,7 +203,18 @@
         <label class="ib-check"><input type="checkbox" id="ib-mc-ring"> Ring my cell phone first</label>
         <label class="ib-block">Missed-call text<textarea id="ib-mc-text" rows="3" maxlength="480"></textarea></label>
         <h2>Google reviews</h2>
-        <p class="ib-help">Paste your Google review link here and an &ldquo;Ask for a Google review&rdquo; button appears next to each client. It sends one text, only when you press it, and never twice to the same person within 6 months. Mark a client’s review completed in Clients to prevent future requests. V.E.R.A. sends an eligible new client a review request after you confirm their first training session was completed on Today or Week.</p>
+        <fieldset class="ib-radios" id="ib-review-plan">
+          <legend>30-day text · <span id="ib-day30-status" aria-live="polite">Checking</span></legend>
+          <p class="ib-help">One text after 30 days from the first training session you mark attended on Today or Week. Only current clients who opted in to marketing texts qualify. We skip previous requests, completed reviews and opt-outs.</p>
+          <p id="ib-day30-preview"></p>
+          <button type="button" class="ib-btn ib-btn-light" id="ib-day30-btn" disabled>Check status</button>
+          <p class="ib-status" id="ib-day30-note" role="status"></p>
+        </fieldset>
+        <h3>Follow-up email</h3>
+        <p class="ib-help">Use the email instead of a text. After sending, choose “Mark asked by email” in Clients to skip the automatic request.</p>
+        <a class="ib-link" href="mailto:?subject=How%E2%80%99s%20your%20first%20month%20at%20FIG%20going%3F&amp;body=Hi%20%5BFirst%20name%5D%2C%0D%0A%0D%0AHow%E2%80%99s%20your%20first%20month%20at%20FIG%20going%3F%20What%E2%80%99s%20working%20well%2C%20and%20what%20would%20you%20like%20us%20to%20adjust%20for%20next%20month%3F%20Just%20hit%20reply%20and%20let%20me%20know.%0D%0A%0D%0AIf%20you%E2%80%99d%20like%20to%20share%20your%20experience%20publicly%2C%20you%20can%20leave%20an%20honest%20Google%20review%20here.%20It%20helps%20other%20people%20in%20Placentia%20decide%20whether%20FIG%20is%20a%20good%20fit.%0D%0A%0D%0Ahttps%3A%2F%2Fwww.figperformance.com%2Freview%0D%0A%0D%0AThanks%20for%20training%20with%20us%2C%0D%0ACoach%20Dan%0D%0AFIG%20Performance%0D%0A1284%20E%20Yorba%20Linda%20Blvd%2C%20Placentia%2C%20CA%2092870%0D%0A%0D%0AIf%20you%E2%80%99d%20prefer%20not%20to%20get%20these%20check-ins%2C%20just%20reply%20and%20let%20me%20know.">Open an email draft</a>
+        <h3>Manual review text</h3>
+        <p class="ib-help">Use the Clients tab to ask individually or mark a review completed. These fields control the manual text. Clearing the link also stops automatic requests.</p>
         <label class="ib-block">Your Google review link<input id="ib-rv-link" type="url" inputmode="url" placeholder="https://g.page/r/..." maxlength="320"></label>
         <label class="ib-block">Review text (keep {first} and {link})<textarea id="ib-rv-text" rows="3" maxlength="480"></textarea></label>
         <h2>Texting assistant</h2>
@@ -233,6 +244,6 @@
       <label class="ib-block">Client training sessions (1 hour)<input id="ib-feed" type="text" readonly></label>
     </section>
   </main>
-  <script src="/assets/inbox.js?v=0d9cf326a3" defer></script>
+  <script src="/assets/inbox.js?v=98b0999266" defer></script>
 </body>
 </html>

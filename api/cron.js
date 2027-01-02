@@ -70,7 +70,7 @@ module.exports = async function handler(req, res) {
     if (!sms.configured()) return done(res, 200, { ok: true, skipped: "texting not set up" });
     if (sms.quietHours()) return done(res, 200, { ok: true, skipped: "quiet hours" });
     const s = await db.settings(), now = Date.now();
-    try { await reviews.run(s, now); } catch (e) { console.error("first-session review processing failed", e && e.message); }
+    try { await reviews.run(s, now); } catch (e) { console.error("30-day review processing failed", e && e.message); }
     let sent = 0;
     for (const phone of await db.dueFollowups(now)) {
       // Claim it first (remove from the due list) so a second run can never send the same text twice.

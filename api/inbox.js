@@ -258,12 +258,12 @@ module.exports = async function handler(req, res) {
           const l = await db.getLead(to);
           if (l && l.optedOut) return send(res, 409, { error: "opted_out" });
           const reviewLink = (await db.settings()).review.link;
-          if (reviewLink && text.includes(reviewLink) && await db.cmd("GET", reviewKey(to))) return send(res, 409, { error: "review_completed" });
+          if (reviews.isRequest(text, reviewLink) && await db.cmd("GET", reviewKey(to))) return send(res, 409, { error: "review_completed" });
         }
         const m = await sms.sendText(to, text);
         if (m && db.configured()) {
           const link = (await db.settings()).review.link;
-          if (link && text.includes(link)) await db.cmd("SET", reviews.requestedKey(to), new Date().toISOString(), "NX");
+          if (reviews.isRequest(text, link)) await db.cmd("SET", reviews.requestedKey(to), new Date().toISOString(), "NX");
           await ai.note(to, "d", text);
         }          // the assistant stays quiet while Dan is in the conversation
         return m ? send(res, 200, { ok: true }) : send(res, 502, { error: "send_failed" });
@@ -315,11 +315,23 @@ module.exports = async function handler(req, res) {
       if (b.action === "session_complete") {
         const client = await reviews.markSession(b.id);
         if (!client) return send(res, 400, { error: "session_not_finished" });
-        try { await reviews.sendFirst(client, await db.settings()); }
-        catch (e) { console.error("first-session review request failed", e && e.message); }
+        // Attendance never sends a review request. Only the daily job checks day 30.
         return send(res, 200, { ok: true });
       }
       if (b.action === "session_remove") return send(res, 200, { ok: await db.removeSession(b.id, b.charge === true) });
+      if (b.action === "review_automation") {
+        if (b.enable === true && (!sms.configured() || !(await db.settings()).review.link))
+          return send(res, 409, { error: "no_link_or_texting" });
+        const result = await reviews.setApproval(b.enable, b.text);
+        if (!result) return send(res, 400, { error: "review_preview_changed" });
+        return send(res, 200, { ok: true, reviewAutomation: result });
+      }
+      if (b.action === "review_email_record") {
+        const phone = sms.usPhone(b.phone);
+        if (!phone || !(await db.clients()).some(c => c.phone === phone)) return send(res, 400, { error: "client" });
+        await db.cmd("SET", reviews.requestedKey(phone), new Date().toISOString(), "NX");
+        return send(res, 200, { ok: true, clients: await clientsWithReviews() });
+      }
       if (b.action === "review_complete") {
         const phone = sms.usPhone(b.phone);
         if (!phone || !(await db.clients()).some(c => c.phone === phone)) return send(res, 400, { error: "client" });
@@ -336,10 +348,12 @@ module.exports = async function handler(req, res) {
         if (!s.review.link) return send(res, 400, { error: "no_link" });
         const l = await db.getLead(phone); if (l && l.optedOut) return send(res, 409, { error: "opted_out" });
         const previousRequest = await db.cmd("GET", reviews.requestedKey(phone));
-        if (previousRequest === "first-session-pending" || (previousRequest && Date.now() - Date.parse(previousRequest) < 180 * 864e5) || (c.reviewAsked && Date.now() - Date.parse(c.reviewAsked) < 180 * 864e5)) return send(res, 409, { error: "already_asked" });
+        if (previousRequest === "first-session-pending" || previousRequest === reviews.pending || previousRequest === "manual-pending" || (previousRequest && Date.now() - Date.parse(previousRequest) < 180 * 864e5) || (c.reviewAsked && Date.now() - Date.parse(c.reviewAsked) < 180 * 864e5)) return send(res, 409, { error: "already_asked" });
+        if (!previousRequest && await db.cmd("SET", reviews.requestedKey(phone), "manual-pending", "NX") !== "OK")
+          return send(res, 409, { error: "already_asked" });
         const m = await sms.sendText(phone, s.review.text.replace(/\{first\}/g, sms.first(c.name)).replace(/\{link\}/g, s.review.link));
         if (!m) return send(res, 502, { error: "send_failed" });
-        c.reviewAsked = new Date().toISOString(); await db.saveClients(list);
+        c.reviewAsked = new Date().toISOString(); await db.cmd("SET", reviews.requestedKey(phone), c.reviewAsked); await db.saveClients(list);
         return send(res, 200, { ok: true, clients: await clientsWithReviews() });
       }
       if (b.action === "form_delete") return send(res, 200, { ok: await forms.remove(b.id) });
@@ -419,7 +433,7 @@ module.exports = async function handler(req, res) {
         if (!db.configured()) return send(res, 503, { error: "not_configured", need: "DATABASE" });
         if (q.get("view") === "schedule") return send(res, 200, { bookings: await schedule(), texting: sms.configured() });
         const host = req.headers["x-forwarded-host"] || req.headers.host;
-        return send(res, 200, { settings: await db.settings(), texting: sms.configured(), assistant: ai.configured(), feed: "https://" + host + "/api/cal?k=" + sms.feedKey() });
+        return send(res, 200, { settings: await db.settings(), reviewAutomation: await reviews.status(), texting: sms.configured(), assistant: ai.configured(), feed: "https://" + host + "/api/cal?k=" + sms.feedKey() });
       }
       if (!sms.configured()) return send(res, 503, { error: "not_configured", need: "TWILIO" });
       if (q.get("view") === "thread") {

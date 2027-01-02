@@ -1,0 +1,112 @@
+"use strict";
+// In-memory clients only. No Redis, Google, or Twilio requests.
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const db = require("../api/_db"), sms = require("../api/_sms"), reviews = require("../api/_review");
+const day = 86400000, now = Date.parse("2027-01-31T18:30:00Z"), end = now - 30 * day;
+const phone = "+12025550143", id = "s_" + "a".repeat(24);
+const settings = { review: {link:"https://search.google.com/local/writereview?placeid=example"} };
+const text = "Hi {first}, it's Dan at FIG Performance. Would you share an honest Google review of your first month? https://www.figperformance.com/review Reply STOP to opt out.";
+async function setup(t, approved=true) {
+  const kv = new Map(), mock = { clients:[{phone, name:"Alex Sample", joinedAt:"2026-12-31T01:30:00Z"}], sent:[], needs:[], lead:{consent:{marketingTexts:true}}, history:{ok:true,j:{messages:[]}} };
+  const iso = n=>new Date(n).toISOString();
+  kv.set("ses:"+id,JSON.stringify({id,phone,start:iso(end-3600000)}));
+  t.mock.method(global,"fetch",async()=>assert.fail("network disabled"));
+  t.mock.method(db,"cmd",async(cmd,k,...v)=>{
+    if (cmd==="GET")return kv.get(k);
+    if (cmd==="MGET")return [k,...v].map(n=>kv.get(n));
+    if (cmd==="DEL")return kv.delete(k);
+    assert.equal(cmd,"SET");
+    if (v.includes("NX") && kv.has(k))return null;
+    kv.set(k,v[0]);return "OK";
+  });
+  t.mock.method(db,"getJSON",async k=>JSON.parse(kv.get(k)||"null"));
+  t.mock.method(db,"setJSON",async(k,v)=>kv.set(k,JSON.stringify(v)));
+  t.mock.method(db,"clients",async()=>mock.clients);
+  t.mock.method(db,"getLead",async()=>mock.lead);
+  t.mock.method(db,"logActivity",async()=>{});
+  t.mock.method(db,"addNeed",async n=>mock.needs.push(n));
+  t.mock.method(sms,"configured",()=>true);
+  t.mock.method(sms,"twilio",async()=>mock.history);
+  t.mock.method(sms,"sendText",async(to,body)=>{mock.sent.push([to,body]);return !mock.fail;});
+  if (approved)await reviews.setApproval(true,text,end-1);
+  assert.equal(await reviews.markSession(id,end-1),null);
+  await reviews.markSession(id,end);
+  assert.equal(mock.sent.length,0);
+  return Object.assign(mock,{kv});
+}
+test("approval is separate, exact and off by default", async t=>{
+  const m=await setup(t,false);
+  assert.deepEqual(await reviews.status(),{active:false,text,since:null});
+  assert.equal(await reviews.setApproval(true,text+"changed"),null);
+  await reviews.run({...settings,reviewAutomation:{active:true}},now);
+  assert.deepEqual(m.sent,[]);
+  await reviews.setApproval(true,text,end);
+  await reviews.setApproval(false);
+  await reviews.run(settings,now);
+  assert.deepEqual(m.sent,[]);
+});
+test("30 full days from confirmed attendance, then one text even with overlapping jobs", async t=>{
+  const m=await setup(t);
+  await reviews.run(settings,now-1);
+  assert.deepEqual(m.sent,[]);
+  await Promise.all([reviews.run(settings,now),reviews.run(settings,now)]);
+  await reviews.run(settings,now+day);
+  assert.deepEqual(m.sent,[[phone,text.replace("{first}","Alex")]]);
+});
+for(const [reason,change] of Object.entries({
+  "opt-out":m=>m.lead.optedOut=true,
+  "appointment consent alone":m=>m.lead.consent={appointmentTexts:true},
+  "missing consent":m=>m.lead=null,
+  "marked completed":m=>m.kv.set(reviews.completedKey(phone),"done"),
+  "previous SMS or email":m=>m.kv.set(reviews.requestedKey(phone),"already"),
+  "legacy request":m=>m.clients[0].reviewAsked=true,
+  "no longer active":m=>m.clients=[],
+  "unconfirmed":m=>m.kv.delete("session:completed:"+id),
+  "link in legacy history":m=>m.history.j.messages.push({body:settings.review.link}),
+  "link in new history":m=>m.history.j.messages.push({body:"www.figperformance.com/review"}),
+  "unavailable history":m=>m.history.ok=false,
+  "truncated history":m=>m.history.j.next_page_uri="next",
+  "wrong phone":m=>m.kv.set("ses:"+id,JSON.stringify({...JSON.parse(m.kv.get("ses:"+id)),phone:"other"})),
+  "enabled after due date":()=>reviews.setApproval(true,text,now+1),
+  "changed approval":m=>m.kv.set("review:day30:approval",JSON.stringify({text:"older",since:end})),
+}))test("skips "+reason,async t=>{const m=await setup(t);await change(m);await reviews.run(settings,now+day);assert.deepEqual(m.sent,[])});
+test("no stale requests, disabled links, or quiet hours",async t=>{
+  const m=await setup(t);
+  await reviews.run(settings,now+2*day);
+  await reviews.run(settings,now+12*3600000);
+  await reviews.run({review:{link:""}},now);
+  assert.deepEqual(m.sent,[]);
+});
+test("failed delivery held for review, no automatic retry",async t=>{
+  const m=await setup(t);m.fail=true;await reviews.run(settings,now);await reviews.run(settings,now+day);
+  assert.equal(m.sent.length,1);assert.equal(m.needs.length,1);
+});
+test("only a signed-in explicit approval can turn it on, and logging an email sends nothing", async t=>{
+  const m=await setup(t,false);
+  const handler=require("../api/inbox");
+  const old=process.env.INBOX_PASSWORD;
+  process.env.INBOX_PASSWORD="sample-only-staff-password";
+  t.after(()=>{if(old===undefined)delete process.env.INBOX_PASSWORD;else process.env.INBOX_PASSWORD=old});
+  t.mock.method(db,"configured",()=>true);
+  t.mock.method(db,"settings",async()=>db.cleanSettings(settings));
+  t.mock.method(db,"over",async()=>false);
+  t.mock.method(sms,"secret",()=>"only-for-in-memory-test");
+  let cookie="";
+  async function post(body) {
+    let result;
+    const res={setHeader(k,v){if(k==="Set-Cookie")cookie=v.split(";")[0]},end(v){result=JSON.parse(v)}};
+    await handler({method:"POST",url:"/api/inbox",headers:{host:"example.test","content-type":"application/json",cookie},body},res);
+    return {status:res.statusCode,...result};
+  }
+  const action="review_automation";
+  assert.equal((await post({action,enable:true,text})).status,401);
+  assert.equal((await post({action:"login",password:process.env.INBOX_PASSWORD})).ok,true);
+  assert.equal((await post({action:"settings",settings:{...settings,reviewAutomation:{active:true}}})).ok,true);
+  assert.equal((await reviews.status()).active,false);
+  assert.equal((await post({action,enable:true,text:"stale copy"})).status,400);
+  assert.equal((await post({action,enable:true,text})).reviewAutomation.active,true);
+  assert.equal((await post({action:"review_email_record",phone})).clients[0].reviewAsked!==null,true);
+  assert.equal((await post({action,enable:false})).reviewAutomation.active,false);
+  assert.deepEqual(m.sent,[]);
+});

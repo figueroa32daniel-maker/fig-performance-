@@ -568,6 +568,20 @@
         });
       });
       cr.appendChild(reviewed);
+      if (!c.reviewCompleted && !c.reviewAsked) {
+        var emailAsked = el("button", "ib-link", "Mark asked by email");
+        emailAsked.type = "button";
+        emailAsked.addEventListener("click", function () {
+          if (!window.confirm("Record an email request for " + c.name + " and skip the review text? This does not send an email.")) return;
+          emailAsked.disabled = true;
+          api("POST", { action: "review_email_record", phone: c.phone }).then(function (r) {
+            if (!handle(r)) return;
+            if (r.j.ok) renderClients(r.j.clients, texting);
+            else { emailAsked.disabled = false; emailAsked.textContent = "Could not record email"; }
+          });
+        });
+        cr.appendChild(emailAsked);
+      }
       if (hasReviewLink && texting && !c.reviewCompleted) {
         var rv = el("button", "ib-link", c.reviewAsked ? "Review asked" : "Ask for a Google review"); rv.type = "button"; rv.disabled = !!c.reviewAsked;
         rv.addEventListener("click", function () {
@@ -627,6 +641,38 @@
       li.appendChild(bt); ul.appendChild(li);
     });
   }
+  var reviewPlan = null;
+  function showReviewPlan(plan) {
+    reviewPlan = plan;
+    var preview = $("ib-day30-preview");
+    preview.textContent = "";
+    if (plan) {
+      var parts = plan.text.replace("{first}", "[First name]").split("/review ");
+      preview.appendChild(document.createTextNode(parts[0]));
+      if (parts.length === 2) {
+        preview.appendChild(document.createElement("wbr"));
+        preview.appendChild(document.createTextNode("/review " + parts[1]));
+      }
+    }
+    $("ib-day30-status").textContent = !plan ? "Reload to check status" : plan.active ? "On" : "Paused";
+    $("ib-day30-btn").textContent = plan && plan.active ? "Pause automatic texts" : "Approve and turn on";
+    $("ib-day30-btn").disabled = !plan;
+  }
+  $("ib-day30-btn").addEventListener("click", function () {
+    if (!reviewPlan) return;
+    var enable = !reviewPlan.active;
+    if (enable && !window.confirm("Approve this automatic review text for eligible clients after 30 days? This runs separately from Save settings.\n\n" + $("ib-day30-preview").textContent)) return;
+    var btn = this, notice = $("ib-day30-note");
+    btn.disabled = true; notice.textContent = "";
+    api("POST", { action: "review_automation", enable: enable, text: reviewPlan.text }).then(function (r) {
+      if (!handle(r)) return;
+      if (r.j.ok) showReviewPlan(r.j.reviewAutomation);
+      else {
+        btn.disabled = false;
+        notice.textContent = r.j.error === "no_link_or_texting" ? "Check texting and the saved review link." : "Reload to check the latest preview.";
+      }
+    }).catch(function () { showReviewPlan(null); notice.textContent = "Could not confirm. Reload before trying again."; });
+  });
   function loadSettings() {
     api("GET", { view: "settings" }).then(function (r) {
       if (!handle(r)) return;
@@ -656,6 +702,7 @@
       });
       $("ib-mc-on").checked = settings.missedCall.on; $("ib-mc-ring").checked = settings.missedCall.ring; $("ib-mc-text").value = settings.missedCall.text;
       $("ib-rem-on").checked = settings.sessionReminders;
+      showReviewPlan(r.j.reviewAutomation);
       $("ib-rv-link").value = settings.review.link; $("ib-rv-text").value = settings.review.text;
       $("ib-ai-on").checked = !!(settings.ai && settings.ai.on);
       $("ib-ai-weekly").checked = !!(settings.ai && settings.ai.weeklyAsk);
