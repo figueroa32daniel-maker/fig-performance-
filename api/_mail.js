@@ -36,6 +36,9 @@ function bookingEmail(d) {
   return out;
 }
 
+let note = "";
+const lastNote = () => note;
+
 async function sendBooking(d) {
   try {
     const r = await fetch(ENDPOINT, {
@@ -46,9 +49,12 @@ async function sendBooking(d) {
     });
     const j = await r.json().catch(() => ({}));
     const ok = r.ok && String(j.success) === "true";
-    if (!ok) console.error("booking email not accepted", r.status, String(j.message || "").slice(0, 160));
+    if (!ok) {
+      note = r.status + " " + (r.headers.get("cf-mitigated") || "") + " " + String(j.message || r.headers.get("content-type") || "").slice(0, 160);
+      console.error("booking email not accepted", note);
+    }
     return ok;
-  } catch (e) { console.error("booking email failed", e && e.name); return false; }
+  } catch (e) { note = String(e && e.name); console.error("booking email failed", note); return false; }
 }
 
-module.exports = { sendBooking, bookingEmail };
+module.exports = { sendBooking, bookingEmail, lastNote };

@@ -60,8 +60,9 @@ async function danHeadsUp(b) {
 async function tellDanIf(text, startIso) {
   try {
     const s = await db.settings(), soon = startIso && Date.parse(startIso) - Date.now() < 12 * 3600e3;
-    if (s.ai.alerts === "all" || soon) await sms.tellDan(text);
+    if (s.ai.alerts === "all" || soon) { await sms.tellDan(text); return true; }
   } catch (e) { /* not critical */ }
+  return false;
 }
 
 /* Texts about a booking only go to people who ticked the appointment-texts box (and never after STOP).
@@ -131,10 +132,13 @@ async function book(req, res, b) {
   const texted = canText(lead) ? await sendBookingTexts(rec, false) : false;
   const w = sms.when(start);
   await danHeadsUp(rec);
-  await tellDanIf("New consult booked: " + name + ", " + w.day + " " + w.time + ", " + sms.prettyPhone(phone) + (goal ? ". " + goal.slice(0, 240) : ""), start);
+  const news = "New consult booked: " + name + ", " + w.day + " " + w.time + ", " + sms.prettyPhone(phone) + (goal ? ". " + goal.slice(0, 240) : "");
+  const told = await tellDanIf(news, start);
   await measured;
   const emailed = await mailed;                                            // false: the browser sends the email instead
-  return send(res, 200, { ok: true, start, texting: texted, emailed, manage_url: "/manage?t=" + rec.id });
+  // A browser can block that email, so a booking the server could not email always gets Dan one text, whatever his alert setting.
+  if (!emailed && !told) { try { await sms.tellDan(news); } catch (e) { /* still on the Today page */ } }
+  return send(res, 200, { ok: true, start, texting: texted, emailed, email_note: emailed ? undefined : mail.lastNote(), manage_url: "/manage?t=" + rec.id });
 }
 
 async function manage(req, res, b) {
