@@ -44,7 +44,7 @@ body = f"""<p class="legal-intro">Looking for a personal trainer near Whittier? 
 
 faqs = [
     ("Is there a personal trainer near Whittier for adults over 40?",
-     "Yes. Fig Performance offers private one-on-one personal training for adults over 40 at 1284 E. Yorba Linda Blvd in Placentia, about 20 minutes east of Whittier on the 60 or Imperial Highway. Every session is with Coach Dan, an ACSM certified personal trainer."),
+     "Yes. Fig Performance offers private one-on-one personal training for adults over 40 at 1284 E. Yorba Linda Blvd in Placentia, about 20 minutes east of Whittier on the 60 or Imperial Highway. Every session is with the same Fig Performance coach."),
     ("How much does a personal trainer cost near Whittier?",
      "Personal training at Fig Performance is $60 to $90 a session, billed weekly or monthly, with a 3-month minimum. Where you land in that range depends on how often you train, and we give you the exact number at your free consult. The first consult and InBody scan are free."),
     ("Can a personal trainer come to my home in Whittier?",

@@ -51,7 +51,7 @@ CITIES = {
         "route": "Yorba Linda Blvd runs straight from Yorba Linda into Placentia, and we're on it. Head west on Yorba Linda Blvd and the gym is on the Placentia side of the line. Imperial Highway works too if you're coming from the eastern end of town.",
         "faqs": [
             ("Is there a personal trainer near Yorba Linda for adults over 40?",
-             "Yes. Fig Performance offers private one-on-one personal training for adults over 40 at 1284 E. Yorba Linda Blvd in Placentia, a short drive west of Yorba Linda on the same road. Every session is with Coach Dan, an ACSM certified personal trainer."),
+             "Yes. Fig Performance offers private one-on-one personal training for adults over 40 at 1284 E. Yorba Linda Blvd in Placentia, a short drive west of Yorba Linda on the same road. Every session is with the same Fig Performance coach."),
             ("How much does a personal trainer cost near Yorba Linda?",
              "Personal training at Fig Performance is $60 to $90 a session, billed weekly or monthly, with a 3-month minimum. Where you land in that range depends on how often you train, and we give you the exact number at your free consult. The first consult and InBody scan are free."),
             ("Can a personal trainer come to my home in Yorba Linda?",
@@ -79,7 +79,7 @@ CITIES = {
         "route": "From Brea, take Kraemer Blvd south into Placentia and turn onto Yorba Linda Blvd, or take the 57 south and exit at Yorba Linda Blvd. From the Brea Mall area, Imperial Highway to Kraemer is the simplest route.",
         "faqs": [
             ("Is there a personal trainer near Brea for adults over 40?",
-             "Yes. Fig Performance offers private one-on-one personal training for adults over 40 at 1284 E. Yorba Linda Blvd in Placentia, about a 15-minute drive south of Brea by Kraemer Blvd or the 57. Every session is with Coach Dan, an ACSM certified personal trainer."),
+             "Yes. Fig Performance offers private one-on-one personal training for adults over 40 at 1284 E. Yorba Linda Blvd in Placentia, about a 15-minute drive south of Brea by Kraemer Blvd or the 57. Every session is with the same Fig Performance coach."),
             ("How much does a personal trainer cost near Brea?",
              "Personal training at Fig Performance is $60 to $90 a session, billed weekly or monthly, with a 3-month minimum. Where you land in that range depends on how often you train, and we give you the exact number at your free consult. The first consult and InBody scan are free."),
             ("Can I train before work?",
@@ -107,7 +107,7 @@ CITIES = {
         "route": "Yorba Linda Blvd runs east out of Fullerton, past Cal State Fullerton, straight into Placentia. Stay on it and we're on the right-hand side after you cross into Placentia. From downtown Fullerton, Chapman Ave east to Placentia Ave, then north to Yorba Linda Blvd, is the other direct route.",
         "faqs": [
             ("Is there a personal trainer near Fullerton for adults over 40?",
-             "Yes. Fig Performance offers private one-on-one personal training for adults over 40 at 1284 E. Yorba Linda Blvd in Placentia, a few minutes east of Fullerton on Yorba Linda Blvd. Every session is with Coach Dan, an ACSM certified personal trainer."),
+             "Yes. Fig Performance offers private one-on-one personal training for adults over 40 at 1284 E. Yorba Linda Blvd in Placentia, a few minutes east of Fullerton on Yorba Linda Blvd. Every session is with the same Fig Performance coach."),
             ("How much does a personal trainer cost near Fullerton?",
              "Personal training at Fig Performance is $60 to $90 a session, billed weekly or monthly, with a 3-month minimum. Where you land in that range depends on how often you train, and we give you the exact number at your free consult. The first consult and InBody scan are free."),
             ("Do you train seniors?",
@@ -115,7 +115,7 @@ CITIES = {
             ("Can a personal trainer come to my home in Fullerton?",
              "Yes. In-home personal training is available in Fullerton. It's $150 a session, mileage included."),
             ("What's included in the free consult?",
-             "About an hour with Coach Dan: an InBody scan, a movement and strength assessment, a conversation about your goals, and a plan. There's no commitment."),
+             "45 minutes with a Fig Performance coach: an InBody scan, a movement and strength assessment, a conversation about your goals, and a plan. There's no commitment."),
         ],
     },
     "Anaheim Hills": {
@@ -135,7 +135,7 @@ CITIES = {
         "route": "From Anaheim Hills, take the 91 to Imperial Highway or Lakeview Ave and head north into Placentia, then turn onto Yorba Linda Blvd. From the Santa Ana Canyon Rd side, Lakeview north is the most direct route.",
         "faqs": [
             ("Is there a personal trainer near Anaheim Hills for adults over 40?",
-             "Yes. Fig Performance offers private one-on-one personal training for adults over 40 at 1284 E. Yorba Linda Blvd in Placentia, north of Anaheim Hills by Imperial Highway or Lakeview Ave. Every session is with Coach Dan, an ACSM certified personal trainer."),
+             "Yes. Fig Performance offers private one-on-one personal training for adults over 40 at 1284 E. Yorba Linda Blvd in Placentia, north of Anaheim Hills by Imperial Highway or Lakeview Ave. Every session is with the same Fig Performance coach."),
             ("How much does a personal trainer cost near Anaheim Hills?",
              "Personal training at Fig Performance is $60 to $90 a session, billed weekly or monthly, with a 3-month minimum. Where you land in that range depends on how often you train, and we give you the exact number at your free consult. The first consult and InBody scan are free."),
             ("Can a personal trainer come to my home in Anaheim Hills?",
@@ -163,7 +163,7 @@ CITIES = {
         "route": "Villa Park sits just south of us. Head north on Santiago Boulevard and across to Tustin Avenue into Placentia, or take the 55 north to Lincoln or Imperial and over. It is about a 15-minute drive either way.",
         "faqs": [
             ("Is there a personal trainer near Villa Park for adults over 40?",
-             "Yes. Fig Performance offers private one-on-one personal training for adults over 40 at 1284 E. Yorba Linda Blvd in Placentia, a short drive north of Villa Park. Every session is with Coach Dan, an ACSM certified personal trainer. Villa Park itself has no commercial gym, so most residents train just outside the city."),
+             "Yes. Fig Performance offers private one-on-one personal training for adults over 40 at 1284 E. Yorba Linda Blvd in Placentia, a short drive north of Villa Park. Every session is with the same Fig Performance coach. Villa Park itself has no commercial gym, so most residents train just outside the city."),
             ("How much does a personal trainer cost near Villa Park?",
              "Personal training at Fig Performance is $60 to $90 a session, billed weekly or monthly, with a 3-month minimum. Where you land in that range depends on how often you train, and we give you the exact number at your free consult. The first consult and InBody scan are free."),
             ("Can a personal trainer come to my home in Villa Park?",
@@ -189,7 +189,7 @@ CITIES = {
         "route": "Imperial Highway (SR 90) runs straight from La Habra east through Brea and into Placentia, and we're just off it. Stay on Imperial through Brea and you're a few minutes from the gym. It is about 15 to 20 minutes depending on traffic.",
         "faqs": [
             ("Is there a personal trainer near La Habra for adults over 40?",
-             "Yes. Fig Performance offers private one-on-one personal training for adults over 40 at 1284 E. Yorba Linda Blvd in Placentia, a straight drive east on Imperial Highway from La Habra. Every session is with Coach Dan, an ACSM certified personal trainer."),
+             "Yes. Fig Performance offers private one-on-one personal training for adults over 40 at 1284 E. Yorba Linda Blvd in Placentia, a straight drive east on Imperial Highway from La Habra. Every session is with the same Fig Performance coach."),
             ("How much does a personal trainer cost near La Habra?",
              "Personal training at Fig Performance is $60 to $90 a session, billed weekly or monthly, with a 3-month minimum. Where you land in that range depends on how often you train, and we give you the exact number at your free consult. The first consult and InBody scan are free."),
             ("Can a personal trainer come to my home in La Habra?",
@@ -215,7 +215,7 @@ CITIES = {
         "route": "From Orange, head north on Tustin Street or Glassell, or take the 55 north to Lincoln or Imperial and over to Placentia. From Old Towne or Orange Park Acres it is roughly a 15-minute drive.",
         "faqs": [
             ("Is there a personal trainer near Orange, CA for adults over 40?",
-             "Yes. Fig Performance offers private one-on-one personal training for adults over 40 at 1284 E. Yorba Linda Blvd in Placentia, a short drive north of the City of Orange. Every session is with Coach Dan, an ACSM certified personal trainer."),
+             "Yes. Fig Performance offers private one-on-one personal training for adults over 40 at 1284 E. Yorba Linda Blvd in Placentia, a short drive north of the City of Orange. Every session is with the same Fig Performance coach."),
             ("How much does a personal trainer cost near Orange?",
              "Personal training at Fig Performance is $60 to $90 a session, billed weekly or monthly, with a 3-month minimum. Where you land in that range depends on how often you train, and we give you the exact number at your free consult. The first consult and InBody scan are free."),
             ("Can a personal trainer come to my home in Orange?",

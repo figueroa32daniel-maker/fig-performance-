@@ -57,7 +57,7 @@ GROUPS = [
   ("commitment", "Commitment", "Studio plans have a 3-month minimum and no initiation fee. Clients can pause with notice.", PRICING),
   ("included", "Included in studio plans", "A nutrition program, a training program in the app, a weekly body composition scan, red light therapy and vibration therapy.", HOME),
   ("scanner", "Body scanner", "The studio measures body composition with an InBody machine.", RELEASE),
-  ("consult", "Free consult", "45 minutes with Dan: a talk about goals, a body composition scan, a workout assessment and a game plan.", PRICING),
+  ("consult", "Free consult", "45 minutes with a Fig Performance coach: a talk about goals, a body composition scan, a workout assessment and a game plan.", PRICING),
   ("guarantee", "90-day guarantee", "If a client attends the sessions they booked and follows the nutrition plan for 90 days, and the day-90 body scan hasn't moved, the studio refunds them. It covers one-on-one and semi-private training. The full terms are in the training agreement.", site("Guarantee terms", "/terms#guarantee")),
   ("insurance", "Insurance, HSA and FSA", "Fig Performance doesn't bill health insurance. HSA or FSA funds may work with a letter of medical necessity, and approval isn't guaranteed.", site("HSA and FSA page", "/hsa-fsa-personal-training-placentia")),
  ]),

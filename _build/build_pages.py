@@ -406,7 +406,7 @@ def page(slug, title, desc, og_title, kicker, h1, lede, toc, body_html, faqs, cr
         <aside class="legal-toc" aria-label="On this page">
           <p class="legal-toc-title">On this page</p>
           <ol>{toc_html}</ol>
-          <p class="legal-others">Ready to start? <a href="/#consult">Book a free consult</a></p>
+          <p class="legal-others">Ready to start? <a href="/#consult">Book your free first visit</a></p>
         </aside>
         <article class="legal-body">
 {_with_takeaways(slug, body_html) if kind == "article" else body_html}
@@ -426,9 +426,9 @@ def page(slug, title, desc, og_title, kicker, h1, lede, toc, body_html, faqs, cr
         <div class="consult-explainer">
           <div>
             <h3>Start with a free consult</h3>
-            <p>About an hour with Coach Dan: an InBody scan, a movement assessment, a conversation about your goals, and a game plan. No commitment.</p>
+            <p>45 minutes with a Fig Performance coach: an InBody scan, a movement assessment, a conversation about your goals, and a game plan. No commitment.</p>
           </div>
-          <a class="btn btn-primary btn-lg" href="/#consult">Book a free consult</a>
+          <a class="btn btn-primary btn-lg" href="/#consult">Book your free first visit</a>
         </div>
       </div>
     </section>
@@ -439,7 +439,7 @@ def page(slug, title, desc, og_title, kicker, h1, lede, toc, body_html, faqs, cr
 
 CTA = ('<p class="legal-contact">Fig Performance &middot; 1284 E. Yorba Linda Blvd, Placentia, CA 92870<br>'
        'Call or text <a href="tel:+17143967178">(714) 396-7178</a> &middot; Mon&ndash;Fri, 5 AM &ndash; 8:30 PM; Sat, 5 AM &ndash; 12 PM<br>'
-       '<a href="/#consult">Book a free consult</a></p>')
+       '<a href="/#consult">Book your free first visit</a></p>')
 
 # ---------------------------------------------------------------- InBody
 inbody_body = f"""<p class="legal-intro">You eat well. You exercise. You might have worked with a trainer before. But the bathroom scale barely moves, and you can't tell whether you're losing fat, losing muscle, or both. An InBody scan answers that in about a minute, so you know exactly where you stand.</p>

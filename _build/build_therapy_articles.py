@@ -621,7 +621,7 @@ def build(slug):
         out = re.sub(rf"/assets/{name}\.css\?v=\d+", now, out)
     out = out.replace("</head>", f'  <link rel="stylesheet" href="/assets/guides.css?v={GUIDES_V}">\n</head>', 1)
     out = out.replace(">body composition scans</a>", ">InBody scans</a>")
-    return out.replace("<p>About an hour with Coach Dan:", "<p>45 minutes with Coach Dan:")
+    return out.replace("<p>45 minutes with a Fig Performance coach:", "<p>45 minutes with a Fig Performance coach:")
 
 
 if __name__ == "__main__":

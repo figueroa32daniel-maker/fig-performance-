@@ -27,7 +27,7 @@ if __name__ == "__main__":
         TITLE, kind="article", published="2026-12-18",
     )
     article = article.replace(
-        "About an hour with Coach Dan: an InBody scan",
-        "45 minutes with Coach Dan: a body composition scan",
+        "45 minutes with a Fig Performance coach: an InBody scan",
+        "45 minutes with a Fig Performance coach: a body composition scan",
     )
     (SITE / f"{SLUG}.html").write_text(article)
