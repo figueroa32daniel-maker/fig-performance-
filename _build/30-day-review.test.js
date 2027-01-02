@@ -102,6 +102,7 @@ test("only a signed-in explicit approval can turn it on, and logging an email se
   }
   const action="review_automation";
   assert.equal((await post({action,enable:true,text})).status,401);
+  assert.equal((await post({action:"review_timing",phone,name:"Alex Sample",date:"2026-12-01"})).status,401);
   assert.equal((await post({action:"review_google_check",id,name:"Alex Sample",clear:true})).status,401);
   assert.equal((await post({action:"login",password:process.env.INBOX_PASSWORD})).ok,true);
   assert.equal((await post({action:"settings",settings:{...settings,reviewAutomation:{active:true}}})).ok,true);
@@ -153,4 +154,55 @@ test("preview explains exclusions without listing them as upcoming",async t=>{
   delete m.clients[0].joinedAt;assert.match(await reason(),/tracked/);
   m.kv.set(reviews.requestedKey(phone),"pending");assert.match(await reason(),/Previous/);
   m.kv.set(reviews.completedKey(phone),"yes");assert.match(await reason(),/marked completed/);
+});
+test("confirmed dates only change review timing, including for clients without a recorded start",async t=>{
+  const m=await setup(t,true,false);
+  const asOf=Date.parse("2027-01-02T15:00Z");
+  await reviews.setApproval(true,text,asOf);
+  delete m.clients[0].joinedAt;
+  const before=JSON.stringify([m.clients,m.lead,[...m.kv]]);
+  for (const [date,expected] of [["2026-12-06","2027-01-05"],["2026-12-15","2027-01-14"],["2026-12-17","2027-01-16"],["2026-12-28","2027-01-27"]]){
+    assert(await reviews.saveTiming(phone,"Alex Sample",date,asOf));
+    const row=(await reviews.schedule(settings,asOf)).rows[0];
+    assert.equal(row.startDate,date);
+    assert.equal(row.at,Date.parse(expected+"T18:30:00Z"));
+    assert.equal(row.verified,false);
+    assert.equal(row.today,false);
+  }
+  m.kv.delete("review:timing:"+phone);
+  assert.equal(JSON.stringify([m.clients,m.lead,[...m.kv]]),before);
+  assert.deepEqual(m.sent,[]);
+});
+test("invalid dates and mismatched clients can't set timing",async t=>{
+  const m=await setup(t,true,false);
+  for(const date of ["","2026-13-55","2026-02-30","2027-02-01",null,["2027-01-01"]])
+    assert.equal(await reviews.saveTiming(phone,"Alex Sample",date,now),false);
+  assert.equal(await reviews.saveTiming(phone,"Wrong Name","2027-01-01",now),false);
+  assert.equal(await reviews.saveTiming("+12025550144","Alex Sample","2027-01-01",now),false);
+  assert.equal(m.kv.has("review:timing:"+phone),false);
+});
+test("a timing date cannot bypass consent, prior requests, completed reviews or the Google check",async t=>{
+  const m=await setup(t);
+  await reviews.setApproval(true,text,end-day);
+  const date="2027-01-01";
+  assert(await reviews.saveTiming(phone,"Alex Sample",date,now));
+  const row=async()=> (await reviews.schedule(settings,now)).rows[0];
+  const token=(await row()).id;
+  assert.match(token,/^r_/);
+  assert.equal(await reviews.checkGoogle(id,"Alex Sample",true,now),false);
+  await reviews.run(settings,now);
+  m.lead={};
+  assert.deepEqual(await row(),{name:"Alex Sample",reason:"No marketing text opt-in",startDate:date});
+  assert.equal(await reviews.checkGoogle(token,"Alex Sample",true,now),false);
+  m.lead={consent:{marketingTexts:true}};
+  assert(await reviews.checkGoogle(token,"Alex Sample",true,now));
+  for(const key of [reviews.requestedKey(phone),reviews.completedKey(phone)]){
+    m.kv.set(key,"done");
+    assert.equal((await row()).at,undefined);
+    await reviews.run(settings,now);
+    m.kv.delete(key);
+  }
+  assert.deepEqual(m.sent,[]);
+  await reviews.run(settings,now);
+  assert.equal(m.sent.length,1);
 });

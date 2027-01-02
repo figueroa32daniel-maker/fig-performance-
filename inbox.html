@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="stylesheet" href="/assets/styles.css?v=59">
   <link rel="stylesheet" href="/assets/editorial.css?v=5">
-  <link rel="stylesheet" href="/assets/inbox.css?v=70fc3a0c69">
+  <link rel="stylesheet" href="/assets/inbox.css?v=238218d08c">
 </head>
 <body class="inbox-page ed">
   <header class="ib-top">
@@ -168,6 +168,16 @@
             <summary id="review-skips-count">Not scheduled</summary>
             <div id="review-reasons"></div>
           </details>
+          <details id="review-dates">
+            <summary>Set a review start date</summary>
+            <p class="ib-help">For a first workout confirmed outside this calendar. This sets day 30 for review texts only. Attendance, session credits, billing and consent stay unchanged.</p>
+            <form id="review-dates-form">
+              <label>Training client<select class="ib-select" id="review-person" required></select></label>
+              <label>First workout date<input id="review-date" type="date" required></label>
+              <button class="ib-btn ib-btn-light" type="submit">Save review date</button>
+            </form>
+            <p id="review-date-status" role="status" class="ib-status"></p>
+          </details>
           <button type="button" class="ib-link" id="review-refresh">Refresh schedule</button>
         </div>
       </details>
@@ -218,7 +228,7 @@
         <h2>Google reviews</h2>
         <fieldset class="ib-radios" id="ib-review-plan">
           <legend>30-day text · <span id="ib-day30-status" aria-live="polite">Checking</span></legend>
-          <p class="ib-help">One text after 30 days from the first training session you mark attended on Today or Week. Only current clients who opted in to marketing texts qualify. We skip previous requests, completed reviews and opt-outs. A same-day Google check is required. <a href="/inbox#review-schedule" class="ib-link">See the schedule in Clients</a></p>
+          <p class="ib-help">One text after 30 days from the first session marked attended, or on day 30 after a review start date you set in Clients. Only current clients who opted in to marketing texts qualify. We skip previous requests, completed reviews and opt-outs. A same-day Google check is required. <a href="/inbox#review-schedule" class="ib-link">See the schedule in Clients</a></p>
           <p id="ib-day30-preview"></p>
           <button type="button" class="ib-btn ib-btn-light" id="ib-day30-btn" disabled>Check status</button>
           <p class="ib-status" id="ib-day30-note" role="status"></p>
@@ -257,6 +267,6 @@
       <label class="ib-block">Client training sessions (1 hour)<input id="ib-feed" type="text" readonly></label>
     </section>
   </main>
-  <script src="/assets/inbox.js?v=1cf273a71d" defer></script>
+  <script src="/assets/inbox.js?v=3289ce1a4b" defer></script>
 </body>
 </html>

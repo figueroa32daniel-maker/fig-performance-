@@ -59,6 +59,34 @@ function hasConsent(lead) {
 // One eligibility calculation for the private staff preview and the daily job.
 // Google display names do not supply a client phone number. A same-day check is
 // tied to the exact client/session and approval. No Google profile data is stored.
+// A coach-confirmed date belongs only to review timing. Never synthesize sessions,
+// change a membership start, record attendance, or write consent or credits here.
+const timingKey = phone => "review:timing:" + phone;
+const timingId = id => /^r_[0-9a-f]{32}$/.test(id);
+function dayThirty(date) {
+  if (typeof date !== "string" || !/^20\d{2}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(Date.parse(date+"T00:00:00Z"))) return null;
+  const base = db.zonedToUtc(date,"00:00");
+  if (!base) return null;
+  const localDay = db.dateKey(new Date(+base + 30*day + 12*3600000));
+  return db.zonedToUtc(localDay,"00:00")?.getTime() || null;
+}
+async function saveTiming(phone, name, date, now=Date.now()) {
+  const matches = (await db.clients()).filter(c=>c.name===name);
+  const client = matches[0];
+  if (!phone || matches.length!==1 || client.phone!==phone || !dayThirty(date) || date>db.dateKey(new Date(now))) return false;
+  const existing=await db.getJSON(timingKey(phone));
+  if (existing && existing.date===date && existing.name===name && existing.joinedAt===(client.joinedAt||null)) return true;
+  const id = "r_"+require("node:crypto").randomUUID().replaceAll("-","");
+  await db.setJSON(timingKey(phone),{id,name,date,joinedAt:client.joinedAt||null});
+  return true;
+}
+function readTiming(raw,client) {
+  if (!raw) return null;
+  const saved=JSON.parse(raw);
+  if (!saved || !timingId(saved.id) || saved.name!==client.name || saved.joinedAt!==(client.joinedAt||null) ||
+      !dayThirty(saved.date)) throw new Error("Review date needs verification");
+  return saved;
+}
 const checkedKey = id => "review:checked:" + id;
 const validId = id => /^s_[A-Za-z0-9_-]{20,40}$/.test(id);
 const sameDay = (a,b) => db.dateKey(new Date(a)) === db.dateKey(new Date(b));
@@ -71,18 +99,24 @@ function nextRun(at) {
   return d.getTime() + (d.getTime() < at ? day : 0);
 }
 
-async function inspect(client, id, facts, approval, settings, now, preview) {
+async function inspect(client, id, facts, approval, settings, now, preview, timing) {
   const [raw, attended, complete, asked, checked] = facts;
   if (complete) return { reason: "Review marked completed" };
   if (asked || client.reviewAsked) return { reason: "Previous request or delivery pending" };
-  if (!client.joinedAt) return { reason: "No tracked start date" };
-  if (!validId(id) || !attended || !raw) return { reason: "No confirmed first session" };
-  const session = JSON.parse(raw);
-  const start = Date.parse(session.start);
-  const end = start + db.SESSION_MIN * 60000;
-  const due = end + 30 * day;
-  if (session.phone !== client.phone || session.id !== id || !(start >= Date.parse(client.joinedAt)) ||
-      !(Date.parse(attended) >= end && Date.parse(attended) <= now)) return { reason: "Attendance needs verification" };
+  let due;
+  if (timing) {
+    if (timing.id !== id) return {reason:"Review date changed"};
+    due = dayThirty(timing.date);
+  } else {
+    if (!client.joinedAt) return { reason: "No tracked start date" };
+    if (!validId(id) || !attended || !raw) return { reason: "No confirmed first session" };
+    const session = JSON.parse(raw);
+    const start = Date.parse(session.start);
+    const end = start + db.SESSION_MIN * 60000;
+    due = end + 30 * day;
+    if (session.phone !== client.phone || session.id !== id || !(start >= Date.parse(client.joinedAt)) ||
+        !(Date.parse(attended) >= end && Date.parse(attended) <= now)) return { reason: "Attendance needs verification" };
+  }
   if (!approval.active) return { reason: "Automation paused" };
   if (due < approval.since) return { reason: "Due before activation" };
   const at = preview ? nextRun(Math.max(now, due)) : now;
@@ -101,18 +135,23 @@ async function inspect(client, id, facts, approval, settings, now, preview) {
   return { at, due, verified, today: sameDay(now, at) };
 }
 
+async function sameTiming(client,id) {
+  const saved = readTiming(await db.cmd("GET",timingKey(client.phone)),client);
+  return saved ? saved.id===id : await db.cmd("GET",firstKey(client.phone))===id;
+}
+
 async function sendDue(client, id, approval, now) {
   const phone = client.phone;
   const fresh = (await db.clients()).find(c => c.phone === phone && c.joinedAt === client.joinedAt);
   if (!fresh || fresh.name !== client.name || fresh.reviewAsked || !hasConsent(await db.getLead(phone))) return;
   const current = await status();
-  if (!current.active || current.since !== approval.since || await db.cmd("GET", completedKey(phone)) ||
+  if (!current.active || current.since !== approval.since || !await sameTiming(client,id) || await db.cmd("GET", completedKey(phone)) ||
       await db.cmd("GET", checkedKey(id)) !== proof(client,approval,now)) return;
   // The text history and claim are shared with the manual button. Keep the claim
   // on ambiguous delivery so a timeout never triggers another request.
   if (await db.cmd("SET", requestedKey(phone), pending, "NX") !== "OK") return;
   if (await db.cmd("GET", completedKey(phone)) || !hasConsent(await db.getLead(phone)) ||
-      (await status()).since !== approval.since || await db.cmd("GET", checkedKey(id)) !== proof(client,approval,now)) return;
+      (await status()).since !== approval.since || !await sameTiming(client,id) || await db.cmd("GET", checkedKey(id)) !== proof(client,approval,now)) return;
   const text = template.replace("{first}", sms.first(fresh.name));
   let sent = false;
   try { sent = await sms.sendText(phone, text); } catch (_) { /* delivery unknown */ }
@@ -127,19 +166,27 @@ async function sendDue(client, id, approval, now) {
 async function processRoster(settings, now, preview) {
   const approval = await status(), rows = [];
   if (!preview && (!approval.active || !settings.review.link || !sms.configured() || sms.quietHours(new Date(now)))) return;
-  const clients = (await db.clients()).filter(c => preview || (c.joinedAt && !c.reviewAsked));
+  const clients = (await db.clients()).filter(c => preview || !c.reviewAsked);
   for (let at = 0; at < clients.length; at += 40) {
     const batch = clients.slice(at,at+40);
-    const first = await db.cmd("MGET", ...batch.map(c => firstKey(c.phone)));
+    const dates = await db.cmd("MGET", ...batch.flatMap(c => [firstKey(c.phone),timingKey(c.phone)]));
+    const entries = batch.map((c,i) => {
+      try {
+        const timing=readTiming(dates[2*i+1],c);
+        return { timing, id:timing?.id || dates[2*i] };
+      } catch (_) { return { invalid:true }; }
+    });
     const facts = await db.cmd("MGET", ...batch.flatMap(({phone},i) => {
-      const id = validId(first[i]) ? first[i] : "missing";
+      const key = entries[i].id;
+      const id = validId(key) || timingId(key) ? key : "missing";
       return ["ses:"+id,attendanceKey(id),completedKey(phone),requestedKey(phone),checkedKey(id)];
     }));
     for (const [i,client] of batch.entries()) {
-      const id = first[i];
+      const { id, timing, invalid } = entries[i];
       try {
-        const result = await inspect(client,id,facts.slice(5*i,5*i+5),approval,settings,now,preview);
-        if (preview) rows.push({name:client.name,...result,...(result.today ? {id} : {})});
+        if (invalid) throw new Error("Review date needs verification");
+        const result = await inspect(client,id,facts.slice(5*i,5*i+5),approval,settings,now,preview,timing);
+        if (preview) rows.push({name:client.name,...result,...(result.today ? {id} : {}),...(timing ? {startDate:timing.date} : {})});
         else if (result.verified) await sendDue(client,id,approval,now);
       } catch (_) {
         if (preview) rows.push({name:client.name,reason:"Check unavailable"});
@@ -155,17 +202,19 @@ async function run(settings, now = Date.now()) { await processRoster(settings,no
 
 // Records a screening result only. This action never dispatches a message.
 async function checkGoogle(id, name, clear, now = Date.now()) {
-  if (!validId(id) || typeof clear !== "boolean") return false;
+  if ((!validId(id) && !timingId(id)) || typeof clear !== "boolean") return false;
   if (!clear) { await db.cmd("DEL", checkedKey(id)); return true; }
   const approval = await status();
   if (!approval.active || now < approval.since) return false;
-  const session = await db.getJSON("ses:"+id);
-  const c = session && (await db.clients()).find(x=>x.phone === session.phone && x.name === name);
-  if (!c || await db.cmd("GET",firstKey(c.phone)) !== id) return false;
+  const candidates = (await db.clients()).filter(x=>x.name===name);
+  if (candidates.length!==1) return false;
+  const c=candidates[0];
+  if (!await sameTiming(c,id)) return false;
+  const timing=readTiming(await db.cmd("GET",timingKey(c.phone)),c);
   const facts = await db.cmd("MGET","ses:"+id,attendanceKey(id),completedKey(c.phone),requestedKey(c.phone),checkedKey(id));
-  const eligibility = await inspect(c,id,facts,approval,await db.settings(),now,true);
+  const eligibility = await inspect(c,id,facts,approval,await db.settings(),now,true,timing);
   if (!eligibility.today) return false;
   return await db.cmd("SET",checkedKey(id),proof(c,approval,now),"EX","86400") === "OK";
 }
 
-module.exports = { completedKey, requestedKey, markSession, attendance, run, status, setApproval, isRequest, pending, schedule, checkGoogle };
+module.exports = { completedKey, requestedKey, markSession, attendance, run, status, setApproval, isRequest, pending, schedule, checkGoogle, saveTiming };

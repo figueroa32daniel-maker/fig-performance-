@@ -511,7 +511,28 @@
   });
 
   /* ----- Clients tab ----- */
-  var reviewPanel = $("review-schedule"), reviewSerial = 0;
+  var reviewPanel = $("review-schedule"), reviewSerial = 0, reviewDates = {};
+  var reviewPerson = $("review-person"), reviewDate = $("review-date"), dateStatus = $("review-date-status");
+  function showReviewDate() {
+    var chosen = reviewPerson.options[reviewPerson.selectedIndex];
+    reviewDate.value = chosen && chosen.value ? reviewDates[chosen.textContent] || "" : "";
+    dateStatus.textContent = "";
+  }
+  reviewPerson.addEventListener("change",showReviewDate);
+  $("review-dates-form").addEventListener("submit",function (e) {
+    e.preventDefault();
+    var chosen = reviewPerson.options[reviewPerson.selectedIndex], date = reviewDate.value;
+    if (!chosen || !chosen.value || !date) return;
+    var button = this.querySelector("button"), name = chosen.textContent;
+    button.disabled = true; dateStatus.textContent = "Saving…";
+    api("POST",{action:"review_timing",phone:chosen.value,name:name,date:date}).then(function (r) {
+      if (!handle(r)) return;
+      if (!r.j.ok) throw new Error("not saved");
+      dateStatus.textContent = "Saved for " + name + " · " + date + " · Review timing only";
+      loadReviewSchedule();
+    }).catch(function () { dateStatus.textContent = "Could not verify the date. Check the client and date, then refresh."; })
+      .finally(function () { button.disabled = false; });
+  });
   var scheduledTime = new Intl.DateTimeFormat("en-US", { timeZone:"America/Los_Angeles", weekday:"short",
     month:"short", day:"numeric", year:"numeric", hour:"numeric", minute:"2-digit", timeZoneName:"short" });
   function loadReviewSchedule() {
@@ -525,8 +546,10 @@
       var upcoming = r.j.rows.filter(function (x) { return x.at; }).sort(function (a,b) { return a.at-b.at; });
       summary.textContent = (r.j.active ? "On" : "Paused") + " · " + (upcoming.length ? upcoming.length + " upcoming" : "No texts scheduled");
       var groups = {};
+      reviewDates = Object.create(null);
       r.j.rows.forEach(function (x) {
-        if (x.reason) (groups[x.reason] || (groups[x.reason]=[])).push(x.name);
+        if (x.startDate) reviewDates[x.name]=x.startDate;
+        if (x.reason) (groups[x.reason] || (groups[x.reason]=[])).push(x.name+(x.startDate ? " (start "+x.startDate+")" : ""));
       });
       Object.keys(groups).forEach(function (why) {
         reasons.appendChild(el("strong","",why+" ("+groups[why].length+")"));
@@ -538,6 +561,7 @@
       upcoming.forEach(function (x) {
         var row=el("div","ib-review-item");
         row.appendChild(el("strong","",x.name));
+        if (x.startDate) row.appendChild(el("div","ib-help","Review start " + x.startDate));
         row.appendChild(el("div","",scheduledTime.format(x.at)));
         row.appendChild(el("div","ib-help",x.verified ? "Google checked today" : x.today ? "Held until Google is checked" : "Google check on send day"));
         if (x.today) {
@@ -572,6 +596,14 @@
   function renderClients(list, texting) {
     loadReviewSchedule();
     var box = $("ib-cl-list"); box.textContent = "";
+    var previousPerson = reviewPerson.value;
+    reviewPerson.textContent="";
+    var promptOption=el("option","","Choose a client"); promptOption.value=""; reviewPerson.appendChild(promptOption);
+    list.forEach(function (c) {
+      var choice=el("option","",c.name);choice.value=c.phone;reviewPerson.appendChild(choice);
+    });
+    reviewPerson.value=previousPerson;
+    showReviewDate();
     if (!list.length) box.appendChild(el("p", "ib-help", "No clients yet."));
     list.forEach(function (c) {
       var row = el("div", "ib-wk-row");

@@ -319,6 +319,10 @@ module.exports = async function handler(req, res) {
         return send(res, 200, { ok: true });
       }
       if (b.action === "session_remove") return send(res, 200, { ok: await db.removeSession(b.id, b.charge === true) });
+      if (b.action === "review_timing") {
+        const ok = await reviews.saveTiming(sms.usPhone(b.phone), b.name, b.date);
+        return send(res, ok ? 200 : 400, { ok });
+      }
       if (b.action === "review_google_check") {
         const ok = await reviews.checkGoogle(b.id, b.name, b.clear);
         return send(res, ok ? 200 : 409, { ok });
