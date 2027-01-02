@@ -138,7 +138,7 @@ async function book(req, res, b) {
   const emailed = await mailed;                                            // false: the browser sends the email instead
   // A browser can block that email, so a booking the server could not email always gets Dan one text, whatever his alert setting.
   if (!emailed && !told) { try { await sms.tellDan(news); } catch (e) { /* still on the Today page */ } }
-  return send(res, 200, { ok: true, start, texting: texted, emailed, email_note: emailed ? undefined : mail.lastNote(), manage_url: "/manage?t=" + rec.id });
+  return send(res, 200, { ok: true, start, texting: texted, emailed, manage_url: "/manage?t=" + rec.id });
 }
 
 async function manage(req, res, b) {
