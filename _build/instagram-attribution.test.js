@@ -162,6 +162,7 @@ test("new reservation only, one conversion with no private details and no client
   })) t.mock.method(db,name,value);
   for (const [name,value] of Object.entries({clientIp:()=>"example.invalid",configured:()=>false,tooMany:()=>false,
     scheduleDanReminders:async()=>[],tellDan:async()=>assert.fail("unexpected text")})) t.mock.method(sms,name,value);
+  t.mock.method(require("../api/_mail.js"),"sendBooking",async()=>true);   // covered by booking-email.test.js
   t.mock.method(global,"fetch",async (url,opts)=>{
     sent.push([url,JSON.parse(opts.body)]);
     if(transportError) throw Error("simulated network failure");

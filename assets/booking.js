@@ -437,7 +437,8 @@
         (smsAppt ? "Needs a time. Call or text to confirm." : "Needs a time. Call to confirm. No appointment texts.");
       lead["Appointment"] = booked ? fmtLong.format(new Date(st.time)) + " at " + fmtTime.format(new Date(st.time)) + " (Pacific)" : (when || "(see note)");
       lead._subject = (booked ? "New consult booked: " : "Consult request: ") + name + " · " + lead["Appointment"];
-      sendLead(lead);
+      // The server emails Dan about bookings. Send from here only when it could not.
+      if (!booked || !result || result.emailed !== true) sendLead(lead);
       try {
         if (analyticsAllowed() && typeof window.gtag === "function") {
           var eventName = booked ? "consult_booked" : "consult_requested";
@@ -459,7 +460,7 @@
     fetch("/api/booking", {
       method: "POST", credentials: "same-origin", referrerPolicy: "strict-origin",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(Object.assign({ name: name, phone: phone, email: email, goal: goal, start: st.time, website: v("website"),
+      body: JSON.stringify(Object.assign({ name: name, phone: phone, email: email, goal: goal, want: want, why: why, hard: hard, policy: POLICY, start: st.time, website: v("website"),
         consent: true, smsAppt: smsAppt, marketing: marketing, page: (tracking && tracking.page) || location.pathname }, tracking ? tracking.utm : {}, measurement))
     })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, j: j }; }); })

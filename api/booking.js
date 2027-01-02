@@ -12,6 +12,7 @@
 const sms = require("./_sms.js");
 const db = require("./_db.js");
 const bland = require("./_bland.js");
+const mail = require("./_mail.js");
 
 const analytics = require("./_consultAnalytics.js");
 
@@ -106,6 +107,12 @@ async function book(req, res, b) {
 
   // The reservation is durable. Run metrics alongside the existing work, even if the tab closes.
   const measured = analytics.confirmed(measurement).catch(() => console.warn("Consult metrics unavailable"));
+  const mailed = mail.sendBooking({
+    name, phone: sms.prettyPhone(phone), email, goal, start,
+    want: clean(b.want, 300), why: clean(b.why, 300), hard: clean(b.hard, 300),
+    smsAppt: b.smsAppt === true, marketing: b.marketing === true, policy: clean(b.policy, 20) || CONSENT_VERSION,
+    source: measurement ? rec.source : "", page: measurement ? clean(b.page, 120) : ""
+  });
 
   // The consent record: what they agreed to, when, and from where. Kept with the lead.
   const now = new Date().toISOString();
@@ -126,7 +133,8 @@ async function book(req, res, b) {
   await danHeadsUp(rec);
   await tellDanIf("New consult booked: " + name + ", " + w.day + " " + w.time + ", " + sms.prettyPhone(phone) + (goal ? ". " + goal.slice(0, 240) : ""), start);
   await measured;
-  return send(res, 200, { ok: true, start, texting: texted, manage_url: "/manage?t=" + rec.id });
+  const emailed = await mailed;                                            // false: the browser sends the email instead
+  return send(res, 200, { ok: true, start, texting: texted, emailed, manage_url: "/manage?t=" + rec.id });
 }
 
 async function manage(req, res, b) {
